@@ -46,10 +46,11 @@
         </div>
       </div>
       <div class="scene-note" hidden>
-        <div class="glass">
-          <p id="scene-text" aria-live="polite"></p>
-          <button type="button" id="tower">Restore the tower</button>
+        <div class="switch glass" role="group" aria-label="Nearest cell tower">
+          <button type="button" value="down" aria-pressed="true">Tower down</button>
+          <button type="button" value="up" aria-pressed="false">Tower working</button>
         </div>
+        <p id="scene-text" aria-live="polite"></p>
       </div>
     </section>
 

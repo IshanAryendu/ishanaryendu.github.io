@@ -29,7 +29,7 @@
   });
 
   /* Opening scene: drones carry the signal when the near tower is down. */
-  const hero = $(".hero"), sky = $(".sky"), svg = $("#scene"), toggle = $("#tower"), note = $("#scene-text");
+  const hero = $(".hero"), sky = $(".sky"), svg = $("#scene"), toggle = $(".switch"), note = $("#scene-text");
   const el = (parent, tag, attrs) => {
     const n = document.createElementNS(NS, tag);
     for (const k in attrs) n.setAttribute(k, attrs[k]);
@@ -93,7 +93,10 @@
     el(mirror, "use", { href: "#near-city" });
     const wave = random(7);
     let ripples = "";
-    for (let i = 0; i < W / 26; i++) ripples += `M${(wave() * W).toFixed(0)} ${(ground + 8 + wave() * (H - ground - 14)).toFixed(0)}h${(10 + wave() * 46).toFixed(0)}`;
+    for (let i = 0; i < W / 26; i++) {
+      const x = wave() * W, y = ground + 8 + wave() * (H - ground - 14), w = 10 + wave() * 46;
+      if (x + w < W / 2 - 240 || x > W / 2 + 240) ripples += `M${x.toFixed(0)} ${y.toFixed(0)}h${w.toFixed(0)}`; // clear behind the caption
+    }
     el(svg, "path", { d: ripples, stroke: "#aad0ee", "stroke-width": 1.5, "stroke-linecap": "round", opacity: 0.45 });
     air = el(svg, "g", {});
     const layer = el(air, "g", { fill: "none", stroke: "#bbed97", "stroke-width": 2, "stroke-dasharray": "2 7", "stroke-linecap": "round" });
@@ -137,10 +140,10 @@
     nearG.setAttribute("opacity", towerUp ? 1 : 0.45);
     nearWaves.setAttribute("opacity", towerUp ? 1 : 0);
     near.t.textContent = innerWidth <= 640 ? "" : towerUp ? "Tower working" : "Tower down";
-    toggle.textContent = towerUp ? "Take the tower down" : "Restore the tower";
+    toggle.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", (b.value === "up") === towerUp));
     note.textContent = towerUp
-      ? "Tower working. Drones wait on standby."
-      : innerWidth <= 640 ? "Tower down. Drones relay the signal." : "Tower down. Drones relay the signal, a simple picture of my research.";
+      ? "The tower carries the signal. Drones stand by."
+      : innerWidth <= 640 ? "Drones relay the signal instead." : "Drones relay the signal instead, a simple picture of my research.";
   };
 
   /* The drones fade while the cards are read and come back at the end of the page. */
@@ -195,7 +198,13 @@
   const loop = (now) => { draw(now); frame = still.matches ? 0 : requestAnimationFrame(loop); };
   const start = () => { if (!frame && !still.matches) frame = requestAnimationFrame(loop); };
   const stop = () => { cancelAnimationFrame(frame); frame = 0; };
-  toggle.addEventListener("click", () => { towerUp = !towerUp; showState(); if (still.matches) draw(0); });
+  toggle.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b || (b.value === "up") === towerUp) return;
+    towerUp = !towerUp;
+    showState();
+    if (still.matches) draw(0);
+  });
   $(".scene-note").hidden = false;
   const dot = random(23), stars = $(".stars");
   for (let i = 0; i < 90; i++) el(stars, "circle", { cx: `${dot() * 100}%`, cy: `${dot() * 100}%`, r: 0.5 + dot() * 1, fill: "#dcebf8", opacity: 0.3 + dot() * 0.6 });
@@ -241,7 +250,7 @@
       el(f, "feDisplacementMap", { in: "soft", in2: "map", scale: strength, xChannelSelector: "R", yChannelSelector: "G" });
       node.style.backdropFilter = `url(#${id}) saturate(1.6)`;
     };
-    const lenses = new Map([[$(".bar"), ["lens-nav", 9, 70]], [$(".scene-note .glass"), ["lens-scene", 1.5, 90]]]);
+    const lenses = new Map([[$(".bar"), ["lens-nav", 9, 70]], [toggle, ["lens-scene", 1.5, 40]]]);
     const fit = new ResizeObserver((entries) => entries.forEach((e) => lens(e.target, ...lenses.get(e.target))));
     lenses.forEach((_, node) => fit.observe(node));
   }
