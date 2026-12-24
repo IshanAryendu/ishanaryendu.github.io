@@ -50,16 +50,16 @@
 
    /* Resume Section
    ------------------------------------------------------------------- */
-   #resume h1 { font: 16px/24px 'opensans-bold', sans-serif; }
-   #resume .main-col { padding-right: 5%; }   
+   .content h1 { font: 16px/24px 'opensans-bold', sans-serif; }
+   .content .main-col { padding-right: 5%; }   
 
    /* Testimonials Section
    ------------------------------------------------------------------- */
-   #testimonials .header-col h1:before {
+   #news .header-col h1:before {
       font-size: 66px;
       line-height: 66px;
    }
-   #testimonials blockquote p {
+   #news blockquote p {
       font-size: 22px;
       line-height: 46px;      
    }
@@ -217,14 +217,14 @@
 
    /* Resume Section
    --------------------------------------------------------------------- */
-   #resume .header-col {
+   .content .header-col {
       padding-top: 0;
       margin-bottom: 48px;
       text-align: center;
    }
-   #resume h1 { letter-spacing: 3px; }
-   #resume .main-col { padding-right: 30px; }
-   #resume h3, #resume .info { text-align: center; }
+   .content h1 { letter-spacing: 3px; }
+   .content .main-col { padding-right: 30px; }
+   .content h3, .content .info { text-align: center; }
       
    .bars { width: 100%; }
 
@@ -251,17 +251,17 @@
 
    /* Testimonials Section
    ----------------------------------------------------------------------- */
-   #testimonials .text-container { text-align: center; }
-   #testimonials h1 {
+   #news .text-container { text-align: center; }
+   #news h1 {
       font: 16px/24px 'opensans-bold', sans-serif;
       text-align: center;
       margin-bottom: 30px;
       text-shadow: 0px 1px 3px rgba(0, 0, 0, 1);
    }
-   #testimonials h1 span { display: block; }
-   #testimonials .header-col h1:before { content: none; }
-   #testimonials blockquote { padding-bottom: 24px; }
-   #testimonials blockquote p {
+   #news h1 span { display: block; }
+   #news .header-col h1:before { content: none; }
+   #news blockquote { padding-bottom: 24px; }
+   #news blockquote p {
       font-size: 20px;
       line-height: 42px;      
    }
