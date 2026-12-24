@@ -1,8 +1,3 @@
-function validEmail(email) { // see:
-  var re = /^([\w-]+(?:\.[\w-]+)*)@((?:[\w-]+\.)*\w[\w-]{0,66})\.([a-z]{2,6}(?:\.[a-z]{2})?)$/i;
-  return re.test(email);
-}
-
 function validateHuman(honeypot) {
   if (honeypot) {  //if hidden form filled up
     console.log("Robot Detected!");
@@ -71,34 +66,50 @@ function handleFormSubmit(event) {  // handles form submit withtout any jquery
   }
   
 
-  if( data.email && !validEmail(data.email) ) {   // if email is not valid show error
-    var invalidEmail = document.getElementById("email-invalid");
-    if (invalidEmail) {
-      invalidEmail.style.display = "block";
-      return false;
+  // The browser has already checked the required fields and the email format.
+  var form = event.target;
+  var button = form.querySelector("button.submit");
+  var loader = document.getElementById("image-loader");
+  var warning = document.getElementById("message-warning");
+  var success = document.getElementById("message-success");
+
+  button.disabled = true;           // prevent sending the same message twice
+  loader.style.display = "inline";
+  warning.style.display = "none";
+
+  function finish(sent) {
+    button.disabled = false;
+    loader.style.display = "none";
+    if (sent) {
+      form.style.display = "none";
+      success.style.display = "block";
+    } else {
+      warning.style.display = "block"; // keep the form so the text is not lost
     }
-  } else {
-    var url = event.target.action;  //
-    var xhr = new XMLHttpRequest();
-    xhr.open('POST', url);
-    // xhr.withCredentials = true;
-    xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-    xhr.onreadystatechange = function() {
-        console.log( xhr.status, xhr.statusText )
-        console.log(xhr.responseText);
-        document.getElementById("gform").style.display = "none"; // hide form
-        var thankYouMessage = document.getElementById("thankyou_message");
-        if (thankYouMessage) {
-          thankYouMessage.style.display = "block";
-        }
-        return;
-    };
-    // url encode form data for sending as post data
-    var encoded = Object.keys(data).map(function(k) {
-        return encodeURIComponent(k) + "=" + encodeURIComponent(data[k])
-    }).join('&')
-    xhr.send(encoded);
   }
+
+  var xhr = new XMLHttpRequest();
+  xhr.open('POST', form.action);
+  xhr.timeout = 30000;
+  xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+  xhr.onload = function() {
+    // Google Apps Script can return status 200 for a failure too, so only an
+    // explicit {"result": "success"} counts as sent.
+    var sent = false;
+    try {
+      sent = xhr.status === 200 && JSON.parse(xhr.responseText).result === "success";
+    } catch (e) {
+      sent = false;
+    }
+    finish(sent);
+  };
+  xhr.onerror = xhr.ontimeout = function() { finish(false); };
+
+  // url encode form data for sending as post data
+  var encoded = Object.keys(data).map(function(k) {
+      return encodeURIComponent(k) + "=" + encodeURIComponent(data[k]);
+  }).join('&');
+  xhr.send(encoded);
 }
 function loaded() {
   console.log("Contact form submission handler loaded successfully.");
