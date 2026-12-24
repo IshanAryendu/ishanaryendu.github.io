@@ -1,5 +1,4 @@
-@font-face { font-family: B612; src: url(../fonts/b612-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: B612; src: url(../fonts/b612-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: Montserrat; src: url(../fonts/montserrat-latin-wght-normal.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
 @font-face { font-family: "Instrument Sans"; src: url(../fonts/instrument-sans-latin-wght-normal.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
 
 /* Colors come from the palette of the Fedora Project website.
@@ -13,7 +12,7 @@
   --card: light-dark(#1f3156b0, #152139a6);
   --card-low: light-dark(#294172a3, #1f315694);
   --night: #152139;
-  --display: B612, "Segoe UI", Verdana, sans-serif;
+  --display: Montserrat, "Instrument Sans", system-ui, sans-serif;
   --gap: 16px;
   --side: max(16px, calc((100% - 1160px) / 2));
 }
@@ -23,7 +22,7 @@
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; background: light-dark(#3c6eb4, #152139); }
 body { margin: 0; color: var(--ink); font: 17px/1.6 "Instrument Sans", system-ui, sans-serif; overflow-x: clip; }
-h1, h2, h3 { font-family: var(--display); line-height: 1.25; margin: 0; text-wrap: balance; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.25; margin: 0; text-wrap: balance; }
 h3 { font-size: 20px; }
 p { margin: 0; text-wrap: pretty; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
@@ -65,7 +64,7 @@ a:hover { text-decoration-thickness: 2px; }
 .top { position: fixed; top: 12px; left: 0; right: 0; z-index: 5; padding-inline: var(--side); }
 .bar { display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 7px 0 24px; border-radius: 28px; --card: light-dark(#1f3156b8, #152139c7); --card-low: light-dark(#294172a8, #1f3156b8); }
 .top a { text-decoration: none; }
-.top .name { font: 700 17px var(--display); padding-block: 12px; }
+.top .name { font: 600 17px var(--display); padding-block: 12px; }
 .top nav { display: flex; gap: 2px; }
 .top nav a { padding: 8px 15px; border-radius: 21px; font-size: 16px; font-weight: 500; }
 .top nav a:hover { background: #ffffff24; }
@@ -88,10 +87,10 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* cards */
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); padding: 24px var(--side) 0; }
-.card { grid-column: 1 / -1; padding: 18px clamp(18px, 2.6vw, 32px) clamp(20px, 2.6vw, 30px); }
+.card { grid-column: 1 / -1; padding: clamp(20px, 2.2vw, 26px) clamp(18px, 2.6vw, 32px) clamp(20px, 2.6vw, 30px); }
 .card.half { grid-column: auto; }
-.card > h2 { display: flex; align-items: center; gap: 9px; font: 600 16px/1.4 "Instrument Sans", sans-serif; color: var(--soft); padding-bottom: 13px; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
-.card > h2 svg { width: 19px; height: 19px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.card > h2 { display: flex; align-items: center; gap: 13px; font: 600 clamp(26px, 2.7vw, 34px)/1.2 var(--display); letter-spacing: -.02em; color: #fff; padding-bottom: 16px; margin-bottom: 24px; border-bottom: 1px solid var(--line); }
+.card > h2 svg { width: 28px; height: 28px; color: var(--green); flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
 /* about */
 .about .row { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: clamp(24px, 4vw, 52px); align-items: center; }
@@ -107,13 +106,13 @@ a:hover { text-decoration-thickness: 2px; }
 /* news */
 .news a { text-decoration: none; }
 .news a:hover { text-decoration: underline; }
-.news .lead a { display: block; max-width: 25em; font: 700 clamp(23px, 2.9vw, 36px)/1.2 var(--display); letter-spacing: -.02em; text-wrap: balance; }
+.news .lead a { display: block; max-width: 25em; font: 600 clamp(23px, 2.9vw, 36px)/1.2 var(--display); letter-spacing: -.02em; text-wrap: balance; }
 .news .about-news { color: var(--soft); margin-bottom: 14px; }
 .news .src { margin-top: 8px; font-size: 16px; color: var(--soft); }
 .news .src b { color: var(--green); font-weight: 600; }
 .news ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; margin-top: 26px; }
 .news li { padding: 18px 0; border-top: 1px solid var(--line); }
-.news li > a { font: 700 18px/1.35 var(--display); }
+.news li > a { font: 600 18px/1.35 var(--display); }
 
 /* experience: one row per role, with its dates on a shared 2018 to 2026 scale */
 .jobs > li { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 10px clamp(24px, 4vw, 56px); padding-block: 22px; border-top: 1px solid var(--line); }
