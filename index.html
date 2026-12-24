@@ -6,7 +6,7 @@
   <meta name="description" content="Ishan Aryendu is a PhD researcher at Stevens Institute of Technology working on autonomous aerial systems, wireless communications, privacy-preserving AI and efficient machine learning.">
   <meta name="author" content="Ishan Aryendu">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1246c9">
+  <meta name="theme-color" content="#3c6eb4">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/site.css">
   <script>document.documentElement.classList.add("js")</script>
@@ -14,8 +14,14 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
+  <div class="sky live" aria-hidden="true">
+    <svg class="stars" width="100%" height="65%"></svg>
+    <div class="clouds"></div>
+    <svg id="scene"></svg>
+  </div>
+
   <header class="top">
-    <div class="wrap">
+    <div class="glass bar">
       <a class="name" href="#home">Ishan Aryendu</a>
       <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
       <nav id="nav" aria-label="Main">
@@ -31,64 +37,60 @@
 
   <main id="main">
     <section class="hero" id="home">
-      <svg id="scene" aria-hidden="true"></svg>
-      <div class="wrap">
+      <div class="opening">
         <h1>Ishan<br>Aryendu</h1>
         <p class="intro">I&rsquo;m a PhD researcher at Stevens Institute of Technology, working on aerial networks, private AI and efficient machine learning.</p>
         <div class="actions">
-          <a class="button" href="https://www.linkedin.com/in/ishanaryendu/" target="_blank" rel="noopener">Message me on LinkedIn</a>
-          <a class="button ghost" href="#publications">Read my papers</a>
+          <a class="button glass bright" href="https://www.linkedin.com/in/ishanaryendu/" target="_blank" rel="noopener">Message me on LinkedIn</a>
+          <a class="button glass second" href="#publications">Read my papers</a>
         </div>
       </div>
       <div class="scene-note" hidden>
-        <div class="wrap">
+        <div class="glass">
           <p id="scene-text" aria-live="polite"></p>
           <button type="button" id="tower">Restore the tower</button>
         </div>
       </div>
     </section>
 
-    <section class="band about" id="about">
-      <div class="wrap">
-        <img src="images/profile.jpg" width="486" height="486" alt="Portrait of Ishan Aryendu">
+    <div class="cards">
+      <section class="card glass about" id="about">
+        <h2><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="6.5" r="3.5"/><path d="M3.5 17c.6-3.6 3.2-5.2 6.5-5.2s5.9 1.6 6.5 5.2"/></svg>About me</h2>
+        <div class="row">
+          <img src="images/profile.jpg" width="486" height="486" alt="Portrait of Ishan Aryendu">
         <div>
           <p class="big">I study how drones and electric aircraft can stay connected, how AI can work with sensitive data without exposing it, and how to make machine learning run efficiently.</p>
           <p>I pair that research with engineering. I spent two summers at Meta on the PyTorch compiler and edge teams, one at Amazon, and more than three years building enterprise software before graduate school.</p>
           <p>Away from work, you can find me practicing yoga, meditating, travelling or eating pizza.</p>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="band research" id="research">
-      <div class="wrap">
-        <h2>Research</h2>
+      <section class="card glass" id="research">
+        <h2><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 9h10M5 9V6.5M15 9V6.5M2 6h6M12 6h6M8 9l-2 5M12 9l2 5"/></svg>Research</h2>
         <div class="areas">
           <article>
-            <svg viewBox="0 0 360 200" aria-hidden="true"><g fill="none" stroke="#ffffff40" stroke-width="1.5"><circle cx="180" cy="104" r="34"/><circle cx="180" cy="104" r="68"/><circle cx="180" cy="104" r="102"/><circle cx="180" cy="104" r="136"/></g><path d="M40 160L112 72L196 112L262 48L326 96" fill="none" stroke="#ff9ccb" stroke-width="3"/><path d="M40 160L196 112L326 96M112 72L262 48" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/><g fill="#fff"><circle cx="40" cy="160" r="8"/><circle cx="112" cy="72" r="11"/><circle cx="196" cy="112" r="11"/><circle cx="262" cy="48" r="11"/><circle cx="326" cy="96" r="8"/></g></svg>
+            <svg viewBox="0 0 360 200" aria-hidden="true"><g fill="none" stroke="#ffffff40" stroke-width="1.5"><circle cx="180" cy="104" r="34"/><circle cx="180" cy="104" r="68"/><circle cx="180" cy="104" r="102"/><circle cx="180" cy="104" r="136"/></g><path d="M40 160L112 72L196 112L262 48L326 96" fill="none" stroke="#bbed97" stroke-width="3"/><path d="M40 160L196 112L326 96M112 72L262 48" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/><g fill="#fff"><circle cx="40" cy="160" r="8"/><circle cx="112" cy="72" r="11"/><circle cx="196" cy="112" r="11"/><circle cx="262" cy="48" r="11"/><circle cx="326" cy="96" r="8"/></g></svg>
             <h3>Networks in the air</h3>
             <p>Drones and electric aircraft (eVTOL) need links that stay fast and reliable while everything moves. I develop navigation, routing and spectrum-allocation methods for them using reinforcement learning and game theory. <a href="https://doi.org/10.1109/TVT.2025.3601556" target="_blank" rel="noopener">AURA-GreeN</a> coordinates drones as backup cell towers.</p>
           </article>
           <article>
-            <svg viewBox="0 0 360 200" aria-hidden="true"><path d="M20 100L22 94.2L24 95.9L26 97.7L28 99.7L30 101.7L32 103.6L34 105.3L36 106.8L38 107.9L40 108.7L42 109.0L44 108.9L46 108.3L48 107.3L50 106.0L52 104.4L54 102.5L56 100.5L58 98.6L60 96.6L62 94.9L64 93.4L66 92.2L68 91.4L70 90.9L72 90.8L74 90.8L76 90.6L78 89.7L80 87.6L82 83.8L84 78.3L86 71.7L88 65.4L90 61.1L92 60.4L94 63.9L96 70.8L98 79.5L100 88.1L102 108.1L104 122.4L106 133.8L108 138.1L110 133.7L112 123.3L114 111.9L116 103.1L118 97.5L120 94.4L122 92.6L124 91.6L126 91.1L128 91.0L130 91.4L132 92.2L134 93.4L136 94.9L138 96.7L140 98.6L142 100.6L144 102.6L146 104.4L148 106.0L150 107.4L152 108.3L154 108.9L156 109.0L158 108.7L160 107.9L162 106.8L164 105.3" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M180 28v144" stroke="#ff9ccb" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/><rect x="196" y="38" width="14" height="14" rx="3" fill="#ffffff59"/><rect x="214" y="38" width="14" height="14" rx="3" fill="#ff9ccb"/><rect x="232" y="38" width="14" height="14" rx="3" fill="#fff"/><rect x="250" y="38" width="14" height="14" rx="3" fill="#ffffff2e"/><rect x="268" y="38" width="14" height="14" rx="3" fill="#ffffff2e"/><rect x="286" y="38" width="14" height="14" rx="3" fill="#ffffff59"/><rect x="304" y="38" width="14" height="14" rx="3" fill="#fff"/><rect x="322" y="38" width="14" height="14" rx="3" fill="#fff"/><rect x="196" y="56" width="14" height="14" rx="3" fill="#fff"/><rect x="214" y="56" width="14" height="14" rx="3" fill="#ffffff2e"/><rect x="232" y="56" width="14" height="14" rx="3" fill="#ff9ccb"/><rect x="250" y="56" width="14" height="14" rx="3" fill="#fff"/><rect x="268" y="56" width="14" height="14" rx="3" fill="#ffffff59"/><rect x="286" y="56" width="14" height="14" rx="3" fill="#ff9ccb"/><rect x="304" y="56" width="14" height="14" rx="3" fill="#ff9ccb"/><rect x="322" y="56" width="14" height="14" rx="3" fill="#ffffff59"/><rect x="196" y="74" width="14" height="14" rx="3" fill="#fff"/><rect x="214" y="74" width="14" height="14" rx="3" fill="#ff9ccb"/><rect x="232" y="74" width="14" height="14" rx="3" fill="#ffffff59"/><rect x="250" y="74" width="14" height="14" rx="3" fill="#fff"/><rect x="268" y="74" width="14" height="14" rx="3" fill="#ff9ccb"/><rect x="286" y="74" width="14" height="14" rx="3" fill="#ff9ccb"/><rect x="304" y="74" width="14" height="14" rx="3" fill="#ffffff59"/><rect x="322" y="74" width="14" height="14" rx="3" fill="#ffffff59"/><rect x="196" y="92" width="14" height="14" rx="3" fill="#ff9ccb"/><rect x="214" y="92" width="14" height="14" rx="3" fill="#ff9ccb"/><rect x="232" y="92" width="14" height="14" rx="3" fill="#ff9ccb"/><rect x="250" y="92" width="14" height="14" rx="3" fill="#fff"/><rect x="268" y="92" width="14" height="14" rx="3" fill="#ff9ccb"/><rect x="286" y="92" width="14" height="14" rx="3" fill="#ffffff2e"/><rect x="304" y="92" width="14" height="14" rx="3" fill="#ffffff59"/><rect x="322" y="92" width="14" height="14" rx="3" fill="#ffffff59"/><rect x="196" y="110" width="14" height="14" rx="3" fill="#ffffff59"/><rect x="214" y="110" width="14" height="14" rx="3" fill="#ffffff2e"/><rect x="232" y="110" width="14" height="14" rx="3" fill="#ff9ccb"/><rect x="250" y="110" width="14" height="14" rx="3" fill="#fff"/><rect x="268" y="110" width="14" height="14" rx="3" fill="#ff9ccb"/><rect x="286" y="110" width="14" height="14" rx="3" fill="#fff"/><rect x="304" y="110" width="14" height="14" rx="3" fill="#ff9ccb"/><rect x="322" y="110" width="14" height="14" rx="3" fill="#ff9ccb"/><rect x="196" y="128" width="14" height="14" rx="3" fill="#ffffff59"/><rect x="214" y="128" width="14" height="14" rx="3" fill="#ffffff2e"/><rect x="232" y="128" width="14" height="14" rx="3" fill="#ffffff2e"/><rect x="250" y="128" width="14" height="14" rx="3" fill="#ff9ccb"/><rect x="268" y="128" width="14" height="14" rx="3" fill="#ffffff2e"/><rect x="286" y="128" width="14" height="14" rx="3" fill="#ffffff2e"/><rect x="304" y="128" width="14" height="14" rx="3" fill="#ffffff59"/><rect x="322" y="128" width="14" height="14" rx="3" fill="#ffffff59"/><rect x="196" y="146" width="14" height="14" rx="3" fill="#ff9ccb"/><rect x="214" y="146" width="14" height="14" rx="3" fill="#ff9ccb"/><rect x="232" y="146" width="14" height="14" rx="3" fill="#fff"/><rect x="250" y="146" width="14" height="14" rx="3" fill="#fff"/><rect x="268" y="146" width="14" height="14" rx="3" fill="#fff"/><rect x="286" y="146" width="14" height="14" rx="3" fill="#ffffff2e"/><rect x="304" y="146" width="14" height="14" rx="3" fill="#ff9ccb"/><rect x="322" y="146" width="14" height="14" rx="3" fill="#ffffff2e"/></svg>
+            <svg viewBox="0 0 360 200" aria-hidden="true"><path d="M20 100L22 94.2L24 95.9L26 97.7L28 99.7L30 101.7L32 103.6L34 105.3L36 106.8L38 107.9L40 108.7L42 109.0L44 108.9L46 108.3L48 107.3L50 106.0L52 104.4L54 102.5L56 100.5L58 98.6L60 96.6L62 94.9L64 93.4L66 92.2L68 91.4L70 90.9L72 90.8L74 90.8L76 90.6L78 89.7L80 87.6L82 83.8L84 78.3L86 71.7L88 65.4L90 61.1L92 60.4L94 63.9L96 70.8L98 79.5L100 88.1L102 108.1L104 122.4L106 133.8L108 138.1L110 133.7L112 123.3L114 111.9L116 103.1L118 97.5L120 94.4L122 92.6L124 91.6L126 91.1L128 91.0L130 91.4L132 92.2L134 93.4L136 94.9L138 96.7L140 98.6L142 100.6L144 102.6L146 104.4L148 106.0L150 107.4L152 108.3L154 108.9L156 109.0L158 108.7L160 107.9L162 106.8L164 105.3" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M180 28v144" stroke="#bbed97" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/><rect x="196" y="38" width="14" height="14" rx="3" fill="#ffffff59"/><rect x="214" y="38" width="14" height="14" rx="3" fill="#bbed97"/><rect x="232" y="38" width="14" height="14" rx="3" fill="#fff"/><rect x="250" y="38" width="14" height="14" rx="3" fill="#ffffff2e"/><rect x="268" y="38" width="14" height="14" rx="3" fill="#ffffff2e"/><rect x="286" y="38" width="14" height="14" rx="3" fill="#ffffff59"/><rect x="304" y="38" width="14" height="14" rx="3" fill="#fff"/><rect x="322" y="38" width="14" height="14" rx="3" fill="#fff"/><rect x="196" y="56" width="14" height="14" rx="3" fill="#fff"/><rect x="214" y="56" width="14" height="14" rx="3" fill="#ffffff2e"/><rect x="232" y="56" width="14" height="14" rx="3" fill="#bbed97"/><rect x="250" y="56" width="14" height="14" rx="3" fill="#fff"/><rect x="268" y="56" width="14" height="14" rx="3" fill="#ffffff59"/><rect x="286" y="56" width="14" height="14" rx="3" fill="#bbed97"/><rect x="304" y="56" width="14" height="14" rx="3" fill="#bbed97"/><rect x="322" y="56" width="14" height="14" rx="3" fill="#ffffff59"/><rect x="196" y="74" width="14" height="14" rx="3" fill="#fff"/><rect x="214" y="74" width="14" height="14" rx="3" fill="#bbed97"/><rect x="232" y="74" width="14" height="14" rx="3" fill="#ffffff59"/><rect x="250" y="74" width="14" height="14" rx="3" fill="#fff"/><rect x="268" y="74" width="14" height="14" rx="3" fill="#bbed97"/><rect x="286" y="74" width="14" height="14" rx="3" fill="#bbed97"/><rect x="304" y="74" width="14" height="14" rx="3" fill="#ffffff59"/><rect x="322" y="74" width="14" height="14" rx="3" fill="#ffffff59"/><rect x="196" y="92" width="14" height="14" rx="3" fill="#bbed97"/><rect x="214" y="92" width="14" height="14" rx="3" fill="#bbed97"/><rect x="232" y="92" width="14" height="14" rx="3" fill="#bbed97"/><rect x="250" y="92" width="14" height="14" rx="3" fill="#fff"/><rect x="268" y="92" width="14" height="14" rx="3" fill="#bbed97"/><rect x="286" y="92" width="14" height="14" rx="3" fill="#ffffff2e"/><rect x="304" y="92" width="14" height="14" rx="3" fill="#ffffff59"/><rect x="322" y="92" width="14" height="14" rx="3" fill="#ffffff59"/><rect x="196" y="110" width="14" height="14" rx="3" fill="#ffffff59"/><rect x="214" y="110" width="14" height="14" rx="3" fill="#ffffff2e"/><rect x="232" y="110" width="14" height="14" rx="3" fill="#bbed97"/><rect x="250" y="110" width="14" height="14" rx="3" fill="#fff"/><rect x="268" y="110" width="14" height="14" rx="3" fill="#bbed97"/><rect x="286" y="110" width="14" height="14" rx="3" fill="#fff"/><rect x="304" y="110" width="14" height="14" rx="3" fill="#bbed97"/><rect x="322" y="110" width="14" height="14" rx="3" fill="#bbed97"/><rect x="196" y="128" width="14" height="14" rx="3" fill="#ffffff59"/><rect x="214" y="128" width="14" height="14" rx="3" fill="#ffffff2e"/><rect x="232" y="128" width="14" height="14" rx="3" fill="#ffffff2e"/><rect x="250" y="128" width="14" height="14" rx="3" fill="#bbed97"/><rect x="268" y="128" width="14" height="14" rx="3" fill="#ffffff2e"/><rect x="286" y="128" width="14" height="14" rx="3" fill="#ffffff2e"/><rect x="304" y="128" width="14" height="14" rx="3" fill="#ffffff59"/><rect x="322" y="128" width="14" height="14" rx="3" fill="#ffffff59"/><rect x="196" y="146" width="14" height="14" rx="3" fill="#bbed97"/><rect x="214" y="146" width="14" height="14" rx="3" fill="#bbed97"/><rect x="232" y="146" width="14" height="14" rx="3" fill="#fff"/><rect x="250" y="146" width="14" height="14" rx="3" fill="#fff"/><rect x="268" y="146" width="14" height="14" rx="3" fill="#fff"/><rect x="286" y="146" width="14" height="14" rx="3" fill="#ffffff2e"/><rect x="304" y="146" width="14" height="14" rx="3" fill="#bbed97"/><rect x="322" y="146" width="14" height="14" rx="3" fill="#ffffff2e"/></svg>
             <h3>AI that protects private data</h3>
             <p>I design human activity recognition systems that protect both sensor data and memory access patterns, using fully homomorphic encryption and oblivious RAM. Recent work includes <a href="https://doi.org/10.1145/3803414" target="_blank" rel="noopener">RAHAS</a> and an <a href="https://doi.org/10.1109/MILCOM64451.2025.11310056" target="_blank" rel="noopener">FHE-ORAM architecture</a>.</p>
           </article>
           <article>
-            <svg viewBox="0 0 360 200" aria-hidden="true"><g stroke="#ffffff33" stroke-width="1.5"><path d="M24 44H348M24 84H348M24 124H348M24 180H348"/></g><path d="M24 44.0L28 47.7L32 51.4L36 55.0L40 58.5L44 62.0L48 65.4L52 68.8L56 72.1L60 75.3L64 78.5L68 81.6L72 84.7L76 87.7L80 90.6L84 93.5L88 96.3L92 99.1L96 101.8L100 104.4L104 107.0L108 109.6L112 112.0L116 114.4L120 116.8L124 119.1L128 121.3L132 123.5L136 125.6L140 127.6L144 129.6L148 131.6L152 133.4L156 135.2L160 137.0L164 138.7L168 140.3L172 141.9L176 143.4L180 144.9L184 146.3L188 147.6L192 148.9L196 150.1L200 151.3L204 152.4L208 153.4L212 154.4L216 155.3L220 156.2L224 157.0L228 157.7L232 158.4L236 159.0L240 159.6L244 160.1L248 160.5L252 160.9L256 161.3L260 161.5L264 161.7L268 161.9L272 162.0L276 162.0L280 161.8L284 161.1L288 160.0L292 158.4L296 156.3L300 153.8L304 150.9L308 147.5L312 143.6L316 139.3L320 134.6L324 129.3L328 123.7L332 117.6L336 111.0L340 104.0L344 96.5L348 88.5" fill="none" stroke="#fff" stroke-width="3"/><circle cx="48" cy="65.4" r="6" fill="#fff"/><circle cx="120" cy="116.8" r="6" fill="#fff"/><circle cx="330" cy="120.7" r="6" fill="#fff"/><circle cx="186" cy="146.9" r="6" fill="#fff"/><circle cx="232" cy="158.4" r="6" fill="#fff"/><circle cx="302" cy="152.4" r="6" fill="#fff"/><circle cx="276" cy="162.0" r="11" fill="#ff9ccb"/></svg>
+            <svg viewBox="0 0 360 200" aria-hidden="true"><g stroke="#ffffff33" stroke-width="1.5"><path d="M24 44H348M24 84H348M24 124H348M24 180H348"/></g><path d="M24 44.0L28 47.7L32 51.4L36 55.0L40 58.5L44 62.0L48 65.4L52 68.8L56 72.1L60 75.3L64 78.5L68 81.6L72 84.7L76 87.7L80 90.6L84 93.5L88 96.3L92 99.1L96 101.8L100 104.4L104 107.0L108 109.6L112 112.0L116 114.4L120 116.8L124 119.1L128 121.3L132 123.5L136 125.6L140 127.6L144 129.6L148 131.6L152 133.4L156 135.2L160 137.0L164 138.7L168 140.3L172 141.9L176 143.4L180 144.9L184 146.3L188 147.6L192 148.9L196 150.1L200 151.3L204 152.4L208 153.4L212 154.4L216 155.3L220 156.2L224 157.0L228 157.7L232 158.4L236 159.0L240 159.6L244 160.1L248 160.5L252 160.9L256 161.3L260 161.5L264 161.7L268 161.9L272 162.0L276 162.0L280 161.8L284 161.1L288 160.0L292 158.4L296 156.3L300 153.8L304 150.9L308 147.5L312 143.6L316 139.3L320 134.6L324 129.3L328 123.7L332 117.6L336 111.0L340 104.0L344 96.5L348 88.5" fill="none" stroke="#fff" stroke-width="3"/><circle cx="48" cy="65.4" r="6" fill="#fff"/><circle cx="120" cy="116.8" r="6" fill="#fff"/><circle cx="330" cy="120.7" r="6" fill="#fff"/><circle cx="186" cy="146.9" r="6" fill="#fff"/><circle cx="232" cy="158.4" r="6" fill="#fff"/><circle cx="302" cy="152.4" r="6" fill="#fff"/><circle cx="276" cy="162.0" r="11" fill="#bbed97"/></svg>
             <h3>Efficient machine learning</h3>
             <p>I work on making models faster to tune and practical on small devices, from <a href="https://doi.org/10.1109/ACCESS.2024.3444601" target="_blank" rel="noopener">radiology diagnosis at the edge</a> to PyTorch compiler autotuning. At PyTorch Conference 2026 I presented &ldquo;Retrieval-Augmented Autotuning: Navigating the Quality&ndash;Readiness Frontier with Historical Evidence.&rdquo;</p>
           </article>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="band news" id="news">
-      <div class="wrap">
-        <div class="head">
-          <h2>In the news</h2>
-          <p>Coverage of AURA-GreeN, our research on drones that act as backup cell towers.</p>
-        </div>
+      <section class="card glass news" id="news">
+        <h2><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h11v12H4.5A1.5 1.5 0 0 1 3 14.5zM14 8h3v6.5a1.5 1.5 0 0 1-3 0M6 7.5h5M6 10.5h5M6 13h3"/></svg>In the news</h2>
         <div class="lead">
+          <p class="about-news">Coverage of AURA-GreeN, our research on drones that act as backup cell towers.</p>
           <a href="https://www.techradar.com/pro/your-smartphone-could-get-its-signal-from-the-sky-thanks-to-an-amazing-drone-armada-that-complements-traditional-cell-towers" target="_blank" rel="noopener">Your smartphone could get its signal from the sky — thanks to an amazing drone armada that complements traditional cell towers</a>
           <p class="src"><b>TechRadar Pro</b>, 30 March 2026</p>
         </div>
@@ -118,107 +120,139 @@
             <p class="src"><b>sUAS News</b>, 24 March 2026</p>
           </li>
         </ul>
-      </div>
-    </section>
+      </section>
 
-    <section class="band" id="experience">
-      <div class="wrap">
-        <h2>Experience</h2>
+      <section class="card glass" id="experience">
+        <h2><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v4.3l3 1.7"/></svg>Experience</h2>
         <ol class="jobs">
-        <li>
-          <p class="when">Jun 2026 &ndash; Aug 2026</p>
-          <div>
-            <h3>Meta</h3>
-            <p class="role">Software Developer Intern, PyTorch Compiler Team (Helion)</p>
-            <ul>
+          <li>
+            <div class="main">
+              <div>
+                <h3>Meta</h3>
+                <p class="role">Software Developer Intern, PyTorch Compiler Team (Helion)</p>
+              </div>
+              <ul>
               <li>Optimized LFBO search in the Helion autotuner, reducing its runtime by 10% while keeping kernel performance identical.</li>
               <li>Improved LLM autotuner performance by more than 1.5&times; while using less than 15% of the original tuning time.</li>
             </ul>
-          </div>
-        </li>
-        <li>
-          <p class="when">May 2025 &ndash; Aug 2025</p>
-          <div>
-            <h3>Meta</h3>
-            <p class="role">Software Developer Intern, PyTorch Edge Team (ExecuTorch)</p>
-            <ul>
+            </div>
+            <div class="dates">
+              <p class="when">Jun 2026 &ndash; Aug 2026</p>
+              <span class="span" aria-hidden="true"><i style="--a:93.5%;--b:3.7%"></i></span>
+              <p class="ends" aria-hidden="true"><span>2018</span><span>2026</span></p>
+            </div>
+          </li>
+          <li>
+            <div class="main">
+              <div>
+                <h3>Meta</h3>
+                <p class="role">Software Developer Intern, PyTorch Edge Team (ExecuTorch)</p>
+              </div>
+              <ul>
               <li>Built an Android application that deploys convolutional neural networks through ExecuTorch, with on-device fine-tuning for privacy and lower perceived latency.</li>
               <li>Prototyped on-device LoRA fine-tuning for Llama 3.2 1B, improving personalization accuracy by 15% with runtime below 200 ms on a Pixel 8.</li>
             </ul>
-          </div>
-        </li>
-        <li>
-          <p class="when">Aug 2023 &ndash; Present</p>
-          <div>
-            <h3>Stevens Institute of Technology</h3>
-            <p class="role">Research Assistant</p>
-            <ul>
+            </div>
+            <div class="dates">
+              <p class="when">May 2025 &ndash; Aug 2025</p>
+              <span class="span" aria-hidden="true"><i style="--a:81.5%;--b:14.8%"></i></span>
+              <p class="ends" aria-hidden="true"><span>2018</span><span>2026</span></p>
+            </div>
+          </li>
+          <li>
+            <div class="main">
+              <div>
+                <h3>Stevens Institute of Technology</h3>
+                <p class="role">Research Assistant</p>
+              </div>
+              <ul>
               <li>Develop reinforcement-learning simulations for eVTOL communication networks, optimizing relay routing for signal quality, latency and data rate.</li>
               <li>Apply Cournot and Stackelberg game-theoretic models to spectrum allocation, wireless resource management and multi-agent coordination.</li>
               <li>Design privacy-preserving human activity recognition with fully homomorphic encryption and oblivious RAM.</li>
               <li>Mentor undergraduate students in research methods and technical project development.</li>
             </ul>
-          </div>
-        </li>
-        <li>
-          <p class="when">Jun 2023 &ndash; Aug 2023</p>
-          <div>
-            <h3>Amazon</h3>
-            <p class="role">Software Developer Intern</p>
-            <ul>
+            </div>
+            <div class="dates">
+              <p class="when">Aug 2023 &ndash; Present</p>
+              <span class="span" aria-hidden="true"><i style="--a:62.0%;--b:0.0%"></i></span>
+              <p class="ends" aria-hidden="true"><span>2018</span><span>2026</span></p>
+            </div>
+          </li>
+          <li>
+            <div class="main">
+              <div>
+                <h3>Amazon</h3>
+                <p class="role">Software Developer Intern</p>
+              </div>
+              <ul>
               <li>Developed a JavaScript checklist for the code review portal, reducing rework by 30% and improving code quality metrics by 25%.</li>
               <li>Added touch-gesture support for bottom-sheet filters to simplify navigation.</li>
             </ul>
-          </div>
-        </li>
-        <li>
-          <p class="when">Sep 2021 &ndash; Dec 2021</p>
-          <div>
-            <h3>Deloitte India Offices of the US</h3>
-            <p class="role">Analyst</p>
-            <ul>
+            </div>
+            <div class="dates">
+              <p class="when">Jun 2023 &ndash; Aug 2023</p>
+              <span class="span" aria-hidden="true"><i style="--a:60.2%;--b:37.0%"></i></span>
+              <p class="ends" aria-hidden="true"><span>2018</span><span>2026</span></p>
+            </div>
+          </li>
+          <li>
+            <div class="main">
+              <div>
+                <h3>Deloitte India Offices of the US</h3>
+                <p class="role">Analyst</p>
+              </div>
+              <ul>
               <li>Led SAP S/4HANA integration with Apache Pulsar to streamline data processing and logging, saving the team more than 20 hours of manual work.</li>
             </ul>
-          </div>
-        </li>
-        <li>
-          <p class="when">Jun 2018 &ndash; Aug 2021</p>
-          <div>
-            <h3>Tata Consultancy Services</h3>
-            <p class="role">System Engineer</p>
-            <ul>
+            </div>
+            <div class="dates">
+              <p class="when">Sep 2021 &ndash; Dec 2021</p>
+              <span class="span" aria-hidden="true"><i style="--a:40.7%;--b:55.6%"></i></span>
+              <p class="ends" aria-hidden="true"><span>2018</span><span>2026</span></p>
+            </div>
+          </li>
+          <li>
+            <div class="main">
+              <div>
+                <h3>Tata Consultancy Services</h3>
+                <p class="role">System Engineer</p>
+              </div>
+              <ul>
               <li>Designed e-commerce integrations between SAP R3 and SAP BW/4HANA using SAP PO and REST APIs, contributing to a 30% increase in B2B revenue.</li>
               <li>Built a disaster recovery system and mentored four developers during an SAP S/4HANA upgrade that reduced transaction time by 15%.</li>
             </ul>
-          </div>
-        </li>
+            </div>
+            <div class="dates">
+              <p class="when">Jun 2018 &ndash; Aug 2021</p>
+              <span class="span" aria-hidden="true"><i style="--a:4.6%;--b:59.3%"></i></span>
+              <p class="ends" aria-hidden="true"><span>2018</span><span>2026</span></p>
+            </div>
+          </li>
         </ol>
-        <div class="two">
-          <div>
-            <h2>Education</h2>
-            <ul>
+      </section>
+
+      <section class="card half glass" id="education">
+        <h2><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8l8-4 8 4-8 4zM5.5 10v4c2.5 2 6.5 2 9 0v-4"/></svg>Education</h2>
+        <ul>
               <li><h3>Stevens Institute of Technology</h3><span>PhD in Systems Engineering, GPA 3.95/4.0</span><span class="when">Expected Dec 2026</span></li>
               <li><h3>Stevens Institute of Technology</h3><span>Master of Computer Science, GPA 3.83/4.0</span><span class="when">Dec 2023</span></li>
               <li><h3>College of Engineering and Technology, Bhubaneswar</h3><span>Bachelor&rsquo;s degree in Computer Science and Engineering, CGPA 8.46/10</span><span class="when">May 2018</span></li>
             </ul>
-          </div>
-          <div>
-            <h2>Skills</h2>
-            <ul>
+      </section>
+
+      <section class="card half glass" id="skills">
+        <h2><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5.5L2.5 10 7 14.5M13 5.5l4.5 4.5-4.5 4.5"/></svg>Skills</h2>
+        <ul>
               <li><h3>Programming</h3><span>Python, Java, JavaScript, C, R, SQL, HTML, CSS</span></li>
               <li><h3>Frameworks and tools</h3><span>PyTorch, Helion, ExecuTorch, Unsloth AI, Pandas, NumPy, Java EE, Docker, Git, Unix</span></li>
               <li><h3>Data and enterprise systems</h3><span>MySQL, Oracle, PostgreSQL, SQLite, SAP HANA, SAP S/4HANA, SAP PO</span></li>
               <li><h3>Certifications</h3><span>Microsoft Azure AZ-900, DP-900 and AZ-104</span></li>
             </ul>
-          </div>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="band pubs" id="publications">
-      <div class="wrap">
-        <h2>Publications</h2>
-        <p class="intro">The full record is on <a href="https://scholar.google.com/citations?user=uYOPCdAAAAAJ" target="_blank" rel="noopener">Google Scholar</a> and <a href="https://orcid.org/0000-0003-4340-565X" target="_blank" rel="noopener">ORCID</a>.</p>
+      <section class="card glass" id="publications">
+        <h2><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 5.5C8 4 5.5 3.8 3 4v11.5c2.5-.2 5 0 7 1.5 2-1.5 4.5-1.7 7-1.5V4c-2.5-.2-5 0-7 1.5zM10 5.5V17"/></svg>Publications</h2>
+        <p>The full record is on <a href="https://scholar.google.com/citations?user=uYOPCdAAAAAJ" target="_blank" rel="noopener">Google Scholar</a> and <a href="https://orcid.org/0000-0003-4340-565X" target="_blank" rel="noopener">ORCID</a>.</p>
         <div class="filters" role="group" aria-label="Filter publications" hidden>
           <button type="button" value="all" aria-pressed="true">All 16</button>
           <button type="button" value="Journal" aria-pressed="false">Journal articles 7</button>
@@ -355,26 +389,27 @@
           <span class="kind">Conference</span>
         </li>
         </ol>
-        <div class="review">
-          <h3>Peer review</h3>
-          <p>I review for IEEE Internet of Things Journal, IEEE Access, IEEE Transactions on Mobile Computing, Journal of Parallel and Distributed Computing, JMIR Research Protocols, JMIR Dermatology and JMIR Medical Education.</p>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="band contact" id="contact">
-      <div class="wrap">
-        <div>
-          <h2>Let&rsquo;s connect</h2>
-          <p>Interested in working together, or want to grab a coffee and talk about my experience?</p>
+      <section class="card glass" id="review">
+        <h2><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M6.8 10.3l2.2 2.2 4.3-4.7"/></svg>Peer review</h2>
+        <p>I review for IEEE Internet of Things Journal, IEEE Access, IEEE Transactions on Mobile Computing, Journal of Parallel and Distributed Computing, JMIR Research Protocols, JMIR Dermatology and JMIR Medical Education.</p>
+      </section>
+
+      <section class="card glass contact" id="contact">
+        <h2><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5h14v9.5H9l-4 3v-3H3z"/></svg>Contact</h2>
+        <div class="row">
+          <div>
+            <h3>Let&rsquo;s connect</h3>
+            <p>Interested in working together, or want to grab a coffee and talk about my experience?</p>
+          </div>
+          <a class="button glass bright" href="https://www.linkedin.com/in/ishanaryendu/" target="_blank" rel="noopener">Message me on LinkedIn</a>
         </div>
-        <a class="button" href="https://www.linkedin.com/in/ishanaryendu/" target="_blank" rel="noopener">Message me on LinkedIn</a>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
   <footer>
-    <div class="wrap">
       <ul>
         <li><a href="https://www.linkedin.com/in/ishanaryendu/" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href="https://github.com/IshanAryendu" target="_blank" rel="noopener">GitHub</a></li>
@@ -382,7 +417,6 @@
         <li><a href="https://orcid.org/0000-0003-4340-565X" target="_blank" rel="noopener">ORCID</a></li>
       </ul>
       <p>&copy; 2026 Ishan Aryendu</p>
-    </div>
   </footer>
   <script src="js/site.js"></script>
 </body>

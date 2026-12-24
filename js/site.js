@@ -12,14 +12,11 @@
     if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menu.focus(); }
   });
   const links = new Map([...nav.querySelectorAll("a")].map((a) => [a.hash.slice(1), a]));
-  const spy = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      const a = links.get(e.target.id);
-      if (!a) continue;
-      if (e.isIntersecting) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
-    }
-  }, { rootMargin: "-45% 0px -54% 0px" });
-  document.querySelectorAll("main > section[id]").forEach((s) => spy.observe(s));
+  const marked = [...document.querySelectorAll("main section[id]")].filter((x) => links.has(x.id));
+  const spy = () => {
+    const now = marked.filter((x) => x.getBoundingClientRect().top < innerHeight * 0.45).pop();
+    links.forEach((a, id) => { if (now && id === now.id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+  };
 
   /* Publication filter */
   const filters = $(".filters");
@@ -32,18 +29,18 @@
   });
 
   /* Opening scene: drones carry the signal when the near tower is down. */
-  const hero = $(".hero"), svg = $("#scene"), toggle = $("#tower"), note = $("#scene-text");
+  const hero = $(".hero"), sky = $(".sky"), svg = $("#scene"), toggle = $("#tower"), note = $("#scene-text");
   const el = (parent, tag, attrs) => {
     const n = document.createElementNS(NS, tag);
     for (const k in attrs) n.setAttribute(k, attrs[k]);
     parent.append(n);
     return n;
   };
-  let towerUp = false, W = 0, H = 0, ground = 0, near, far, phones = [], drones = [], links2 = [], packets = [], nearG, nearWaves, frame = 0;
+  let towerUp = false, live = 1, air, W = 0, H = 0, ground = 0, near, far, phones = [], drones = [], links2 = [], packets = [], nearG, nearWaves, frame = 0;
 
   const random = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
-  const skyline = (seed, fill, min, max, step, windows) => {
+  const skyline = (id, seed, fill, min, max, step, windows) => {
     const r = random(seed);
     let d = "", lit = "";
     for (let x = -10; x < W + 10;) {
@@ -53,8 +50,9 @@
         for (let u = x + 8; u < x + w - 8; u += 12) if (r() < 0.22) lit += `M${u} ${y}h4v6h-4z`;
       x += w + (r() < 0.3 ? step * 0.4 : 0);
     }
-    el(svg, "path", { d, fill });
-    if (lit) el(svg, "path", { d: lit, fill: "#ffd9ea", opacity: 0.75 });
+    const g = el(svg, "g", { id });
+    el(g, "path", { d, fill });
+    if (lit) el(g, "path", { d: lit, fill: "#e9f9dd", opacity: 0.75 });
   };
 
   const mast = (x, h, label, beside) => {
@@ -70,46 +68,57 @@
       const y = ground - h, k = q * 0.7;
       el(waves, "path", { d: `M${x - k} ${y - k}A${q} ${q} 0 0 0 ${x - k} ${y + k}M${x + k} ${y - k}A${q} ${q} 0 0 1 ${x + k} ${y + k}` });
     }
-    el(g, "circle", { cx: x, cy: ground - h, r: 4, fill: "#ff9ccb", stroke: "none" });
+    el(g, "circle", { cx: x, cy: ground - h, r: 4, fill: "#bbed97", stroke: "none" });
     const t = el(svg, "text", { x: beside ? x - 32 : x, y: ground - h + (beside ? 5 : -34), fill: "#fff", "font-size": 14, "text-anchor": beside ? "end" : "middle", "font-family": "Instrument Sans, sans-serif" });
     t.textContent = label;
     return { x, y: ground - h, g, waves, t };
   };
 
   const build = () => {
-    W = hero.clientWidth; H = hero.clientHeight;
-    const small = innerWidth <= 900, bar = $(".scene-note").offsetHeight;
-    ground = H - bar;
+    W = sky.clientWidth; H = sky.clientHeight;
+    const small = innerWidth <= 900, panel = $(".scene-note").offsetHeight;
+    ground = Math.min(H, innerHeight) - panel - 44;
     svg.replaceChildren();
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    const top = small ? H - 440 : H * 0.1;
+    const text = $(".actions");
+    const top = small ? Math.min(text.offsetTop + text.offsetHeight + 24, ground - 200) : H * 0.1;
+    const tall = (px) => Math.min(px, (ground - top) * 0.62);
     const Y = (f) => top + f * (ground - top);
 
-    skyline(71, "#ffffff1f", 60, small ? 130 : 210, 62, false);
-    skyline(19, "#0a2a86", 24, small ? 70 : 104, 54, true);
-    const layer = el(svg, "g", { fill: "none", stroke: "#ff9ccb", "stroke-width": 2, "stroke-dasharray": "2 7", "stroke-linecap": "round" });
+    skyline("far-city", 71, "#ffffff1f", 60, small ? 100 : 210, 62, false);
+    skyline("near-city", 19, "#294172", 24, small ? 60 : 104, 54, true);
+    el(svg, "rect", { x: 0, y: ground, width: W, height: H - ground, fill: "#1f3156" });
+    const mirror = el(svg, "g", { transform: `translate(0 ${2 * ground}) scale(1 -1)`, opacity: 0.55 });
+    el(mirror, "use", { href: "#far-city" });
+    el(mirror, "use", { href: "#near-city" });
+    const wave = random(7);
+    let ripples = "";
+    for (let i = 0; i < W / 26; i++) ripples += `M${(wave() * W).toFixed(0)} ${(ground + 8 + wave() * (H - ground - 14)).toFixed(0)}h${(10 + wave() * 46).toFixed(0)}`;
+    el(svg, "path", { d: ripples, stroke: "#aad0ee", "stroke-width": 1.5, "stroke-linecap": "round", opacity: 0.45 });
+    air = el(svg, "g", {});
+    const layer = el(air, "g", { fill: "none", stroke: "#bbed97", "stroke-width": 2, "stroke-dasharray": "2 7", "stroke-linecap": "round" });
 
-    near = mast(W * (small ? 0.36 : 0.6), small ? 130 : 175, "");
+    near = mast(W * (small ? 0.36 : 0.6), tall(small ? 118 : 175), "");
     nearG = near.g; nearWaves = near.waves;
-    far = mast(W * (small ? 0.87 : 0.94), small ? 160 : 220, small ? "" : "Tower in range", true);
+    far = mast(W * (small ? 0.87 : 0.905), tall(small ? 150 : 220), small ? "" : "Tower in range", true);
 
     phones = (small ? [0.07, 0.22, 0.5, 0.67] : [0.36, 0.45, 0.53, 0.68, 0.78]).map((f) => {
       const x = W * f, y = ground - 14;
       el(svg, "rect", { x: x - 6, y: y - 10, width: 12, height: 21, rx: 3, fill: "#fff" });
-      el(svg, "rect", { x: x - 3.5, y: y - 6, width: 7, height: 11, rx: 1, fill: "#c2136b" });
+      el(svg, "rect", { x: x - 3.5, y: y - 6, width: 7, height: 11, rx: 1, fill: "#589f25" });
       return { x, y: y - 14 };
     });
     links2 = phones.map(() => el(layer, "path", {}));
     links2.push(el(layer, "path", {}));
 
-    const spots = small ? [[0.14, 0.42], [0.42, 0.26], [0.66, 0.4]] : [[0.5, 0.5], [0.63, 0.26], [0.75, 0.46], [0.85, 0.28]];
+    const spots = small ? [[0.14, 0.34], [0.42, 0.12], [0.66, 0.32]] : [[0.5, 0.5], [0.63, 0.26], [0.74, 0.46], [0.83, 0.28]];
     const old = drones;
     drones = spots.map(([fx, fy], i) => {
-      const g = el(svg, "g", {}), s = small ? 0.85 : 1.15;
+      const g = el(air, "g", {}), s = small ? 0.85 : 1.15;
       const b = el(g, "g", { transform: `scale(${s})` });
       el(b, "path", { d: "M-24 -3H24M-24 -3v-6M24 -3v-6M-7 7l-5 8M7 7l5 8", stroke: "#fff", "stroke-width": 3, "stroke-linecap": "round", fill: "none" });
       el(b, "rect", { x: -12, y: -8, width: 24, height: 15, rx: 6, fill: "#fff" });
-      el(b, "circle", { cx: 0, cy: 0, r: 3.5, fill: "#c2136b" });
+      el(b, "circle", { cx: 0, cy: 0, r: 3.5, fill: "#589f25" });
       const rotors = [-24, 24].map((x) => el(b, "ellipse", { cx: x, cy: -10, rx: 14, ry: 2.2, fill: "#fff", opacity: 0.8 }));
       const d = { g, rotors, hx: W * fx, hy: Y(fy), px: W * (fx + (small ? 0 : 0.03)), py: Y(fy) - (ground - top) * 0.12, phase: i * 1.7 };
       const keep = old[i] && old.W === W && !still.matches;
@@ -118,19 +127,30 @@
       return d;
     });
     drones.W = W;
-    packets = phones.map((_, i) => ({ t: i * 0.19, c: el(svg, "circle", { r: 4.5, fill: "#fff" }) }));
+    packets = phones.map((_, i) => ({ t: i * 0.19, c: el(air, "circle", { r: 4.5, fill: "#fff" }) }));
     showState();
+    onScroll();
     draw(performance.now());
   };
 
   const showState = () => {
     nearG.setAttribute("opacity", towerUp ? 1 : 0.45);
     nearWaves.setAttribute("opacity", towerUp ? 1 : 0);
-    near.t.textContent = towerUp ? "Tower working" : "Tower down";
+    near.t.textContent = innerWidth <= 640 ? "" : towerUp ? "Tower working" : "Tower down";
     toggle.textContent = towerUp ? "Take the tower down" : "Restore the tower";
     note.textContent = towerUp
-      ? "The tower serves everyone, so the drones wait on standby."
-      : "With the tower down, drones relay the signal. A simplified picture of my AURA-GreeN research.";
+      ? "Tower working. Drones wait on standby."
+      : innerWidth <= 640 ? "Tower down. Drones relay the signal." : "Tower down. Drones relay the signal, a simple picture of my research.";
+  };
+
+  /* The drones fade while the cards are read and come back at the end of the page. */
+  const onScroll = () => {
+    spy();
+    const end = document.documentElement.scrollHeight - innerHeight - scrollY;
+    live = Math.max(0, Math.min(1, Math.max(1.35 - scrollY / (innerHeight * 0.55), 1.2 - end / (innerHeight * 0.4))));
+    air?.setAttribute("opacity", live.toFixed(2));
+    sky.classList.toggle("live", live > 0);
+    if (live > 0) start(); else stop();
   };
 
   const pathOf = (pts) => "M" + pts.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join("L");
@@ -173,19 +193,58 @@
   };
 
   const loop = (now) => { draw(now); frame = still.matches ? 0 : requestAnimationFrame(loop); };
-  const start = () => { if (!frame) frame = requestAnimationFrame(loop); };
+  const start = () => { if (!frame && !still.matches) frame = requestAnimationFrame(loop); };
   const stop = () => { cancelAnimationFrame(frame); frame = 0; };
   toggle.addEventListener("click", () => { towerUp = !towerUp; showState(); if (still.matches) draw(0); });
   $(".scene-note").hidden = false;
+  const dot = random(23), stars = $(".stars");
+  for (let i = 0; i < 90; i++) el(stars, "circle", { cx: `${dot() * 100}%`, cy: `${dot() * 100}%`, r: 0.5 + dot() * 1, fill: "#dcebf8", opacity: 0.3 + dot() * 0.6 });
   build();
   let seen = "";
   const size = new ResizeObserver(() => {
-    const now = [hero.clientWidth, hero.clientHeight, $(".scene-note").offsetHeight].join();
+    const now = [sky.clientWidth, sky.clientHeight, $(".scene-note").offsetHeight].join();
     if (now !== seen) { seen = now; build(); }
   });
-  size.observe(hero);
+  size.observe(sky);
   size.observe($(".scene-note"));
-  const view = new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop()));
-  view.observe(hero);
-  still.addEventListener("change", start);
+
+  /* Bends what shows through the edge of a glass surface. Only Chromium can use an
+     SVG filter as a backdrop; other browsers keep the plain blur from the stylesheet. */
+  const chromium = navigator.userAgentData?.brands.some((b) => b.brand === "Chromium");
+  const calm = matchMedia("(prefers-reduced-transparency: reduce), (prefers-contrast: more)");
+  if (chromium && !calm.matches) {
+    const defs = el(document.body, "svg", { width: 0, height: 0, "aria-hidden": "true", style: "position:absolute" });
+    const lens = (node, id, blur, strength) => {
+      const w = node.offsetWidth, h = node.offsetHeight;
+      if (!w || !h) return;
+      const radius = Math.min(parseFloat(getComputedStyle(node).borderTopLeftRadius) || 0, h / 2), rim = Math.min(26, h / 2);
+      const c = document.createElement("canvas");
+      c.width = w; c.height = h;
+      const g = c.getContext("2d"), image = g.createImageData(w, h);
+      for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i += 4) {
+        const px = x + 0.5 - w / 2, py = y + 0.5 - h / 2;
+        const qx = Math.abs(px) - w / 2 + radius, qy = Math.abs(py) - h / 2 + radius;
+        const ox = Math.max(qx, 0), oy = Math.max(qy, 0), out = Math.hypot(ox, oy);
+        const depth = radius - out - Math.min(Math.max(qx, qy), 0);
+        const bend = Math.max(0, 1 - Math.max(depth, 0) / rim) ** 2;
+        const nx = out ? ox / out : qx > qy ? 1 : 0, ny = out ? oy / out : qx > qy ? 0 : 1;
+        image.data[i] = 128 - 127 * bend * nx * Math.sign(px);
+        image.data[i + 1] = 128 - 127 * bend * ny * Math.sign(py);
+        image.data[i + 2] = 128;
+        image.data[i + 3] = 255;
+      }
+      g.putImageData(image, 0, 0);
+      defs.querySelector("#" + id)?.remove();
+      const f = el(defs, "filter", { id, x: 0, y: 0, width: w, height: h, filterUnits: "userSpaceOnUse", primitiveUnits: "userSpaceOnUse", "color-interpolation-filters": "sRGB" });
+      el(f, "feGaussianBlur", { in: "SourceGraphic", stdDeviation: blur, result: "soft" });
+      el(f, "feImage", { href: c.toDataURL(), x: 0, y: 0, width: w, height: h, result: "map", preserveAspectRatio: "none" });
+      el(f, "feDisplacementMap", { in: "soft", in2: "map", scale: strength, xChannelSelector: "R", yChannelSelector: "G" });
+      node.style.backdropFilter = `url(#${id}) saturate(1.6)`;
+    };
+    const lenses = new Map([[$(".bar"), ["lens-nav", 9, 70]], [$(".scene-note .glass"), ["lens-scene", 1.5, 90]]]);
+    const fit = new ResizeObserver((entries) => entries.forEach((e) => lens(e.target, ...lenses.get(e.target))));
+    lenses.forEach((_, node) => fit.observe(node));
+  }
+  addEventListener("scroll", onScroll, { passive: true });
+  still.addEventListener("change", onScroll);
 }
