@@ -67,8 +67,8 @@ a:hover { text-decoration-thickness: 2px; }
 .scene-note button:hover { background: #ffc4e0; }
 
 /* about */
-.about .wrap { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: clamp(28px, 6vw, 88px); align-items: start; }
-.about img { width: 200px; height: 240px; object-fit: cover; object-position: 50% 20%; border-radius: 16px; display: block; }
+.about .wrap { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: clamp(28px, 6vw, 88px); align-items: start; }
+.about img { width: 240px; height: auto; border-radius: 16px; display: block; }
 .about p { max-width: 38em; font-size: 19px; }
 .about p + p { margin-top: 1em; }
 .about .big { font: 400 clamp(23px, 2.7vw, 33px)/1.35 var(--display); letter-spacing: -.015em; max-width: 27em; }
@@ -153,7 +153,7 @@ footer a { color: #fff; display: inline-block; padding-block: 8px; }
 }
 @media (max-width: 640px) {
   .about .wrap { grid-template-columns: minmax(0, 1fr); }
-  .about img { width: 128px; height: 150px; }
+  .about img { width: 180px; }
   .jobs > li { grid-template-columns: minmax(0, 1fr); }
   .list > li { grid-template-columns: minmax(0, 1fr) auto; }
   .list > li > div { grid-column: 1 / -1; grid-row: 2; }
