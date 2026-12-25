@@ -74,7 +74,11 @@ a:hover { text-decoration-thickness: 2px; }
 /* opening */
 .hero { position: relative; min-height: 100vh; min-height: 100svh; padding: clamp(100px, 15vh, 150px) calc(var(--side) + 24px) 130px; }
 .hero h1 { font-size: clamp(44px, 6.4vw, 88px); letter-spacing: -.035em; line-height: 1; }
-.hero .intro { max-width: 25em; margin-top: 20px; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; }
+.hero .tagline { max-width: 20em; margin-top: 18px; font: 600 clamp(22px, 2.2vw, 30px)/1.25 var(--display); letter-spacing: -.015em; text-wrap: balance; }
+.hero .intro { max-width: 31em; margin-top: 14px; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.5; }
+.hero p { text-shadow: 0 1px 10px light-dark(#1f315699, #15213999); }
+.nowrap { white-space: nowrap; }
+.hero .open { max-width: 27em; margin-top: 12px; font-size: 16px; font-weight: 600; line-height: 1.4; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .button { display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px; border-radius: 25px; font: 600 17px "Instrument Sans", sans-serif; text-decoration: none; transition: transform .25s; }
 .button:hover { transform: scale(1.03); }
@@ -102,10 +106,16 @@ a:hover { text-decoration-thickness: 2px; }
 .about .big { font: 400 clamp(22px, 2.4vw, 29px)/1.36 var(--display); letter-spacing: -.012em; max-width: 29em; }
 .about .big ~ p { margin-top: 1em; max-width: 42em; font-size: 18px; }
 
+/* current project */
+.project .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(24px, 4vw, 56px); }
+.project p { margin-top: 12px; }
+.project .big { font-size: 20px; line-height: 1.5; }
+
 /* research */
 .areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
 .areas svg { display: block; width: 100%; height: auto; border-radius: 14px; background: #ffffff14; margin-bottom: 18px; }
 .areas p { margin-top: 8px; }
+.areas .proof { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--soft); font-size: 16px; }
 
 /* news */
 .news a { text-decoration: none; }
@@ -114,9 +124,11 @@ a:hover { text-decoration-thickness: 2px; }
 .news .about-news { color: var(--soft); margin-bottom: 14px; }
 .news .src { margin-top: 8px; font-size: 16px; color: var(--soft); }
 .news .src b { color: var(--green); font-weight: 600; }
-.news ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; margin-top: 26px; }
+.news ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin-top: 26px; }
 .news li { padding: 18px 0; border-top: 1px solid var(--line); }
 .news li > a { font: 600 18px/1.35 var(--display); }
+.news summary { width: fit-content; min-height: 44px; padding-block: 10px; font-weight: 600; cursor: pointer; }
+.news details ul { margin-top: 8px; }
 
 /* experience: one row per role, with its dates on a shared 2018 to 2026 scale */
 .jobs > li { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 10px clamp(24px, 4vw, 56px); padding-block: 22px; border-top: 1px solid var(--line); }
@@ -136,7 +148,8 @@ a:hover { text-decoration-thickness: 2px; }
 .half li span { display: block; }
 
 /* publications */
-.filters { display: inline-flex; flex-wrap: wrap; gap: 3px; margin: 18px 0 6px; padding: 4px; border-radius: 26px; background: #0b142640; box-shadow: inset 0 0 0 1px #ffffff24; }
+#publications h3 { margin-top: 28px; }
+.filters { display: inline-flex; flex-wrap: wrap; gap: 3px; margin: 12px 0 6px; padding: 4px; border-radius: 26px; background: #0b142640; box-shadow: inset 0 0 0 1px #ffffff24; }
 .filters[hidden] { display: none; }
 .filters button { min-height: 44px; padding: 0 17px; border: 0; border-radius: 22px; background: none; color: #fff; font: 500 16px "Instrument Sans", sans-serif; cursor: pointer; }
 .filters button:hover { background: #ffffff24; }
@@ -150,6 +163,11 @@ a:hover { text-decoration-thickness: 2px; }
 .list .by, .list .kind { color: var(--soft); font-size: 16px; }
 .list .by b { color: #fff; font-weight: 600; }
 .list .kind { text-align: right; }
+.picks { margin-top: 12px; padding: 4px clamp(14px, 2vw, 22px); border-radius: 18px; background: #ffffff17; }
+.list.picks > li:last-child { padding-bottom: 16px; }
+.list.picks a { font-size: 20px; }
+.picks .what { margin-top: 6px; color: var(--ink); font-size: 18px; line-height: 1.45; }
+.list .author { color: var(--green); font-weight: 600; }
 
 /* contact */
 .contact .row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; }
@@ -162,6 +180,8 @@ footer a { display: inline-flex; align-items: center; gap: 9px; min-height: 44px
 footer svg { flex: none; width: 20px; height: 20px; fill: currentColor; }
 footer p { padding-block: 8px; }
 
+/* the drones start at the middle of the sky, so the opening text stays left of them */
+@media (min-width: 901px) { .opening { max-width: calc(47.8vw - max(16px, (100vw - 1160px) / 2) - 56px); } }
 @media (max-width: 900px) {
   .js .menu { display: block; }
   .js .top nav { display: none; position: absolute; top: calc(100% + 8px); left: 0; right: 0; flex-direction: column; padding: 10px; border-radius: 26px; background: light-dark(#294172, #1f3156); box-shadow: 0 24px 50px -16px #0b1426cc, inset 0 0 0 1.25px #ffffff4d; }
@@ -169,14 +189,18 @@ footer p { padding-block: 8px; }
   .top nav { flex-wrap: wrap; }
   .js .top nav a { padding: 11px 16px; font-size: 18px; }
   .hero { padding-top: 92px; }
+  .project .pair { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
   .areas { grid-template-columns: minmax(0, 1fr); gap: 36px; max-width: 560px; }
-  .news ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
   :root { --gap: 12px; --side: 12px; }
   .hero { padding-inline: 20px; }
-  .hero .intro { margin-top: 14px; }
-  .actions { margin-top: 18px; }
+  .hero { padding-top: 80px; }
+  .hero h1 { font-size: 40px; }
+  .hero .tagline { margin-top: 10px; font-size: 20px; }
+  .hero .intro { margin-top: 10px; font-size: 15px; line-height: 1.4; }
+  .hero .open { margin-top: 8px; font-size: 14px; }
+  .actions { margin-top: 14px; }
   .actions .second { display: none; }
   .cards { grid-template-columns: minmax(0, 1fr); }
   .about .row { grid-template-columns: minmax(0, 1fr); }
@@ -185,7 +209,8 @@ footer p { padding-block: 8px; }
   .jobs > li { grid-template-columns: minmax(0, 1fr); }
   .jobs .dates { grid-row: 2; }
   .jobs .main { display: contents; }
-  .filters button { padding: 0 13px; font-size: 15px; }
+  .filters { display: flex; }
+  .filters button { flex: 1 0 auto; padding: 0 8px; font-size: 15px; }
   .list > li { grid-template-columns: minmax(0, 1fr) auto; }
   .list > li > div { grid-column: 1 / -1; grid-row: 2; }
   footer { padding: 0 20px 12px; }
@@ -193,6 +218,9 @@ footer p { padding-block: 8px; }
   footer a { flex-direction: column; justify-content: center; gap: 5px; min-height: 52px; font-size: 14px; }
   footer p { width: 100%; padding-block: 4px 0; font-size: 14px; text-align: center; }
 }
+/* short screens: the name takes one line so the drones keep clear of the text */
+@media (max-height: 740px) { .hero h1 br { display: none; } .hero h1 { font-size: clamp(36px, 4.6vw, 64px); } }
+@media (max-height: 740px) and (max-width: 640px) { .hero .past { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button, .switch button, .switch::after { transition: none; } .clouds { animation: none; } }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   .glass { background: light-dark(#1f3156, #152139); backdrop-filter: none; -webkit-backdrop-filter: none; }
@@ -200,5 +228,8 @@ footer p { padding-block: 8px; }
 @media print {
   .top, .sky, .scene-note, .filters, .contact { display: none; }
   :root { --ink: #000; --soft: #333; --green: #000; }
+  .news details::details-content { content-visibility: visible; }
+  .card > h2 { color: #000; }
+  .list > li, .news li { break-inside: avoid; }
   html, .glass { background: none; } a, .list .by b { color: #000; } .hero { min-height: 0; padding: 0; } footer { min-height: 0; }
 }

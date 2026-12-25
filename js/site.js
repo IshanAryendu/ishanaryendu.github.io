@@ -25,7 +25,7 @@
     const b = e.target.closest("button");
     if (!b) return;
     filters.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
-    document.querySelectorAll(".list > li").forEach((li) => { li.hidden = b.value !== "all" && li.dataset.kind !== b.value; });
+    document.querySelectorAll(".list:not(.picks) > li").forEach((li) => { li.hidden = b.value !== "all" && (b.value === "aerial" ? !("aerial" in li.dataset) : li.dataset.kind !== b.value); });
   });
 
   /* Opening scene: drones carry the signal when the near tower is down. */
@@ -81,7 +81,7 @@
     svg.replaceChildren();
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     const text = $(".actions");
-    const top = small ? Math.min(text.offsetTop + text.offsetHeight + 24, ground - 200) : H * 0.1;
+    const top = small ? Math.min(text.offsetTop + text.offsetHeight + 24, ground - 140) : H * 0.1;
     const tall = (px) => Math.min(px, (ground - top) * 0.62);
     const Y = (f) => top + f * (ground - top);
 
@@ -105,7 +105,7 @@
     nearG = near.g; nearWaves = near.waves;
     far = mast(W * (small ? 0.87 : 0.905), tall(small ? 150 : 220), small ? "" : "Tower in range", true);
 
-    phones = (small ? [0.07, 0.22, 0.5, 0.67] : [0.36, 0.45, 0.53, 0.68, 0.78]).map((f) => {
+    phones = (small ? [0.07, 0.22, 0.5, 0.67] : [0.44, 0.495, 0.55, 0.68, 0.78]).map((f) => {
       const x = W * f, y = ground - 14;
       el(svg, "rect", { x: x - 6, y: y - 10, width: 12, height: 21, rx: 3, fill: "#fff" });
       el(svg, "rect", { x: x - 3.5, y: y - 6, width: 7, height: 11, rx: 1, fill: "#589f25" });
@@ -143,7 +143,7 @@
     toggle.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", (b.value === "up") === towerUp));
     note.textContent = towerUp
       ? "The tower carries the signal. Drones stand by."
-      : innerWidth <= 640 ? "Drones relay the signal instead." : "Drones relay the signal instead, a simple picture of my research.";
+      : innerWidth <= 640 ? "The tower is down, so drones relay the signal." : "The tower is down, so drones relay the signal. This is an illustration of my research.";
   };
 
   /* The drones fade while the cards are read and come back at the end of the page. */

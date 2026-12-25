@@ -2,8 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Ishan Aryendu</title>
-  <meta name="description" content="Ishan Aryendu is a PhD researcher at Stevens Institute of Technology working on autonomous aerial systems, wireless communications, privacy-preserving AI and efficient machine learning.">
+  <title>Ishan Aryendu, drone networking and on-device AI</title>
+  <meta name="description" content="PhD researcher at Stevens Institute of Technology keeping drone teams connected and coordinated.">
+  <meta property="og:title" content="Ishan Aryendu, drone networking and on-device AI">
+  <meta property="og:description" content="PhD researcher at Stevens Institute of Technology keeping drone teams connected and coordinated.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ishanaryendu.github.io/">
   <meta name="author" content="Ishan Aryendu">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#3c6eb4">
@@ -26,10 +30,11 @@
       <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
       <nav id="nav" aria-label="Main">
         <a href="#about">About</a>
+        <a href="#project">Project</a>
         <a href="#research">Research</a>
-        <a href="#news">News</a>
         <a href="#experience">Experience</a>
         <a href="#publications">Publications</a>
+        <a href="#news">News</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -38,10 +43,12 @@
   <main id="main">
     <section class="hero" id="home">
       <div class="opening">
-        <h1>Ishan<br>Aryendu</h1>
-        <p class="intro">I&rsquo;m a PhD researcher at Stevens Institute of Technology, working on aerial networks, private AI and efficient machine learning.</p>
+        <h1>Ishan <br>Aryendu</h1>
+        <p class="tagline">Keeping drone teams connected and coordinated</p>
+        <p class="intro">I&rsquo;m a PhD researcher at Stevens Institute of Technology working on drone-to-drone networking, multi-agent coordination and <span class="nowrap">on-device</span> machine learning. <span class="past">Previously on Meta&rsquo;s PyTorch compiler and edge teams.</span></p>
+        <p class="open">PhD expected March 2027. Looking for roles in autonomous drone swarms, robotics and AI/ML.</p>
         <div class="actions">
-          <a class="button glass bright" href="https://www.linkedin.com/in/ishanaryendu/" target="_blank" rel="noopener">Message me on LinkedIn</a>
+          <a class="button glass bright" href="#contact">Get in touch</a>
           <a class="button glass second" href="#publications">Read my papers</a>
         </div>
       </div>
@@ -60,9 +67,25 @@
         <div class="row">
           <img src="images/profile.jpg" width="490" height="490" alt="Portrait of Ishan Aryendu">
         <div>
-          <p class="big">I study how drones and electric aircraft can stay connected, how AI can work with sensitive data without exposing it, and how to make machine learning run efficiently.</p>
-          <p>I pair that research with engineering. I spent two summers at Meta on the PyTorch compiler and edge teams, one at Amazon, and more than three years building enterprise software before graduate school.</p>
+          <p class="big">A drone team is only as good as the links between its members. I study how drones keep those links while they move, how they share limited spectrum, and how machine learning can run on the devices they carry.</p>
+          <p>I also build software. I spent two summers at Meta on the PyTorch compiler and edge teams, one at Amazon, and more than three years in enterprise software before graduate school.</p>
           <p>Away from work, you can find me practicing yoga, meditating, travelling or eating pizza.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card glass project" id="project">
+        <h2><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4.5" cy="4.5" r="2.5"/><circle cx="15.5" cy="4.5" r="2.5"/><circle cx="4.5" cy="15.5" r="2.5"/><circle cx="15.5" cy="15.5" r="2.5"/><path d="M6.3 6.3L8 8M13.7 6.3L12 8M6.3 13.7L8 12M13.7 13.7L12 12M8 8h4v4H8z"/></svg>Current project</h2>
+        <div class="pair">
+          <div>
+            <h3>Leader-follower flight for drone teams</h3>
+            <p class="big">I&rsquo;m part of a team working on autonomous formation flight, where one pilot leads several drones. The goal is a formation that stays connected when links degrade, and that can hand the lead to another drone if the first one is lost.</p>
+            <p>We test with software in the loop, using ROS 2, PX4 and Gazebo, and with real drones.</p>
+          </div>
+          <div>
+            <h3>Open code: 5G sidelink between machines</h3>
+            <p>Sidelink lets radios talk directly to each other, with no cell tower. I published a fork of OpenAirInterface that sends live video from a Jetson Orin Nano to a PC over 5G sidelink, using two USRP B210 radios on the bench. It adapts the video quality to the link by itself.</p>
+            <p><a href="https://github.com/IshanAryendu/openairinterface5g/tree/sl-release-1.0-jetson-video/sidelink-poc" target="_blank" rel="noopener">See the code and results on GitHub</a></p>
           </div>
         </div>
       </section>
@@ -72,60 +95,48 @@
         <div class="areas">
           <article>
             <svg viewBox="0 0 360 200" aria-hidden="true"><g fill="none" stroke="#ffffff40" stroke-width="1.5"><circle cx="180" cy="104" r="34"/><circle cx="180" cy="104" r="68"/><circle cx="180" cy="104" r="102"/><circle cx="180" cy="104" r="136"/></g><path d="M40 160L112 72L196 112L262 48L326 96" fill="none" stroke="#bbed97" stroke-width="3"/><path d="M40 160L196 112L326 96M112 72L262 48" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/><g fill="#fff"><circle cx="40" cy="160" r="8"/><circle cx="112" cy="72" r="11"/><circle cx="196" cy="112" r="11"/><circle cx="262" cy="48" r="11"/><circle cx="326" cy="96" r="8"/></g></svg>
-            <h3>Networks in the air</h3>
-            <p>Drones and electric aircraft (eVTOL) need links that stay fast and reliable while everything moves. I develop navigation, routing and spectrum-allocation methods for them using reinforcement learning and game theory. <a href="https://doi.org/10.1109/TVT.2025.3601556" target="_blank" rel="noopener">AURA-GreeN</a> coordinates drones as backup cell towers.</p>
-          </article>
-          <article>
-            <svg viewBox="0 0 360 200" aria-hidden="true"><path d="M20 100L22 94.2L24 95.9L26 97.7L28 99.7L30 101.7L32 103.6L34 105.3L36 106.8L38 107.9L40 108.7L42 109.0L44 108.9L46 108.3L48 107.3L50 106.0L52 104.4L54 102.5L56 100.5L58 98.6L60 96.6L62 94.9L64 93.4L66 92.2L68 91.4L70 90.9L72 90.8L74 90.8L76 90.6L78 89.7L80 87.6L82 83.8L84 78.3L86 71.7L88 65.4L90 61.1L92 60.4L94 63.9L96 70.8L98 79.5L100 88.1L102 108.1L104 122.4L106 133.8L108 138.1L110 133.7L112 123.3L114 111.9L116 103.1L118 97.5L120 94.4L122 92.6L124 91.6L126 91.1L128 91.0L130 91.4L132 92.2L134 93.4L136 94.9L138 96.7L140 98.6L142 100.6L144 102.6L146 104.4L148 106.0L150 107.4L152 108.3L154 108.9L156 109.0L158 108.7L160 107.9L162 106.8L164 105.3" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M180 28v144" stroke="#bbed97" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/><rect x="196" y="38" width="14" height="14" rx="3" fill="#ffffff59"/><rect x="214" y="38" width="14" height="14" rx="3" fill="#bbed97"/><rect x="232" y="38" width="14" height="14" rx="3" fill="#fff"/><rect x="250" y="38" width="14" height="14" rx="3" fill="#ffffff2e"/><rect x="268" y="38" width="14" height="14" rx="3" fill="#ffffff2e"/><rect x="286" y="38" width="14" height="14" rx="3" fill="#ffffff59"/><rect x="304" y="38" width="14" height="14" rx="3" fill="#fff"/><rect x="322" y="38" width="14" height="14" rx="3" fill="#fff"/><rect x="196" y="56" width="14" height="14" rx="3" fill="#fff"/><rect x="214" y="56" width="14" height="14" rx="3" fill="#ffffff2e"/><rect x="232" y="56" width="14" height="14" rx="3" fill="#bbed97"/><rect x="250" y="56" width="14" height="14" rx="3" fill="#fff"/><rect x="268" y="56" width="14" height="14" rx="3" fill="#ffffff59"/><rect x="286" y="56" width="14" height="14" rx="3" fill="#bbed97"/><rect x="304" y="56" width="14" height="14" rx="3" fill="#bbed97"/><rect x="322" y="56" width="14" height="14" rx="3" fill="#ffffff59"/><rect x="196" y="74" width="14" height="14" rx="3" fill="#fff"/><rect x="214" y="74" width="14" height="14" rx="3" fill="#bbed97"/><rect x="232" y="74" width="14" height="14" rx="3" fill="#ffffff59"/><rect x="250" y="74" width="14" height="14" rx="3" fill="#fff"/><rect x="268" y="74" width="14" height="14" rx="3" fill="#bbed97"/><rect x="286" y="74" width="14" height="14" rx="3" fill="#bbed97"/><rect x="304" y="74" width="14" height="14" rx="3" fill="#ffffff59"/><rect x="322" y="74" width="14" height="14" rx="3" fill="#ffffff59"/><rect x="196" y="92" width="14" height="14" rx="3" fill="#bbed97"/><rect x="214" y="92" width="14" height="14" rx="3" fill="#bbed97"/><rect x="232" y="92" width="14" height="14" rx="3" fill="#bbed97"/><rect x="250" y="92" width="14" height="14" rx="3" fill="#fff"/><rect x="268" y="92" width="14" height="14" rx="3" fill="#bbed97"/><rect x="286" y="92" width="14" height="14" rx="3" fill="#ffffff2e"/><rect x="304" y="92" width="14" height="14" rx="3" fill="#ffffff59"/><rect x="322" y="92" width="14" height="14" rx="3" fill="#ffffff59"/><rect x="196" y="110" width="14" height="14" rx="3" fill="#ffffff59"/><rect x="214" y="110" width="14" height="14" rx="3" fill="#ffffff2e"/><rect x="232" y="110" width="14" height="14" rx="3" fill="#bbed97"/><rect x="250" y="110" width="14" height="14" rx="3" fill="#fff"/><rect x="268" y="110" width="14" height="14" rx="3" fill="#bbed97"/><rect x="286" y="110" width="14" height="14" rx="3" fill="#fff"/><rect x="304" y="110" width="14" height="14" rx="3" fill="#bbed97"/><rect x="322" y="110" width="14" height="14" rx="3" fill="#bbed97"/><rect x="196" y="128" width="14" height="14" rx="3" fill="#ffffff59"/><rect x="214" y="128" width="14" height="14" rx="3" fill="#ffffff2e"/><rect x="232" y="128" width="14" height="14" rx="3" fill="#ffffff2e"/><rect x="250" y="128" width="14" height="14" rx="3" fill="#bbed97"/><rect x="268" y="128" width="14" height="14" rx="3" fill="#ffffff2e"/><rect x="286" y="128" width="14" height="14" rx="3" fill="#ffffff2e"/><rect x="304" y="128" width="14" height="14" rx="3" fill="#ffffff59"/><rect x="322" y="128" width="14" height="14" rx="3" fill="#ffffff59"/><rect x="196" y="146" width="14" height="14" rx="3" fill="#bbed97"/><rect x="214" y="146" width="14" height="14" rx="3" fill="#bbed97"/><rect x="232" y="146" width="14" height="14" rx="3" fill="#fff"/><rect x="250" y="146" width="14" height="14" rx="3" fill="#fff"/><rect x="268" y="146" width="14" height="14" rx="3" fill="#fff"/><rect x="286" y="146" width="14" height="14" rx="3" fill="#ffffff2e"/><rect x="304" y="146" width="14" height="14" rx="3" fill="#bbed97"/><rect x="322" y="146" width="14" height="14" rx="3" fill="#ffffff2e"/></svg>
-            <h3>AI that protects private data</h3>
-            <p>I design human activity recognition systems that protect both sensor data and memory access patterns, using fully homomorphic encryption and oblivious RAM. Recent work includes <a href="https://doi.org/10.1145/3803414" target="_blank" rel="noopener">RAHAS</a> and an <a href="https://doi.org/10.1109/MILCOM64451.2025.11310056" target="_blank" rel="noopener">FHE-ORAM architecture</a>.</p>
+            <h3>Drone teams that stay connected</h3>
+            <p>When a cell tower fails, drones can carry the signal, but every move changes the links between them. I develop relay routing and spectrum sharing that account for movement, interference and power, using reinforcement learning and game theory.</p>
+            <p class="proof">First author: <a href="https://doi.org/10.1109/TVT.2025.3601556" target="_blank" rel="noopener">AURA-GreeN</a>, <a href="https://doi.org/10.1109/WCNC57260.2024.10571198" target="_blank" rel="noopener">GeTOA</a> and <a href="https://doi.org/10.1109/WoWMoM60985.2024.00021" target="_blank" rel="noopener">adaptive spectrum sharing</a>, which improved information freshness by 43% over classical relay selection in simulation.</p>
           </article>
           <article>
             <svg viewBox="0 0 360 200" aria-hidden="true"><g stroke="#ffffff33" stroke-width="1.5"><path d="M24 44H348M24 84H348M24 124H348M24 180H348"/></g><path d="M24 44.0L28 47.7L32 51.4L36 55.0L40 58.5L44 62.0L48 65.4L52 68.8L56 72.1L60 75.3L64 78.5L68 81.6L72 84.7L76 87.7L80 90.6L84 93.5L88 96.3L92 99.1L96 101.8L100 104.4L104 107.0L108 109.6L112 112.0L116 114.4L120 116.8L124 119.1L128 121.3L132 123.5L136 125.6L140 127.6L144 129.6L148 131.6L152 133.4L156 135.2L160 137.0L164 138.7L168 140.3L172 141.9L176 143.4L180 144.9L184 146.3L188 147.6L192 148.9L196 150.1L200 151.3L204 152.4L208 153.4L212 154.4L216 155.3L220 156.2L224 157.0L228 157.7L232 158.4L236 159.0L240 159.6L244 160.1L248 160.5L252 160.9L256 161.3L260 161.5L264 161.7L268 161.9L272 162.0L276 162.0L280 161.8L284 161.1L288 160.0L292 158.4L296 156.3L300 153.8L304 150.9L308 147.5L312 143.6L316 139.3L320 134.6L324 129.3L328 123.7L332 117.6L336 111.0L340 104.0L344 96.5L348 88.5" fill="none" stroke="#fff" stroke-width="3"/><circle cx="48" cy="65.4" r="6" fill="#fff"/><circle cx="120" cy="116.8" r="6" fill="#fff"/><circle cx="330" cy="120.7" r="6" fill="#fff"/><circle cx="186" cy="146.9" r="6" fill="#fff"/><circle cx="232" cy="158.4" r="6" fill="#fff"/><circle cx="302" cy="152.4" r="6" fill="#fff"/><circle cx="276" cy="162.0" r="11" fill="#bbed97"/></svg>
-            <h3>Efficient machine learning</h3>
-            <p>I work on making models faster to tune and practical on small devices, from <a href="https://doi.org/10.1109/ACCESS.2024.3444601" target="_blank" rel="noopener">radiology diagnosis at the edge</a> to PyTorch compiler autotuning. At PyTorch Conference 2026 I presented &ldquo;Retrieval-Augmented Autotuning: Navigating the Quality&ndash;Readiness Frontier with Historical Evidence.&rdquo;</p>
+            <h3>On-device machine learning</h3>
+            <p>Drones carry limited computing power and battery. I work on models that run and adapt on small devices, and on compilers that make them faster.</p>
+            <p class="proof">On-device fine-tuning of Llama 3.2 1B on a Pixel 8 phone, <a href="https://doi.org/10.1109/ACCESS.2024.3444601" target="_blank" rel="noopener">radiology diagnosis at the edge</a>, and &ldquo;Retrieval-Augmented Autotuning: Navigating the Quality&ndash;Readiness Frontier with Historical Evidence,&rdquo; presented at PyTorch Conference 2026.</p>
+          </article>
+          <article>
+            <svg viewBox="0 0 360 200" aria-hidden="true"><g fill="none" stroke="#ffffff40" stroke-width="1.5"><path d="M151 66a36 36 0 0 0 58 0M131 81a61 61 0 0 0 98 0M111 96a86 86 0 0 0 138 0"/></g><path d="M180 50L48 138M180 50L136 138M180 50L224 138M180 50L312 138" fill="none" stroke="#bbed97" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/><path d="M150 38h60M150 38v-7M210 38v-7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><g fill="#fff"><ellipse cx="150" cy="28" rx="17" ry="2.8"/><ellipse cx="210" cy="28" rx="17" ry="2.8"/><rect x="165" y="32" width="30" height="19" rx="7"/></g><circle cx="180" cy="42" r="4.5" fill="#589f25"/><path d="M48 172v14M36 186h24M35 156a13 13 0 0 0 26 0M136 172v14M124 186h24M123 156a13 13 0 0 0 26 0M224 172v14M212 186h24M211 156a13 13 0 0 0 26 0M312 172v14M300 186h24M299 156a13 13 0 0 0 26 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><g fill="#fff"><rect x="41" y="138" width="14" height="30" rx="7"/><rect x="129" y="138" width="14" height="30" rx="7"/><rect x="217" y="138" width="14" height="30" rx="7"/><rect x="305" y="138" width="14" height="30" rx="7"/></g></svg>
+            <h3>Sensing the sky and the signal</h3>
+            <p>A drone team needs to know what is flying nearby and whether its links are about to fail. With colleagues, I have worked on finding drones by sound, telling clear radio paths from blocked ones, and detecting jamming in 5G.</p>
+            <p class="proof">Co-author: <a href="https://doi.org/10.1109/MILCOM67113.2026.11819123" target="_blank" rel="noopener">SkyTrace</a> (94.1% detection accuracy, 0.91 m average distance error), <a href="https://doi.org/10.1109/TVT.2025.3631274" target="_blank" rel="noopener">a clear-path classifier</a> (94% accuracy) and <a href="https://doi.org/10.1109/TWC.2023.3337058" target="_blank" rel="noopener">5G jamming detection</a>.</p>
           </article>
         </div>
-      </section>
-
-      <section class="card glass news" id="news">
-        <h2><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h11v12H4.5A1.5 1.5 0 0 1 3 14.5zM14 8h3v6.5a1.5 1.5 0 0 1-3 0M6 7.5h5M6 10.5h5M6 13h3"/></svg>In the news</h2>
-        <div class="lead">
-          <p class="about-news">Coverage of AURA-GreeN, our research on drones that act as backup cell towers.</p>
-          <a href="https://www.techradar.com/pro/your-smartphone-could-get-its-signal-from-the-sky-thanks-to-an-amazing-drone-armada-that-complements-traditional-cell-towers" target="_blank" rel="noopener">Your smartphone could get its signal from the sky — thanks to an amazing drone armada that complements traditional cell towers</a>
-          <p class="src"><b>TechRadar Pro</b>, 30 March 2026</p>
-        </div>
-        <ul>
-          <li>
-            <a href="https://tech.yahoo.com/science/articles/drone-swarms-could-boost-network-184000075.html" target="_blank" rel="noopener">Drone swarms could boost your network speed and reliability</a>
-            <p class="src"><b>Yahoo Tech</b></p>
-          </li>
-          <li>
-            <a href="https://njbmagazine.com/njb-news-now/stevens-researchers-develop-drone-based-wireless-system-backup/" target="_blank" rel="noopener">Stevens Researchers Develop Drone-based Wireless System Backup</a>
-            <p class="src"><b>New Jersey Business Magazine</b></p>
-          </li>
-          <li>
-            <a href="https://www.clubic.com/actualite-606985-votre-smartphone-pourrait-bientot-capter-du-reseau-grace-a-des-drones-au-dessus-de-vous.html" target="_blank" rel="noopener" lang="fr">Votre smartphone pourrait bientôt capter du réseau grâce à des drones au-dessus de vous</a>
-            <p class="src"><b>Clubic</b> (in French), 31 March 2026</p>
-          </li>
-          <li>
-            <a href="https://www.r3con.co.uk/post/drone-system-aims-to-boost-mobile-coverage" target="_blank" rel="noopener">Drone System Aims to Boost Mobile Coverage</a>
-            <p class="src"><b>R3CON</b>, 31 March 2026</p>
-          </li>
-          <li>
-            <a href="https://www.stevens.edu/news/when-wireless-networks-falter-drones-can-provide-backup-connectivity" target="_blank" rel="noopener">When Wireless Networks Falter, Drones Can Provide Backup Connectivity, According to Stevens Researchers</a>
-            <p class="src"><b>Stevens Institute of Technology</b>, 24 March 2026</p>
-          </li>
-          <li>
-            <a href="https://www.suasnews.com/2026/03/when-wireless-networks-falter-drones-can-provide-backup-connectivity-according-to-stevens-researchers/" target="_blank" rel="noopener">When Wireless Networks Falter, Drones Can Provide Backup Connectivity</a>
-            <p class="src"><b>sUAS News</b>, 24 March 2026</p>
-          </li>
-        </ul>
       </section>
 
       <section class="card glass" id="experience">
         <h2><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v4.3l3 1.7"/></svg>Experience</h2>
         <ol class="jobs">
+          <li>
+            <div class="main">
+              <div>
+                <h3>Stevens Institute of Technology</h3>
+                <p class="role">Research Assistant</p>
+              </div>
+              <ul>
+              <li>Develop reinforcement-learning simulations for eVTOL communication networks, optimizing relay routing for signal quality, latency and data rate.</li>
+              <li>Apply Cournot and Stackelberg game-theoretic models to spectrum allocation, wireless resource management and multi-agent coordination.</li>
+              <li>Contribute to a team project on leader-follower drone flight, tested in simulation and with real drones.</li>
+              <li>Design privacy-preserving human activity recognition with fully homomorphic encryption and oblivious RAM.</li>
+              <li>Mentor undergraduate students in research methods and technical project development.</li>
+            </ul>
+            </div>
+            <div class="dates">
+              <p class="when">Aug 2023 &ndash; Present</p>
+              <span class="span" aria-hidden="true"><i style="--a:62.0%;--b:0.0%"></i></span>
+              <p class="ends" aria-hidden="true"><span>2018</span><span>2026</span></p>
+            </div>
+          </li>
           <li>
             <div class="main">
               <div>
@@ -150,8 +161,8 @@
                 <p class="role">Software Developer Intern, PyTorch Edge Team (ExecuTorch)</p>
               </div>
               <ul>
-              <li>Built an Android application that deploys convolutional neural networks through ExecuTorch, with on-device fine-tuning for privacy and lower perceived latency.</li>
               <li>Prototyped on-device LoRA fine-tuning for Llama 3.2 1B, improving personalization accuracy by 15% with runtime below 200 ms on a Pixel 8.</li>
+              <li>Built an Android application that deploys convolutional neural networks through ExecuTorch, with on-device fine-tuning for privacy and lower perceived latency.</li>
             </ul>
             </div>
             <div class="dates">
@@ -163,31 +174,11 @@
           <li>
             <div class="main">
               <div>
-                <h3>Stevens Institute of Technology</h3>
-                <p class="role">Research Assistant</p>
-              </div>
-              <ul>
-              <li>Develop reinforcement-learning simulations for eVTOL communication networks, optimizing relay routing for signal quality, latency and data rate.</li>
-              <li>Apply Cournot and Stackelberg game-theoretic models to spectrum allocation, wireless resource management and multi-agent coordination.</li>
-              <li>Design privacy-preserving human activity recognition with fully homomorphic encryption and oblivious RAM.</li>
-              <li>Mentor undergraduate students in research methods and technical project development.</li>
-            </ul>
-            </div>
-            <div class="dates">
-              <p class="when">Aug 2023 &ndash; Present</p>
-              <span class="span" aria-hidden="true"><i style="--a:62.0%;--b:0.0%"></i></span>
-              <p class="ends" aria-hidden="true"><span>2018</span><span>2026</span></p>
-            </div>
-          </li>
-          <li>
-            <div class="main">
-              <div>
                 <h3>Amazon</h3>
                 <p class="role">Software Developer Intern</p>
               </div>
               <ul>
               <li>Developed a JavaScript checklist for the code review portal, reducing rework by 30% and improving code quality metrics by 25%.</li>
-              <li>Added touch-gesture support for bottom-sheet filters to simplify navigation.</li>
             </ul>
             </div>
             <div class="dates">
@@ -199,63 +190,77 @@
           <li>
             <div class="main">
               <div>
-                <h3>Deloitte India Offices of the US</h3>
-                <p class="role">Analyst</p>
+                <h3>Deloitte and Tata Consultancy Services</h3>
+                <p class="role">Analyst and System Engineer</p>
               </div>
               <ul>
-              <li>Led SAP S/4HANA integration with Apache Pulsar to streamline data processing and logging, saving the team more than 20 hours of manual work.</li>
+              <li>More than three years of enterprise integration work, including a disaster recovery system and mentoring four developers.</li>
             </ul>
             </div>
             <div class="dates">
-              <p class="when">Sep 2021 &ndash; Dec 2021</p>
-              <span class="span" aria-hidden="true"><i style="--a:40.7%;--b:55.6%"></i></span>
-              <p class="ends" aria-hidden="true"><span>2018</span><span>2026</span></p>
-            </div>
-          </li>
-          <li>
-            <div class="main">
-              <div>
-                <h3>Tata Consultancy Services</h3>
-                <p class="role">System Engineer</p>
-              </div>
-              <ul>
-              <li>Designed e-commerce integrations between SAP R3 and SAP BW/4HANA using SAP PO and REST APIs, contributing to a 30% increase in B2B revenue.</li>
-              <li>Built a disaster recovery system and mentored four developers during an SAP S/4HANA upgrade that reduced transaction time by 15%.</li>
-            </ul>
-            </div>
-            <div class="dates">
-              <p class="when">Jun 2018 &ndash; Aug 2021</p>
-              <span class="span" aria-hidden="true"><i style="--a:4.6%;--b:59.3%"></i></span>
+              <p class="when">Jun 2018 &ndash; Dec 2021</p>
+              <span class="span" aria-hidden="true"><i style="--a:4.6%;--b:55.6%"></i></span>
               <p class="ends" aria-hidden="true"><span>2018</span><span>2026</span></p>
             </div>
           </li>
         </ol>
       </section>
 
-      <section class="card half glass" id="education">
-        <h2><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8l8-4 8 4-8 4zM5.5 10v4c2.5 2 6.5 2 9 0v-4"/></svg>Education</h2>
-        <ul>
-              <li><h3>Stevens Institute of Technology</h3><span>PhD in Systems Engineering, GPA 3.95/4.0</span><span class="when">Expected Dec 2026</span></li>
-              <li><h3>Stevens Institute of Technology</h3><span>Master of Computer Science, GPA 3.83/4.0</span><span class="when">Dec 2023</span></li>
-              <li><h3>College of Engineering and Technology, Bhubaneswar</h3><span>Bachelor&rsquo;s degree in Computer Science and Engineering, CGPA 8.46/10</span><span class="when">May 2018</span></li>
-            </ul>
-      </section>
-
-      <section class="card half glass" id="skills">
-        <h2><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5.5L2.5 10 7 14.5M13 5.5l4.5 4.5-4.5 4.5"/></svg>Skills</h2>
-        <ul>
-              <li><h3>Programming</h3><span>Python, Java, JavaScript, C, R, SQL, HTML, CSS</span></li>
-              <li><h3>Frameworks and tools</h3><span>PyTorch, Helion, ExecuTorch, Unsloth AI, Pandas, NumPy, Java EE, Docker, Git, Unix</span></li>
-              <li><h3>Data and enterprise systems</h3><span>MySQL, Oracle, PostgreSQL, SQLite, SAP HANA, SAP S/4HANA, SAP PO</span></li>
-              <li><h3>Certifications</h3><span>Microsoft Azure AZ-900, DP-900 and AZ-104</span></li>
-            </ul>
-      </section>
-
       <section class="card glass" id="publications">
         <h2><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 5.5C8 4 5.5 3.8 3 4v11.5c2.5-.2 5 0 7 1.5 2-1.5 4.5-1.7 7-1.5V4c-2.5-.2-5 0-7 1.5zM10 5.5V17"/></svg>Publications</h2>
-        <p>The full record is on <a href="https://scholar.google.com/citations?user=uYOPCdAAAAAJ" target="_blank" rel="noopener">Google Scholar</a> and <a href="https://orcid.org/0000-0003-4340-565X" target="_blank" rel="noopener">ORCID</a>.</p>
+        <p>17 publications, 10 as first author. The full record is on <a href="https://scholar.google.com/citations?user=uYOPCdAAAAAJ" target="_blank" rel="noopener">Google Scholar</a> and <a href="https://orcid.org/0000-0003-4340-565X" target="_blank" rel="noopener">ORCID</a>.</p>
+        <h3>Selected papers</h3>
+        <ol class="list picks">
+        <li>
+          <span class="year">2026</span>
+          <div>
+            <a href="https://doi.org/10.1109/TVT.2025.3601556" target="_blank" rel="noopener">AURA-GreeN: Aerial Utility-Driven Route Adaptation for Green Cooperative Networks</a>
+            <p class="by"><b>I. Aryendu</b>, S. Arya, Y. Wang<br>IEEE Transactions on Vehicular Technology</p>
+            <p class="what">Routes signals through drones acting as backup cell towers.</p>
+          </div>
+          <span class="kind author">First author</span>
+        </li>
+        <li>
+          <span class="year">2024</span>
+          <div>
+            <a href="https://doi.org/10.1109/WoWMoM60985.2024.00021" target="_blank" rel="noopener">Minimizing Age of Information: Adaptive Spectrum Sharing in Ultra-Reliable and Low-Latency eVTOL Communications</a>
+            <p class="by"><b>I. Aryendu</b>, S. Arya, Y. Wang<br>IEEE WoWMoM</p>
+            <p class="what">Shares spectrum so relayed updates stay fresh.</p>
+          </div>
+          <span class="kind author">First author</span>
+        </li>
+        <li>
+          <span class="year">2024</span>
+          <div>
+            <a href="https://doi.org/10.1109/WCNC57260.2024.10571198" target="_blank" rel="noopener">GeTOA: Game-Theoretic Optimization for AoI of Ultra-Reliable eVTOL Collaborative Communication</a>
+            <p class="by"><b>I. Aryendu</b>, S. Arya, Y. Wang<br>IEEE Wireless Communications and Networking Conference (WCNC)</p>
+            <p class="what">Shares power and spectrum fairly among aircraft.</p>
+          </div>
+          <span class="kind author">First author</span>
+        </li>
+        <li>
+          <span class="year">2026</span>
+          <div>
+            <a href="https://doi.org/10.1109/TVT.2025.3631274" target="_blank" rel="noopener">Bayesian Cooperative LOS/NLOS Classification With Domain Insights and Model Refinement for UAV Communication</a>
+            <p class="by">M. Pan, <b>I. Aryendu</b>, Y. Wang<br>IEEE Transactions on Vehicular Technology</p>
+            <p class="what">Tells clear drone radio paths from blocked ones.</p>
+          </div>
+          <span class="kind author">Co-author</span>
+        </li>
+        <li>
+          <span class="year">2026</span>
+          <div>
+            <a href="https://doi.org/10.1109/MILCOM67113.2026.11819123" target="_blank" rel="noopener">SkyTrace: A Two-Stage Passive Acoustic Framework for UAV Detection and Localization</a>
+            <p class="by">N. Miller, J. Pellini, A. Sentak, A. Emnace, G. Sokolik, J. Patterson, <b>I. Aryendu</b>, T. Liao, Y. Wang<br>IEEE Military Communications Conference (MILCOM)</p>
+            <p class="what">Finds and locates drones by sound.</p>
+          </div>
+          <span class="kind author">Co-author</span>
+        </li>
+        </ol>
+        <h3>All publications</h3>
         <div class="filters" role="group" aria-label="Filter publications" hidden>
           <button type="button" value="all" aria-pressed="true">All 17</button>
+          <button type="button" value="aerial" aria-pressed="false">Drones and eVTOL 8</button>
           <button type="button" value="Journal" aria-pressed="false">Journal articles 7</button>
           <button type="button" value="Conference" aria-pressed="false">Conference papers 8</button>
           <button type="button" value="Book chapter" aria-pressed="false">Book chapters 2</button>
@@ -269,7 +274,7 @@
           </div>
           <span class="kind">Journal</span>
         </li>
-        <li data-kind="Journal">
+        <li data-kind="Journal" data-aerial>
           <span class="year">2026</span>
           <div>
             <a href="https://doi.org/10.1109/TVT.2025.3601556" target="_blank" rel="noopener">AURA-GreeN: Aerial Utility-Driven Route Adaptation for Green Cooperative Networks</a>
@@ -277,7 +282,7 @@
           </div>
           <span class="kind">Journal</span>
         </li>
-        <li data-kind="Journal">
+        <li data-kind="Journal" data-aerial>
           <span class="year">2026</span>
           <div>
             <a href="https://doi.org/10.1109/TVT.2025.3631274" target="_blank" rel="noopener">Bayesian Cooperative LOS/NLOS Classification With Domain Insights and Model Refinement for UAV Communication</a>
@@ -293,7 +298,7 @@
           </div>
           <span class="kind">Journal</span>
         </li>
-        <li data-kind="Conference">
+        <li data-kind="Conference" data-aerial>
           <span class="year">2026</span>
           <div>
             <a href="https://doi.org/10.1109/MILCOM67113.2026.11819123" target="_blank" rel="noopener">SkyTrace: A Two-Stage Passive Acoustic Framework for UAV Detection and Localization</a>
@@ -301,7 +306,7 @@
           </div>
           <span class="kind">Conference</span>
         </li>
-        <li data-kind="Conference">
+        <li data-kind="Conference" data-aerial>
           <span class="year">2026</span>
           <div>
             <a href="https://doi.org/10.1109/AERO66936.2026.11520154" target="_blank" rel="noopener">Enabling Autonomous eVTOL Communications: Challenges, Solutions, and Future Directions</a>
@@ -325,7 +330,7 @@
           </div>
           <span class="kind">Book chapter</span>
         </li>
-        <li data-kind="Journal">
+        <li data-kind="Journal" data-aerial>
           <span class="year">2025</span>
           <div>
             <a href="https://doi.org/10.1109/OJCOMS.2025.3623085" target="_blank" rel="noopener">Communication Systems for Autonomous eVTOL: Regulatory Challenges, Emerging Technologies, and Future Directions</a>
@@ -341,7 +346,7 @@
           </div>
           <span class="kind">Conference</span>
         </li>
-        <li data-kind="Conference">
+        <li data-kind="Conference" data-aerial>
           <span class="year">2025</span>
           <div>
             <a href="https://doi.org/10.1109/SoSE66311.2025.11083873" target="_blank" rel="noopener">Spectrum and Path Optimization in Urban Aerial Mobility Communication System: A Multi-Tier Systems Approach</a>
@@ -365,7 +370,7 @@
           </div>
           <span class="kind">Journal</span>
         </li>
-        <li data-kind="Conference">
+        <li data-kind="Conference" data-aerial>
           <span class="year">2024</span>
           <div>
             <a href="https://doi.org/10.1109/WCNC57260.2024.10571198" target="_blank" rel="noopener">GeTOA: Game-Theoretic Optimization for AoI of Ultra-Reliable eVTOL Collaborative Communication</a>
@@ -373,7 +378,7 @@
           </div>
           <span class="kind">Conference</span>
         </li>
-        <li data-kind="Conference">
+        <li data-kind="Conference" data-aerial>
           <span class="year">2024</span>
           <div>
             <a href="https://doi.org/10.1109/WoWMoM60985.2024.00021" target="_blank" rel="noopener">Minimizing Age of Information: Adaptive Spectrum Sharing in Ultra-Reliable and Low-Latency eVTOL Communications</a>
@@ -400,6 +405,66 @@
         </ol>
       </section>
 
+      <section class="card glass news" id="news">
+        <h2><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h11v12H4.5A1.5 1.5 0 0 1 3 14.5zM14 8h3v6.5a1.5 1.5 0 0 1-3 0M6 7.5h5M6 10.5h5M6 13h3"/></svg>In the news</h2>
+        <div class="lead">
+          <p class="about-news">Coverage of AURA-GreeN, our research on drones that act as backup cell towers.</p>
+          <a href="https://www.techradar.com/pro/your-smartphone-could-get-its-signal-from-the-sky-thanks-to-an-amazing-drone-armada-that-complements-traditional-cell-towers" target="_blank" rel="noopener">Your smartphone could get its signal from the sky — thanks to an amazing drone armada that complements traditional cell towers</a>
+          <p class="src"><b>TechRadar Pro</b>, 30 March 2026</p>
+        </div>
+        <ul>
+          <li>
+            <a href="https://www.suasnews.com/2026/03/when-wireless-networks-falter-drones-can-provide-backup-connectivity-according-to-stevens-researchers/" target="_blank" rel="noopener">When Wireless Networks Falter, Drones Can Provide Backup Connectivity</a>
+            <p class="src"><b>sUAS News</b>, 24 March 2026</p>
+          </li>
+          <li>
+            <a href="https://www.stevens.edu/news/when-wireless-networks-falter-drones-can-provide-backup-connectivity" target="_blank" rel="noopener">When Wireless Networks Falter, Drones Can Provide Backup Connectivity, According to Stevens Researchers</a>
+            <p class="src"><b>Stevens Institute of Technology</b>, 24 March 2026</p>
+          </li>
+        </ul>
+        <details>
+          <summary>More coverage</summary>
+          <ul>
+            <li>
+              <a href="https://tech.yahoo.com/science/articles/drone-swarms-could-boost-network-184000075.html" target="_blank" rel="noopener">Drone swarms could boost your network speed and reliability</a>
+              <p class="src"><b>Yahoo Tech</b></p>
+            </li>
+            <li>
+              <a href="https://njbmagazine.com/njb-news-now/stevens-researchers-develop-drone-based-wireless-system-backup/" target="_blank" rel="noopener">Stevens Researchers Develop Drone-based Wireless System Backup</a>
+              <p class="src"><b>New Jersey Business Magazine</b></p>
+            </li>
+            <li>
+              <a href="https://www.clubic.com/actualite-606985-votre-smartphone-pourrait-bientot-capter-du-reseau-grace-a-des-drones-au-dessus-de-vous.html" target="_blank" rel="noopener" lang="fr">Votre smartphone pourrait bientôt capter du réseau grâce à des drones au-dessus de vous</a>
+              <p class="src"><b>Clubic</b> (in French), 31 March 2026</p>
+            </li>
+            <li>
+              <a href="https://www.r3con.co.uk/post/drone-system-aims-to-boost-mobile-coverage" target="_blank" rel="noopener">Drone System Aims to Boost Mobile Coverage</a>
+              <p class="src"><b>R3CON</b>, 31 March 2026</p>
+            </li>
+          </ul>
+        </details>
+      </section>
+
+      <section class="card half glass" id="education">
+        <h2><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8l8-4 8 4-8 4zM5.5 10v4c2.5 2 6.5 2 9 0v-4"/></svg>Education</h2>
+        <ul>
+              <li><h3>Stevens Institute of Technology</h3><span>PhD in Systems Engineering, GPA 3.95/4.0</span><span class="when">Expected Mar 2027</span></li>
+              <li><h3>Stevens Institute of Technology</h3><span>Master of Computer Science, GPA 3.83/4.0</span><span class="when">Dec 2023</span></li>
+              <li><h3>College of Engineering and Technology, Bhubaneswar</h3><span>Bachelor&rsquo;s degree in Computer Science and Engineering, CGPA 8.46/10</span><span class="when">May 2018</span></li>
+            </ul>
+      </section>
+
+      <section class="card half glass" id="skills">
+        <h2><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5.5L2.5 10 7 14.5M13 5.5l4.5 4.5-4.5 4.5"/></svg>Skills</h2>
+        <ul>
+              <li><h3>Robotics and radio</h3><span>ROS 2, PX4, Gazebo, ray tracing, OpenAirInterface, USRP radios</span></li>
+              <li><h3>Aerial networks</h3><span>Relay routing, spectrum sharing, reinforcement learning, game theory</span></li>
+              <li><h3>Machine learning</h3><span>PyTorch, ExecuTorch, Helion, Unsloth AI, NumPy, Pandas</span></li>
+              <li><h3>Programming</h3><span>Python, C, Java, JavaScript, R, SQL, Docker, Git, Unix</span></li>
+              <li><h3>Earlier work</h3><span>SAP and relational databases</span></li>
+            </ul>
+      </section>
+
       <section class="card glass" id="review">
         <h2><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M6.8 10.3l2.2 2.2 4.3-4.7"/></svg>Peer review</h2>
         <p>I review for IEEE Internet of Things Journal, IEEE Access, IEEE Transactions on Mobile Computing, Journal of Parallel and Distributed Computing, JMIR Research Protocols, JMIR Dermatology and JMIR Medical Education.</p>
@@ -409,8 +474,8 @@
         <h2><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5h14v9.5H9l-4 3v-3H3z"/></svg>Contact</h2>
         <div class="row">
           <div>
-            <h3>Let&rsquo;s connect</h3>
-            <p>Interested in working together, or want to grab a coffee and talk about my experience?</p>
+            <h3>Let&rsquo;s talk</h3>
+            <p>I&rsquo;m looking for roles in autonomous drone swarms, robotics and AI/ML. My PhD is expected in March 2027. If your team works on multi-drone systems, onboard computing or communication-aware autonomy, I&rsquo;d like to hear from you.</p>
           </div>
           <a class="button glass bright" href="https://www.linkedin.com/in/ishanaryendu/" target="_blank" rel="noopener">Message me on LinkedIn</a>
         </div>
