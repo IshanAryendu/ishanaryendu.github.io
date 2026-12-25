@@ -173,6 +173,7 @@ a:hover { text-decoration-thickness: 2px; }
 .contact .row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; }
 .contact h3 { font-size: clamp(32px, 4.6vw, 56px); letter-spacing: -.03em; line-height: 1.05; }
 .contact p { margin-top: 12px; font-size: 18px; max-width: 30em; }
+.contact .ways { display: flex; flex-wrap: wrap; gap: 12px; }
 /* the last stretch of the page leaves the city in view */
 footer { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0 24px; min-height: min(62vh, 560px); padding: 0 calc(var(--side) + 24px) 26px; align-content: end; }
 footer ul { display: flex; flex-wrap: wrap; gap: 0 24px; }
