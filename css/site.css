@@ -12,7 +12,8 @@
   --card: light-dark(#1f3156b0, #152139a6);
   --card-low: light-dark(#294172a3, #1f315694);
   --night: #152139;
-  --display: Montserrat, "Instrument Sans", system-ui, sans-serif;
+  --text: Aptos, "Instrument Sans", system-ui, sans-serif;
+  --display: "Aptos Display", Aptos, Montserrat, "Instrument Sans", system-ui, sans-serif;
   --gap: 16px;
   --side: max(16px, calc((100% - 1160px) / 2));
 }
@@ -21,7 +22,7 @@
 
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; background: light-dark(#3c6eb4, #152139); }
-body { margin: 0; color: var(--ink); font: 17px/1.6 "Instrument Sans", system-ui, sans-serif; overflow-x: clip; }
+body { margin: 0; color: var(--ink); font: 17px/1.6 var(--text); overflow-x: clip; }
 h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.25; margin: 0; text-wrap: balance; }
 h3 { font-size: 20px; }
 p { margin: 0; text-wrap: pretty; }
@@ -69,7 +70,7 @@ a:hover { text-decoration-thickness: 2px; }
 .top nav a { padding: 8px 15px; border-radius: 21px; font-size: 16px; font-weight: 500; }
 .top nav a:hover { background: #ffffff24; }
 .top nav a[aria-current] { background: #ffffffeb; color: var(--night); }
-.menu { display: none; font: 600 16px "Instrument Sans", sans-serif; color: #fff; background: #ffffff29; border: 0; border-radius: 22px; min-height: 44px; padding: 0 18px; cursor: pointer; }
+.menu { display: none; font: 600 16px var(--text); color: #fff; background: #ffffff29; border: 0; border-radius: 22px; min-height: 44px; padding: 0 18px; cursor: pointer; }
 
 /* opening */
 .hero { position: relative; min-height: 100vh; min-height: 100svh; padding: clamp(100px, 15vh, 150px) calc(var(--side) + 24px) 130px; }
@@ -80,7 +81,7 @@ a:hover { text-decoration-thickness: 2px; }
 .nowrap { white-space: nowrap; }
 .hero .open { max-width: 27em; margin-top: 12px; font-size: 16px; font-weight: 600; line-height: 1.4; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-.button { display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px; border-radius: 25px; font: 600 17px "Instrument Sans", sans-serif; text-decoration: none; transition: transform .25s; }
+.button { display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px; border-radius: 25px; font: 600 17px var(--text); text-decoration: none; transition: transform .25s; }
 .button:hover { transform: scale(1.03); }
 .button:active { transform: scale(.98); }
 .button.bright { background: linear-gradient(#ffffff, #dcebf8eb); color: #1f3156; }
@@ -89,7 +90,7 @@ a:hover { text-decoration-thickness: 2px; }
 .switch { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 24px; backdrop-filter: blur(4px) saturate(1.5); -webkit-backdrop-filter: blur(4px) saturate(1.5); }
 .switch::after { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 20px; background: #ffffffeb; box-shadow: 0 2px 8px #0b142640; transition: transform .35s cubic-bezier(.3, .9, .3, 1); }
 .switch:has([value=up][aria-pressed=true])::after { transform: translateX(100%); }
-.switch button { position: relative; z-index: 1; min-height: 40px; padding: 0 20px; border: 0; border-radius: 20px; background: none; color: #fff; font: 600 15px "Instrument Sans", sans-serif; white-space: nowrap; cursor: pointer; transition: color .2s; }
+.switch button { position: relative; z-index: 1; min-height: 40px; padding: 0 20px; border: 0; border-radius: 20px; background: none; color: #fff; font: 600 15px var(--text); white-space: nowrap; cursor: pointer; transition: color .2s; }
 .switch button[aria-pressed=true] { color: var(--night); }
 .switch button:focus-visible { border-radius: 20px; outline-offset: 2px; }
 
@@ -151,7 +152,7 @@ a:hover { text-decoration-thickness: 2px; }
 #publications h3 { margin-top: 28px; }
 .filters { display: inline-flex; flex-wrap: wrap; gap: 3px; margin: 12px 0 6px; padding: 4px; border-radius: 26px; background: #0b142640; box-shadow: inset 0 0 0 1px #ffffff24; }
 .filters[hidden] { display: none; }
-.filters button { min-height: 44px; padding: 0 17px; border: 0; border-radius: 22px; background: none; color: #fff; font: 500 16px "Instrument Sans", sans-serif; cursor: pointer; }
+.filters button { min-height: 44px; padding: 0 17px; border: 0; border-radius: 22px; background: none; color: #fff; font: 500 16px var(--text); cursor: pointer; }
 .filters button:hover { background: #ffffff24; }
 .filters button[aria-pressed=true] { background: #ffffffeb; color: var(--night); }
 .list > li { display: grid; grid-template-columns: 58px minmax(0, 1fr) 110px; gap: 2px 20px; padding-block: 16px; border-bottom: 1px solid var(--line); }
