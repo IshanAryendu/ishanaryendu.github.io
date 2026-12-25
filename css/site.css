@@ -81,6 +81,8 @@ a:hover { text-decoration-thickness: 2px; }
 .hero .open { max-width: 27em; margin-top: 12px; font-size: 16px; font-weight: 600; line-height: 1.4; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .button { display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px; border-radius: 25px; font: 600 17px var(--text); text-decoration: none; transition: transform .25s; }
+button.button { border: 0; cursor: pointer; }
+.button[hidden] { display: none; }
 .button:hover { transform: scale(1.03); }
 .button:active { transform: scale(.98); }
 .button.bright { background: linear-gradient(#ffffff, #dcebf8eb); color: #1f3156; }

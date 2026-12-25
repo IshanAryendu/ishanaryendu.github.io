@@ -3,6 +3,11 @@
   const NS = "http://www.w3.org/2000/svg";
   const still = matchMedia("(prefers-reduced-motion: reduce)");
 
+  /* Email: the address is joined on click, so it is never shown on the page */
+  const email = $("#email");
+  email.hidden = false;
+  email.addEventListener("click", () => { location.href = "mailto:" + ["ishanaryendu47", "gmail.com"].join("@"); });
+
   /* Navigation */
   const nav = $(".top nav"), menu = $(".menu");
   const setMenu = (open) => { nav.classList.toggle("open", open); menu.setAttribute("aria-expanded", open); };
