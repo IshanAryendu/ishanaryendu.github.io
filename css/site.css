@@ -1,5 +1,4 @@
-@font-face { font-family: Montserrat; src: url(../fonts/montserrat-latin-wght-normal.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
-@font-face { font-family: "Instrument Sans"; src: url(../fonts/instrument-sans-latin-wght-normal.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: Inter; src: url(../fonts/inter-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 
 /* Colors come from the palette of the Fedora Project website.
    The light theme is a day sky and the dark theme is a night sky, so text is white in both. */
@@ -12,8 +11,8 @@
   --card: light-dark(#1f3156b0, #152139a6);
   --card-low: light-dark(#294172a3, #1f315694);
   --night: #152139;
-  --text: Aptos, "Instrument Sans", system-ui, sans-serif;
-  --display: "Aptos Display", Aptos, Montserrat, "Instrument Sans", system-ui, sans-serif;
+  --text: Inter, system-ui, sans-serif;
+  --display: var(--text);
   --gap: 16px;
   --side: max(16px, calc((100% - 1160px) / 2));
 }

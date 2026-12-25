@@ -69,7 +69,7 @@
       el(waves, "path", { d: `M${x - k} ${y - k}A${q} ${q} 0 0 0 ${x - k} ${y + k}M${x + k} ${y - k}A${q} ${q} 0 0 1 ${x + k} ${y + k}` });
     }
     el(g, "circle", { cx: x, cy: ground - h, r: 4, fill: "#bbed97", stroke: "none" });
-    const t = el(svg, "text", { x: beside ? x - 32 : x, y: ground - h + (beside ? 5 : -34), fill: "#fff", "font-size": 14, "text-anchor": beside ? "end" : "middle", "font-family": "Aptos, Instrument Sans, sans-serif" });
+    const t = el(svg, "text", { x: beside ? x - 32 : x, y: ground - h + (beside ? 5 : -34), fill: "#fff", "font-size": 14, "text-anchor": beside ? "end" : "middle", "font-family": "Inter, system-ui, sans-serif" });
     t.textContent = label;
     return { x, y: ground - h, g, waves, t };
   };
