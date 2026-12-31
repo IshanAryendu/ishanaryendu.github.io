@@ -8,6 +8,13 @@
   email.hidden = false;
   email.addEventListener("click", () => { location.href = "mailto:" + ["ishanaryendu47", "gmail.com"].join("@"); });
 
+  /* The light that travels around "Read my papers" */
+  for (let i = 1; i <= 24; i++) {
+    const rect = document.createElementNS(NS, "rect");
+    rect.setAttribute("pathLength", 100); rect.style.setProperty("--len", `${i * 1.5}px`);
+    $(".aura").append(rect);
+  }
+
   /* Typing. The header types only the name. The big name is a zsh session: it types a command,
      prints the answer, then moves to the next. Hover pauses either one. */
   const wait = (ms) => new Promise((done) => setTimeout(done, ms));
