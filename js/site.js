@@ -42,6 +42,19 @@
 
   const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
+  /* The name in the menu bar is typed, deleted and typed again. It waits while someone points at it, and stays whole without motion */
+  const typed = $(".typed");
+  if (typed) (async () => {
+    const name = typed.textContent, box = $(".name"), rest = async (ms) => { await wait(ms); while (document.hidden || still.matches || box.matches(":hover, :focus-visible")) await wait(300); };
+    still.addEventListener("change", () => { if (still.matches) typed.textContent = name; });
+    const show = async (n, ms) => { if (!still.matches) typed.textContent = name.slice(0, n); await wait(ms); };
+    for (await rest(1500); ; await rest(4500)) {
+      for (let n = name.length - 1; n >= 0; n--) await show(n, 45);
+      await wait(500);
+      for (let n = 1; n <= name.length; n++) await show(n, 70 + Math.random() * 90);
+    }
+  })();
+
   /* About me is a zsh session that runs once: each command is typed letter by letter, then its text prints at once. The text stays in the
      page the whole time and is only transparent until its turn, so the card never changes size. */
   const zsh = $(".zsh");
