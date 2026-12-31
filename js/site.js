@@ -80,6 +80,35 @@
     if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menu.focus(); }
   });
   document.addEventListener("pointerdown", (e) => { if (nav.classList.contains("open") && !e.target.closest(".bar")) setMenu(false); });
+  /* The bar is one piece of glass: each pill is a lobe, and a circle that touches two neighbors makes the neck between them */
+  const bar = $(".bar"), skin = $(".skin"), wide = matchMedia("(min-width: 1025px)"), outline = { lobes: [], necks: [] };
+  const art = (parent, inside) => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("aria-hidden", "true"); s.innerHTML = inside; parent.prepend(s); return s; };
+  const shade = art(bar, '<defs><filter id="bar-blur" x="-10%" y="-100%" width="120%" height="400%"><feGaussianBlur stdDeviation="13"/></filter><mask id="bar-out" maskUnits="userSpaceOnUse" x="-60" y="-60" width="5000" height="260"><path fill="#fff" d="M-60-60h5000v260h-5000z"/><path class="cut-path" fill="#000"/></mask></defs><g mask="url(#bar-out)"><path class="cut-path" fill="#0b1426" fill-opacity=".6" transform="translate(0 14)" filter="url(#bar-blur)"/></g>');
+  const rim = art(skin, '<defs><linearGradient id="bar-rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".78"/><stop offset=".3" stop-color="#fff" stop-opacity=".2"/><stop offset=".66" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity=".48"/></linearGradient></defs><path class="cut-path" fill="none" stroke="url(#bar-rim)" stroke-width="2.5"/>');
+  const cutBar = () => {
+    const box = bar.getBoundingClientRect(), neck = 13;
+    const lobes = (wide.matches ? [$(".name"), $(".links"), $(".resume")] : [$(".name"), menu]).filter(Boolean).map((n) => { const r = n.getBoundingClientRect(); return { a: r.left - box.left, b: r.right - box.left }; });
+    const r = box.height / 2, necks = [];
+    if (!r || lobes.some((l) => l.b - l.a < 2 * r)) return;
+    let top = `M${r} 0`, low = "";
+    lobes.forEach((l, i) => {
+      const next = lobes[i + 1];
+      if (!next) { top += `H${l.b - r}A${r} ${r} 0 0 1 ${l.b - r} ${2 * r}`; low = `H${l.a + r}` + low; return; }
+      const half = (next.a - l.b) / 2 + r, x = l.b - r + half;
+      const f = (half * half + neck * neck - r * r) / (2 * (r - neck)), up = neck + f; // radius and height of the neck circle
+      const dx = half * r / (r + f), dy = up * r / (r + f), x1 = l.b - r + dx, x2 = next.a + r - dx;
+      necks.push({ x, x1, x2, up, f });
+      top += `H${l.b - r}A${r} ${r} 0 0 1 ${x1} ${r - dy}A${f} ${f} 0 0 0 ${x2} ${r - dy}A${r} ${r} 0 0 1 ${next.a + r} 0`;
+      low = `A${r} ${r} 0 0 1 ${x2} ${r + dy}A${f} ${f} 0 0 0 ${x1} ${r + dy}A${r} ${r} 0 0 1 ${l.b - r} ${2 * r}` + (i ? `H${l.a + r}` : `H${r}`) + low;
+    });
+    const d = `${top}${low}A${r} ${r} 0 0 1 ${r} 0Z`;
+    Object.assign(outline, { lobes, necks });
+    skin.style.clipPath = `path("${d}")`;
+    [shade, rim].forEach((s) => s.querySelectorAll(".cut-path").forEach((p) => p.setAttribute("d", d)));
+    bar.classList.add("cut");
+  };
+  const cutWatch = new ResizeObserver(cutBar);
+  [bar, ...document.querySelectorAll(".bar .lobe")].forEach((n) => cutWatch.observe(n));
   const links = new Map([...nav.querySelectorAll('a[href^="#"]')].map((a) => [a.hash.slice(1), a]));
   const marked = [...document.querySelectorAll("main section[id]")].filter((x) => links.has(x.id));
   const spy = () => {
@@ -353,6 +382,17 @@
   const calm = matchMedia("(prefers-reduced-transparency: reduce), (prefers-contrast: more)");
   if (chromium && !calm.matches && matchMedia("(pointer: fine)").matches) {
     const defs = el(document.body, "svg", { width: 0, height: 0, "aria-hidden": "true", style: "position:absolute" });
+    /* how much the glass bends at a point of the bar, and which way is out */
+    const barEdge = (x, y, r, rim) => {
+      const side = y < 0 ? -1 : 1, neck = outline.necks.find((n) => x > n.x1 && x < n.x2);
+      if (neck) {
+        const vx = neck.x - x, vy = side * neck.up - y, far = Math.hypot(vx, vy);
+        return [Math.max(0, 1 - Math.max(far - neck.f, 0) / rim) ** 2, vx / far, vy / far];
+      }
+      const l = outline.lobes.find((o) => x <= o.b) || outline.lobes[outline.lobes.length - 1];
+      const vx = x - Math.min(Math.max(x, l.a + r), l.b - r), far = Math.hypot(vx, y) || 1;
+      return [Math.max(0, 1 - Math.max(r - far, 0) / rim) ** 2, vx / far, y / far];
+    };
     const lens = (node, id, blur, strength) => {
       const w = node.offsetWidth, h = node.offsetHeight;
       if (!w || !h) return;
@@ -365,10 +405,11 @@
         const qx = Math.abs(px) - w / 2 + radius, qy = Math.abs(py) - h / 2 + radius;
         const ox = Math.max(qx, 0), oy = Math.max(qy, 0), out = Math.hypot(ox, oy);
         const depth = radius - out - Math.min(Math.max(qx, qy), 0);
-        const bend = Math.max(0, 1 - Math.max(depth, 0) / rim) ** 2;
-        const nx = out ? ox / out : qx > qy ? 1 : 0, ny = out ? oy / out : qx > qy ? 0 : 1;
-        image.data[i] = 128 - 127 * bend * nx * Math.sign(px);
-        image.data[i + 1] = 128 - 127 * bend * ny * Math.sign(py);
+        let bend = Math.max(0, 1 - Math.max(depth, 0) / rim) ** 2;
+        let nx = (out ? ox / out : qx > qy ? 1 : 0) * Math.sign(px), ny = (out ? oy / out : qx > qy ? 0 : 1) * Math.sign(py);
+        if (node === skin && outline.lobes.length) [bend, nx, ny] = barEdge(x + 0.5, py, h / 2, rim);
+        image.data[i] = 128 - 127 * bend * nx;
+        image.data[i + 1] = 128 - 127 * bend * ny;
         image.data[i + 2] = 128;
         image.data[i + 3] = 255;
       }
@@ -380,13 +421,14 @@
       el(f, "feDisplacementMap", { in: "soft", in2: "map", scale: strength, xChannelSelector: "R", yChannelSelector: "G" });
       node.style.backdropFilter = `url(#${id}) saturate(1.6)`;
     };
-    const lenses = new Map([[$(".bar"), ["lens-nav", 9, 70]], [toggle, ["lens-scene", 1.5, 40]]]);
+    const lenses = new Map([[skin, ["lens-nav", 9, 70]], [toggle, ["lens-scene", 1.5, 40]]]);
     const due = new Set(); // at most one redraw per frame while the window is being resized
     const fit = new ResizeObserver((entries) => {
       if (!due.size) requestAnimationFrame(() => { due.forEach((node) => lens(node, ...lenses.get(node))); due.clear(); });
-      entries.forEach((e) => due.add(e.target));
+      entries.forEach((e) => due.add(lenses.has(e.target) ? e.target : skin));
     });
     lenses.forEach((_, node) => node && fit.observe(node));
+    document.querySelectorAll(".bar .lobe").forEach((n) => fit.observe(n)); // the necks move when a pill changes width
   }
   addEventListener("scroll", onScroll, { passive: true });
   still.addEventListener("change", onScroll);
