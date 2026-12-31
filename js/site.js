@@ -139,6 +139,9 @@
     return set;
   };
   const mast = (x, h, label, beside) => {
+    const t = tag(beside ? x - 34 : x, ground - h + (beside ? 0 : -44), beside);
+    t(label, true);
+    if (world) return { x, y: ground - h, t };
     const g = el(svg, "g", { stroke: "#fff", "stroke-width": 2.5, fill: "none", "stroke-linecap": "round" });
     let d = `M${x - 15} ${ground}L${x} ${ground - h}L${x + 15} ${ground}`;
     for (let i = 0; i < 5; i++) {
@@ -152,24 +155,19 @@
       el(waves, "path", { d: `M${x - k} ${y - k}A${q} ${q} 0 0 0 ${x - k} ${y + k}M${x + k} ${y - k}A${q} ${q} 0 0 1 ${x + k} ${y + k}` });
     }
     el(g, "circle", { cx: x, cy: ground - h, r: 4, fill: "#bbed97", stroke: "none" });
-    const t = tag(beside ? x - 34 : x, ground - h + (beside ? 0 : -44), beside);
-    t(label, true);
+    svg.append(...svg.querySelectorAll(".tag")); // tags stay on top
     return { x, y: ground - h, g, waves, t };
   };
 
   const beside = matchMedia("(min-width: 641px) and (max-width: 900px) and (max-height: 740px)"); // small and wide: drones go right of the text
-  const build = () => {
-    if (!svg) return;
-    W = sky.clientWidth; H = sky.clientHeight;
-    const small = innerWidth <= 900, side = beside.matches, panel = caption?.offsetHeight ?? 0;
-    ground = Math.min(H, innerHeight) - panel - 44;
-    svg.replaceChildren();
-    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    const text = $(".actions");
-    const top = side ? H * 0.16 : small ? Math.min(text ? text.offsetTop + text.offsetHeight + 24 : H * 0.3, ground - 84) : H * 0.1;
-    const tall = (px) => Math.min(px, Math.max(84, (ground - top) * 0.62));
-    const Y = (f) => top + f * (ground - top);
-
+  const drone = (small) => {
+    const g = el(air, "g", {}), b = el(g, "g", { transform: `scale(${small ? 0.85 : 1.15})` });
+    el(b, "path", { d: "M-24 -3H24M-24 -3v-6M24 -3v-6M-7 7l-5 8M7 7l5 8", stroke: "#fff", "stroke-width": 3, "stroke-linecap": "round", fill: "none" });
+    el(b, "rect", { x: -12, y: -8, width: 24, height: 15, rx: 6, fill: "#fff" });
+    el(b, "circle", { cx: 0, cy: 0, r: 3.5, fill: "#589f25" });
+    return [g, [-24, 24].map((x) => el(b, "ellipse", { cx: x, cy: -10, rx: 14, ry: 2.2, fill: "#fff", opacity: 0.8 }))];
+  };
+  const backdrop = (small) => {
     skyline("far-city", 71, "#ffffff1f", 60, small ? 100 : 210, 62, false);
     skyline("near-city", 19, "#294172", 24, small ? 60 : 104, 54, true);
     el(svg, "rect", { x: 0, y: ground, width: W, height: H - ground, fill: "#1f3156" });
@@ -184,7 +182,21 @@
     }
     el(svg, "path", { d: ripples, stroke: "#aad0ee", "stroke-width": 1.5, "stroke-linecap": "round", opacity: 0.45 });
     air = el(svg, "g", {});
-    const layer = el(air, "g", { fill: "none", stroke: "#bbed97", "stroke-width": 2, "stroke-dasharray": "2 7", "stroke-linecap": "round" });
+    return el(air, "g", { fill: "none", stroke: "#bbed97", "stroke-width": 2, "stroke-dasharray": "2 7", "stroke-linecap": "round" });
+  };
+  const build = () => {
+    if (!svg) return;
+    W = sky.clientWidth; H = sky.clientHeight;
+    const small = innerWidth <= 900, side = beside.matches, panel = caption?.offsetHeight ?? 0;
+    ground = Math.min(H, innerHeight) - panel - 44;
+    svg.replaceChildren();
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    const text = $(".actions");
+    const top = side ? H * 0.16 : small ? Math.min(text ? text.offsetTop + text.offsetHeight + 24 : H * 0.3, ground - 84) : H * 0.1;
+    const tall = (px) => Math.min(px, Math.max(84, (ground - top) * 0.62));
+    const Y = (f) => top + f * (ground - top);
+
+    const layer = world ? null : backdrop(small);
 
     near = mast(W * (side ? 0.62 : small ? 0.36 : 0.6), tall(small ? 118 : 175), "");
     nearG = near.g; nearWaves = near.waves;
@@ -192,22 +204,17 @@
 
     phones = (side ? [0.57, 0.7, 0.78, 0.86] : small ? [0.07, 0.22, 0.5, 0.67] : [0.44, 0.495, 0.55, 0.68, 0.78]).map((f) => {
       const x = W * f, y = ground - 14;
+      if (world) return { x, y: y - 14 };
       el(svg, "path", { d: `M${x - 19} ${y + 8}v-7l8 -2 6 -7h12l8 7 5 2v7z`, fill: "#fff" });
       for (const w of [-10, 11]) el(svg, "circle", { cx: x + w, cy: y + 9, r: 4, fill: "#1f3156", stroke: "#fff", "stroke-width": 1.5 });
       return { x, y: y - 14 };
     });
-    links2 = phones.map(() => el(layer, "path", {}));
-    links2.push(el(layer, "path", {}));
+    if (!world) links2 = [...phones, far].map(() => el(layer, "path", {})); // the last one joins the drones
 
     const spots = side ? [[0.69, 0.42], [0.8, 0.12], [0.91, 0.36]] : small ? [[0.14, 0.34], [0.42, 0.12], [0.66, 0.32]] : [[0.5, 0.5], [0.63, 0.26], [0.74, 0.46], [0.83, 0.28]];
     const old = drones;
     drones = spots.map(([fx, fy], i) => {
-      const g = el(air, "g", {}), s = small ? 0.85 : 1.15;
-      const b = el(g, "g", { transform: `scale(${s})` });
-      el(b, "path", { d: "M-24 -3H24M-24 -3v-6M24 -3v-6M-7 7l-5 8M7 7l5 8", stroke: "#fff", "stroke-width": 3, "stroke-linecap": "round", fill: "none" });
-      el(b, "rect", { x: -12, y: -8, width: 24, height: 15, rx: 6, fill: "#fff" });
-      el(b, "circle", { cx: 0, cy: 0, r: 3.5, fill: "#589f25" });
-      const rotors = [-24, 24].map((x) => el(b, "ellipse", { cx: x, cy: -10, rx: 14, ry: 2.2, fill: "#fff", opacity: 0.8 }));
+      const [g, rotors] = world ? [] : drone(small);
       const d = { g, rotors, hx: W * fx, hy: Y(fy), px: W * (fx + (small ? 0 : 0.03)), py: Y(fy) - (ground - top) * 0.12, phase: i * 1.7 };
       const keep = old[i] && old.W === W && !still.matches;
       d.x = keep ? old[i].x : d.hx;
@@ -215,7 +222,7 @@
       return d;
     });
     drones.W = W;
-    packets = phones.map((_, i) => ({ t: i * 0.19, c: el(air, "circle", { r: 4.5, fill: "#fff" }) }));
+    if (!world) packets = phones.map((_, i) => ({ t: i * 0.19, c: el(air, "circle", { r: 4.5, fill: "#fff" }) }));
     world?.layout(plan());
     showState();
     onScroll();
@@ -224,8 +231,8 @@
   const plan = () => ({ W, H, ground, small: innerWidth <= 900, near, far, phones, drones });
 
   const showState = () => {
-    nearG.setAttribute("opacity", towerUp ? 1 : 0.45);
-    nearWaves.setAttribute("opacity", towerUp ? 1 : 0);
+    nearG?.setAttribute("opacity", towerUp ? 1 : 0.45);
+    nearWaves?.setAttribute("opacity", towerUp ? 1 : 0);
     near.t(innerWidth <= 640 ? "" : towerUp ? "Tower working" : "Tower down", towerUp);
     toggle?.setAttribute("aria-checked", towerUp);
     if (note) note.textContent = towerUp
@@ -297,29 +304,34 @@
   for (let i = 0; i < 90; i++) el(stars, "circle", { cx: `${dot() * 100}%`, cy: `${dot() * 100}%`, r: 0.5 + dot() * 1, fill: "#dcebf8", opacity: 0.3 + dot() * 0.6 });
   build();
   let seen = "";
-  const size = new ResizeObserver(() => {
-    const now = [sky.clientWidth, sky.clientHeight, caption?.offsetHeight].join();
+  new ResizeObserver(() => { // the sky only: a caption that wraps to a second line must not move the drones
+    const now = [sky.clientWidth, sky.clientHeight].join();
     if (now !== seen) { seen = now; build(); }
-  });
-  size.observe(sky);
-  if (caption) size.observe(caption);
+  }).observe(sky);
+  document.fonts?.ready.then(build); // the text above the drones has its final height
 
-  const flat = () => { world = null; svg.classList.remove("labels"); build(); };
-  if (svg) import("./scene3d.js").then(({ create }) => {
-    world = create({ sky, before: svg });
-    world.canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); world?.canvas.remove(); flat(); });
+  /* The 3D city loads after the page is drawn, and not at all when the visitor saves data */
+  const flat = () => { world?.canvas.remove(); world = null; svg.classList.remove("labels"); build(); };
+  const load = () => import("./scene3d.js").then(({ create }) => {
+    const made = create({ sky, before: svg });
+    made.canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); if (world) flat(); });
+    world = made;
     const recolor = () => { if (world) { world.theme(); draw(performance.now()); } };
     matchMedia("(prefers-color-scheme: dark)").addEventListener("change", recolor);
     new MutationObserver(recolor).observe(document.documentElement, { attributeFilter: ["data-theme"] });
-    build();
-    svg.classList.add("labels"); // the 3D city is drawn, so only the name tags stay in the flat one
-  }).catch(flat);
+    world.layout(plan());
+    draw(performance.now());
+    svg.classList.add("labels"); // from here only the name tags of the flat drawing show
+  }).catch(() => { if (world) flat(); });
+  if (svg && !navigator.connection?.saveData) {
+    if ("requestIdleCallback" in window) requestIdleCallback(load, { timeout: 2000 }); else setTimeout(load, 300);
+  }
 
   /* Bends what shows through the edge of a glass surface. Only Chromium can use an
      SVG filter as a backdrop; other browsers keep the plain blur from the stylesheet. */
   const chromium = navigator.userAgentData?.brands.some((b) => b.brand === "Chromium");
   const calm = matchMedia("(prefers-reduced-transparency: reduce), (prefers-contrast: more)");
-  if (chromium && !calm.matches) {
+  if (chromium && !calm.matches && matchMedia("(pointer: fine)").matches) {
     const defs = el(document.body, "svg", { width: 0, height: 0, "aria-hidden": "true", style: "position:absolute" });
     const lens = (node, id, blur, strength) => {
       const w = node.offsetWidth, h = node.offsetHeight;
@@ -349,7 +361,11 @@
       node.style.backdropFilter = `url(#${id}) saturate(1.6)`;
     };
     const lenses = new Map([[$(".bar"), ["lens-nav", 9, 70]], [toggle, ["lens-scene", 1.5, 40]]]);
-    const fit = new ResizeObserver((entries) => entries.forEach((e) => lens(e.target, ...lenses.get(e.target))));
+    const due = new Set(); // at most one redraw per frame while the window is being resized
+    const fit = new ResizeObserver((entries) => {
+      if (!due.size) requestAnimationFrame(() => { due.forEach((node) => lens(node, ...lenses.get(node))); due.clear(); });
+      entries.forEach((e) => due.add(e.target));
+    });
     lenses.forEach((_, node) => node && fit.observe(node));
   }
   addEventListener("scroll", onScroll, { passive: true });

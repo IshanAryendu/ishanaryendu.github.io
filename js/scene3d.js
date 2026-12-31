@@ -18,6 +18,8 @@ const merge = (parts) => {
   for (const p of parts) {
     const g = p.index ? p.toNonIndexed() : p;
     pos.push(g.attributes.position.array); nor.push(g.attributes.normal.array);
+    if (g !== p) g.dispose();
+    p.dispose(); // the parts are only used here
   }
   const join = (list) => { const out = new Float32Array(list.reduce((n, a) => n + a.length, 0)); let at = 0; for (const a of list) { out.set(a, at); at += a.length; } return out; };
   const g = new T.BufferGeometry();
@@ -42,11 +44,10 @@ const fogPart = `
 export const create = ({ sky, before }) => {
   const canvas = document.createElement("canvas");
   canvas.className = "world";
-  const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance", failIfMajorPerformanceCaveat: !/[?&]soft/.test(location.search) });
+  const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "default", failIfMajorPerformanceCaveat: !/[?&]soft/.test(location.search) });
   renderer.toneMapping = T.NoToneMapping;
   let ratio = Math.min(devicePixelRatio, innerWidth <= 900 ? 1.75 : 2);
   renderer.setPixelRatio(ratio);
-  before.before(canvas);
 
   const scene = new T.Scene(), root = new T.Group(), camera = new T.PerspectiveCamera(30, 1, 1, 900);
   scene.add(root);
@@ -57,39 +58,40 @@ export const create = ({ sky, before }) => {
   key.position.set(-60, 90, 80);
   root.add(key, key.target, fill);
   const room = new T.Scene();
-  room.add(new T.Mesh(new T.SphereGeometry(50, 32, 16), new T.ShaderMaterial({
+  const dome = new T.Mesh(new T.SphereGeometry(50, 32, 16), new T.ShaderMaterial({
     side: T.BackSide,
     vertexShader: "varying vec3 p; void main(){ p = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
     fragmentShader: "varying vec3 p; void main(){ vec3 c = mix(vec3(.05,.1,.2), vec3(.35,.6,.95), smoothstep(-.2,.6,p.y)); c += vec3(6.,5.4,4.4) * smoothstep(.93,.99,dot(p, normalize(vec3(-.5,.7,.6)))); c += vec3(1.2) * smoothstep(.75,1.,p.y); gl_FragColor = vec4(c, 1.); }"
-  })));
+  }));
+  room.add(dome);
   const pm = new T.PMREMGenerator(renderer);
   scene.environment = pm.fromScene(room, 0.03).texture;
-  pm.dispose();
+  pm.dispose(); dome.geometry.dispose(); dome.material.dispose();
 
   /* City: one box shape, drawn a few hundred times, with windows made in the shader */
   const cityMat = new T.ShaderMaterial({
-    uniforms: tone,
+    uniforms: { ...tone, sunward: { value: key.position.clone().normalize() } },
     vertexShader: `
-      attribute vec3 seed; varying vec3 vP, vN, vS, vV; varying float vDepth, vTop;
+      attribute vec3 seed; varying vec3 vP, vN, vL, vS, vV; varying float vDepth, vTop, vH;
       void main() {
         vec3 size = vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz));
-        vP = position * size; vN = normal; vS = seed; vTop = size.y;
+        vP = position * size; vL = normal; vN = normalize(mat3(instanceMatrix) * (normal / size)); vS = seed; vTop = size.y;
         vec4 w = modelMatrix * instanceMatrix * vec4(position, 1.0);
         vec4 e = viewMatrix * w; vDepth = -e.z;
-        vV = (instanceMatrix * vec4(position, 1.0)).xyz;
+        vV = w.xyz; vH = (instanceMatrix * vec4(position, 1.0)).y;
         gl_Position = projectionMatrix * e;
       }`,
     fragmentShader: `
-      uniform vec3 fog, low, mid, high, glass, lit; uniform float glow, sun, time;
-      varying vec3 vP, vN, vS, vV; varying float vDepth, vTop;
+      uniform vec3 fog, low, mid, high, glass, lit, sunward; uniform float glow, sun, time;
+      varying vec3 vP, vN, vL, vS, vV; varying float vDepth, vTop, vH;
       float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
       void main() {
-        vec3 n = normalize(vN);
-        float key = max(dot(n, normalize(vec3(-0.86, 0.5, 0.2))), 0.0);
+        vec3 n = normalize(vN); // vN is turned with the building, vL says which wall of the box this is
+        float key = max(dot(n, sunward), 0.0);
         vec3 wall = mix(mid, high, vS.x * 0.55);
         vec3 color = wall * (0.55 + 0.75 * key * sun + 0.18 * n.y);
         if (n.y < 0.5) {
-          vec2 q = vec2(abs(n.x) > 0.5 ? vP.z : vP.x, vP.y + vTop * 0.5);
+          vec2 q = vec2(abs(vL.x) > 0.5 ? vP.z : vP.x, vP.y + vTop * 0.5);
           vec2 cell = vec2(0.85 + vS.y * 0.7, 1.25 + vS.z * 0.45), c = q / cell, f = fract(c), id = floor(c);
           vec2 aa = fwidth(c) * 0.75;
           vec2 lo = vec2(vS.y > 0.6 ? 0.06 : 0.22, 0.24), hi = vec2(vS.y > 0.6 ? 0.94 : 0.78, 0.8);
@@ -97,7 +99,7 @@ export const create = ({ sky, before }) => {
           float pane = m.x * m.y * step(q.y, vTop - 0.7);
           float far = clamp(max(aa.x, aa.y) * 1.6 - 0.25, 0.0, 1.0);
           pane = mix(pane, 0.33, far);
-          float h = hash(id + vS.xy * 91.0 + n.xz * 17.0);
+          float h = hash(id + vS.xy * 91.0 + vL.xz * 17.0);
           float on = smoothstep(1.0 - glow, 1.0 - glow + 0.05, fract(h + 0.03 * sin(time * 0.25 + h * 40.0)));
           on = mix(on, glow * 0.8, far);
           vec3 toEye = normalize(cameraPosition - vV);
@@ -105,7 +107,7 @@ export const create = ({ sky, before }) => {
           vec3 windowColor = mix(low * 0.9, glass, clamp(shine + 0.2 * (vP.y / vTop + 0.5), 0.0, 0.8));
           color = mix(color, mix(windowColor, lit, on * 0.9), pane);
         }
-        color *= mix(0.6, 1.0, smoothstep(0.0, 9.0, vV.y));
+        color *= mix(0.6, 1.0, smoothstep(0.0, 9.0, vH));
         ${fogPart}
         gl_FragColor = vec4(color, 1.0);
         #include <colorspace_fragment>
@@ -262,7 +264,7 @@ export const create = ({ sky, before }) => {
     body.rotation.y = lane ? Math.PI : 0;
     const lamps = [[kind.len, 0.72, 0.6, "#fff3cf", 1.5], [-kind.len, 0.8, 0.6, "#ff4a3d", 1.1]].flatMap(([x, y, z, c, size]) => [z, -z].map((d) => { const k = spark(body, c, size); k.position.set(x, y, d); return k; }));
     g.add(body); root.add(g);
-    const car = { g, lamps, lane, slot: ((i >> 1) + r() * 0.35) / (COUNT / 2), at: new T.Vector3(), top: kind.top, on: 0, by: [0, 0, 0, 0], host: null };
+    const car = { g, lamps, lane, slot: ((i >> 1) + r() * 0.35) / (COUNT / 2), at: new T.Vector3(), top: kind.top, on: 0, by: [], host: null };
     car.ring = new T.Mesh(new T.RingGeometry(0.88, 1, 40).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: GREEN, transparent: true, side: T.DoubleSide, depthWrite: false }));
     car.ring.position.y = 0.06; car.dot = spark(g, GREEN, 1.5); car.dot.position.y = kind.top + 0.1; g.add(car.ring);
     return car;
@@ -278,7 +280,7 @@ export const create = ({ sky, before }) => {
       float wave(vec2 p) { return sin(p.x * .55 + time * .7 + sin(p.y * .5 - time * .4) * 1.6) * .5 + sin(p.y * 1.9 - time * 1.1 + sin(p.x * .32) * 2.) * .5 + sin(p.x * 1.3 + p.y * 2.7 + time * 1.5) * .3; }
       void main() {
         float calm = smoothstep(0., 9., w.z), h = wave(w.xz);
-        vec2 uv = gl_FragCoord.xy / view + vec2(h * .0035, wave(w.xz + 7.3) * .009) * (.25 + calm);
+        vec2 uv = clamp(gl_FragCoord.xy / view + vec2(h * .0035, wave(w.xz + 7.3) * .009) * (.25 + calm), .001, .999);
         vec4 m = texture2D(mirror, uv);
         float near = smoothstep(0., 46., w.z);
         vec3 back = mix(sheen, water, .35 + .6 * near);
@@ -292,7 +294,7 @@ export const create = ({ sky, before }) => {
   water.frustumCulled = false;
   scene.add(water);
 
-  let view = null, eye = new T.Vector2(), aim = new T.Vector2(), last = 0, slow = 0, frames = 0;
+  let view = null, slots = 2, eye = new T.Vector2(), aim = new T.Vector2(), last = 0, slow = 0, frames = 0;
   if (matchMedia("(pointer: fine)").matches) addEventListener("pointermove", (e) => aim.set(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1), { passive: true });
 
   /* Pixels on screen to a point in the city at depth z */
@@ -301,7 +303,7 @@ export const create = ({ sky, before }) => {
     return out.set((px - view.W / 2) * k, EYE + (view.ground - EYE * U - py) * k, z);
   };
   const theme = () => {
-    const dark = getComputedStyle(document.documentElement).backgroundColor.includes("21, 33, 57"), t = themes[dark ? "dark" : "light"];
+    const chosen = document.documentElement.dataset.theme, dark = chosen ? chosen === "dark" : matchMedia("(prefers-color-scheme: dark)").matches, t = themes[dark ? "dark" : "light"];
     for (const k of ["fog", "low", "mid", "high", "glass", "lit", "water", "sheen"]) tone[k].value.set(t[k]);
     tone.glow.value = t.glow; tone.sun.value = t.sun; landMat.uniforms.land.value.set(t.land);
     key.intensity = t.key; fill.intensity = t.fill; scene.environmentIntensity = dark ? 0.45 : 0.85;
@@ -311,7 +313,7 @@ export const create = ({ sky, before }) => {
   const fit = () => {
     renderer.setPixelRatio(ratio); renderer.setSize(view.W, view.H, false);
     const w = Math.round(view.W * ratio), h = Math.round(view.H * ratio);
-    mirror.setSize(w >> 1, h >> 1); water.material.uniforms.view.value.set(w, h);
+    mirror.setSize(Math.max(1, w >> 1), Math.max(1, h >> 1)); water.material.uniforms.view.value.set(w, h);
   };
   const layout = (v) => {
     view = v;
@@ -321,17 +323,18 @@ export const create = ({ sky, before }) => {
     [[near, v.near], [far, v.far]].forEach(([t, p]) => { place(p.x, p.y, -10, t.g.position); t.g.scale.setScalar((t.g.position.y - 0.4) / 22); t.g.position.y = 0.4; t.g.rotation.y = 0.5; });
     while (drones.length < v.drones.length) drones.push(makeDrone(drones.length));
     while (packets.length < COUNT) packets.push(spark(root, "#f3ffe9", 1.7));
-    while (links.length < 4 + COUNT * 4) links.push(makeBeam());
+    slots = Math.max(2, v.drones.length); // one per drone, or per tower when the tower is on
+    while (links.length < slots + COUNT * slots) links.push(makeBeam());
     drones.forEach((d, i) => { d.g.visible = i < v.drones.length; d.fresh = true; d.g.scale.setScalar(v.small ? 0.85 : 1.32); });
-    cars.forEach((c) => { c.g.scale.setScalar(v.small ? 1 : 1.3); c.host = null; });
+    cars.forEach((c) => { c.g.scale.setScalar(v.small ? 1 : 1.3); c.host = null; c.by = Array(slots).fill(0); });
     links.forEach((m) => { m.visible = false; });
   };
 
-  const goal = new T.Vector3(), tipNear = new T.Vector3(), tipFar = new T.Vector3();
+  const goal = new T.Vector3(), tipNear = new T.Vector3(), tipFar = new T.Vector3(), hosts = [], route = []; // reused every frame
   const draw = (now, { towerUp, live, still, scroll }) => {
     if (!view) return;
     const s = still ? 3 : now / 1000, dt = still ? 0 : Math.min(0.05, (now - last) / 1000 || 0.016), ease = (rate) => (still ? 1 : 1 - Math.exp(-rate * dt));
-    if (!still && last && now - last < 200) { slow += now - last; if (++frames === 50) { if (slow / 50 > 30 && ratio > 1) { ratio = Math.max(1, ratio * 0.7); fit(); } frames = slow = 0; } }
+    if (!still && last && now - last < 200) { slow += now - last; if (++frames === 50) { if (slow / 50 > 42 && ratio > 1) { ratio = Math.max(1, ratio * 0.7); fit(); } frames = slow = 0; } }
     last = now;
     tone.time.value = s;
 
@@ -376,24 +379,31 @@ export const create = ({ sky, before }) => {
 
     const air = Math.min(1, live) * (towerUp ? 0 : 1);
     for (let i = 0; i < on; i++) setBeam(links[i], i === on - 1 ? tipFar : drones[i + 1].at, drones[i].at, air);
-    const hosts = towerUp ? [tipNear, tipFar] : drones.slice(0, on).map((d) => d.at), [close, range] = towerUp ? [0, 30] : [view.small ? 5 : 13, 22];
+    hosts.length = 0;
+    if (towerUp) hosts.push(tipNear, tipFar); else for (let i = 0; i < on; i++) hosts.push(drones[i].at);
+    const close = towerUp ? 0 : view.small ? 5 : 13, range = towerUp ? 30 : 22;
     for (let i = 0; i < COUNT; i++) {
-      const c = cars[i], away = (h) => Math.abs(h.x - c.at.x);
-      const best = hosts.reduce((a, b) => (away(b) < away(a) ? b : a));
+      const c = cars[i];
+      let best = hosts[0];
+      for (const h of hosts) if (away(h, c) < away(best, c)) best = h;
       if (!hosts.includes(c.host)) { c.host = best; c.by.fill(0); }
-      if (away(best) < away(c.host) - 2) c.host = best; // the small margin stops it flicking between two
+      if (away(best, c) < away(c.host, c) - 2) c.host = best; // the small margin stops it flicking between two
       const n = hosts.indexOf(c.host);
-      for (let h = 0; h < 4; h++) {
-        const beam = links[4 + i * 4 + h];
+      let most = 0;
+      for (let h = 0; h < slots; h++) {
+        const beam = links[slots + i * slots + h];
         if (!hosts[h]) { beam.visible = false; continue; }
-        const limit = h === n ? range : close, reach = limit && 1 - T.MathUtils.smoothstep(away(hosts[h]), limit - 4, limit);
+        const limit = h === n ? range : close, reach = limit && 1 - T.MathUtils.smoothstep(away(hosts[h], c), limit - 4, limit);
         c.by[h] += (reach - c.by[h]) * ease(4);
         setBeam(beam, hosts[h], c.at, c.by[h] * Math.min(1, live));
+        most = Math.max(most, c.by[h]);
       }
-      const shown = Math.max(...c.by) * Math.min(1, live);
+      const shown = most * Math.min(1, live);
       const k = (s * 0.6 + i * 0.23) % 1; c.ring.scale.setScalar(1.6 + k * 2.6); c.ring.material.opacity = (1 - k) * 0.9 * shown;
       c.dot.material.opacity = shown;
-      const route = towerUp ? [c.host, c.at] : [tipFar, ...drones.slice(n, on).reverse().map((d) => d.at), c.at];
+      route.length = 0;
+      if (towerUp) route.push(c.host); else { route.push(tipFar); for (let m = on - 1; m >= n; m--) route.push(drones[m].at); }
+      route.push(c.at);
       let total = 0; for (let m = 1; m < route.length; m++) total += route[m].distanceTo(route[m - 1]);
       let left = ((s * (towerUp ? 0.5 : 0.24) + i * 0.19) % 1) * total;
       for (let m = 1; m < route.length; m++) { const len = route[m].distanceTo(route[m - 1]); if (left <= len || m === route.length - 1) { packets[i].position.lerpVectors(route[m - 1], route[m], Math.min(1, left / len)); break; } left -= len; }
@@ -406,7 +416,9 @@ export const create = ({ sky, before }) => {
     renderer.render(scene, camera);
     if (!canvas.classList.contains("on")) canvas.classList.add("on");
   };
+  const away = (h, c) => Math.abs(h.x - c.at.x);
   const goalColor = new T.Color();
   theme();
+  before.before(canvas); // last, so a failed setup leaves nothing in the page
   return { layout, draw, theme, canvas, renderer };
 };
