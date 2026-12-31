@@ -8,37 +8,50 @@
   email.hidden = false;
   email.addEventListener("click", () => { location.href = "mailto:" + ["ishanaryendu47", "gmail.com"].join("@"); });
 
-  /* Header terminal: types a command, prints its answer, then moves to the next. Hover or focus pauses it. */
-  const term = $(".term"), prompt = $(".prompt"), typed = $(".typed"), brand = $(".name");
-  const session = [["whoami", "Ishan Aryendu"], ["ls research", "drones ml 5g"], ["cat goal.txt", "drone swarms"]];
+  /* Typing. The header types only the name. The big name is a zsh session: it types a command,
+     prints the answer, then moves to the next. Hover pauses either one. */
   const wait = (ms) => new Promise((done) => setTimeout(done, ms));
-  const ready = async () => { while (document.hidden || brand.matches(":hover, :focus-visible")) await wait(200); };
-  let running = false;
-  const zsh = async () => {
-    if (running || still.matches) return;
-    running = true;
-    await wait(3000);
-    for (let i = 1; !still.matches; i++) {
-      const [command, answer] = session[i % session.length];
-      await ready();
-      prompt.textContent = "~ % "; typed.textContent = "";
-      await wait(700);
-      term.classList.add("typing");
-      for (const letter of command) {
-        await ready();
-        typed.textContent += letter;
-        await wait(70 + Math.random() * 90);
-      }
-      term.classList.remove("typing");
-      await wait(500);
-      prompt.textContent = ""; typed.textContent = answer;
-      await wait(answer === "Ishan Aryendu" ? 4500 : 2200);
-    }
-    prompt.textContent = ""; typed.textContent = "Ishan Aryendu";
-    running = false;
+  const typing = (box, rest, turn) => {
+    let running = false;
+    const ready = async () => { while (document.hidden || box.matches(":hover, :focus-visible")) await wait(200); };
+    const key = async (step) => { await ready(); step(); await wait(70 + Math.random() * 90); };
+    const run = async () => {
+      if (running || still.matches) return;
+      running = true;
+      await wait(3000);
+      for (let i = 1; !still.matches; i++) { await ready(); await turn(i, key); }
+      rest();
+      running = false;
+    };
+    run();
+    still.addEventListener("change", run);
   };
-  zsh();
-  still.addEventListener("change", zsh);
+
+  const typed = $(".typed"), NAME = "Ishan Aryendu";
+  typing($(".name"), () => { typed.textContent = NAME; }, async (i, key) => {
+    while (typed.textContent) { typed.textContent = typed.textContent.slice(0, -1); await wait(45); }
+    await wait(600);
+    for (const letter of NAME) await key(() => { typed.textContent += letter; });
+    await wait(6000);
+  });
+
+  const lines = [...document.querySelectorAll(".shell .line")];
+  const session = [["", "whoami", "Ishan", "Aryendu"], ["ls", "research", "drones", "ml 5g"], ["cat", "goal.txt", "drone", "swarms"]];
+  const at = (n) => lines.forEach((x, k) => x.classList.toggle("at", k === n));
+  const print = (a, b) => { lines[0].textContent = a; lines[1].textContent = b; at(1); };
+  typing($(".hero h1"), () => print("Ishan", "Aryendu"), async (i, key) => {
+    const [first, second, a, b] = session[i % session.length], sign = document.createElement("span");
+    sign.className = "sign"; sign.textContent = "~ %";
+    print("", ""); lines[0].append(sign, first ? " " : ""); at(0);
+    await wait(800);
+    for (const letter of first) await key(() => lines[0].append(letter));
+    if (first) await wait(120);
+    at(1);
+    for (const letter of second) await key(() => lines[1].append(letter));
+    await wait(550);
+    print(a, b);
+    await wait(b === "Aryendu" ? 5000 : 2600);
+  });
 
   /* Navigation */
   const nav = $(".top nav"), menu = $(".menu");
@@ -181,7 +194,7 @@
     nearG.setAttribute("opacity", towerUp ? 1 : 0.45);
     nearWaves.setAttribute("opacity", towerUp ? 1 : 0);
     near.t.textContent = innerWidth <= 640 ? "" : towerUp ? "Tower working" : "Tower down";
-    toggle.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", (b.value === "up") === towerUp));
+    toggle.setAttribute("aria-checked", towerUp);
     note.textContent = towerUp
       ? "The tower carries the signal. Drones stand by."
       : innerWidth <= 640 ? "The tower is down, so drones relay the signal." : "The tower is down, so drones relay the signal. This is an illustration of my research.";
@@ -240,9 +253,7 @@
   const loop = (now) => { draw(now); frame = still.matches ? 0 : requestAnimationFrame(loop); };
   const start = () => { if (!frame && !still.matches) frame = requestAnimationFrame(loop); };
   const stop = () => { cancelAnimationFrame(frame); frame = 0; };
-  toggle.addEventListener("click", (e) => {
-    const b = e.target.closest("button");
-    if (!b || (b.value === "up") === towerUp) return;
+  toggle.addEventListener("click", () => {
     towerUp = !towerUp;
     showState();
     if (still.matches) draw(0);

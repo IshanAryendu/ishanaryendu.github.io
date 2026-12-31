@@ -29,7 +29,7 @@
 
   <header class="top">
     <div class="glass bar">
-      <a class="name" href="#home" aria-label="Ishan Aryendu"><span class="term" aria-hidden="true"><span class="prompt"></span><span class="typed">Ishan Aryendu</span><span class="cursor"></span></span></a>
+      <a class="name" href="#home" aria-label="Ishan Aryendu"><span class="term" aria-hidden="true"><span class="typed">Ishan Aryendu</span><span class="cursor"></span></span></a>
       <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
       <nav id="nav" aria-label="Main">
         <a href="#about">About</a>
@@ -46,20 +46,17 @@
   <main id="main">
     <section class="hero" id="home">
       <div class="opening">
-        <h1>Ishan <br>Aryendu</h1>
+        <h1 aria-label="Ishan Aryendu"><span class="shell" aria-hidden="true"><span class="line">Ishan</span> <span class="line at">Aryendu</span></span></h1>
         <p class="tagline">Keeping drone teams connected and coordinated</p>
         <p class="intro">I&rsquo;m a PhD researcher at Stevens Institute of Technology working on drone-to-drone networking, multi-agent coordination and <span class="nowrap">on-device</span> machine learning. <span class="past">Previously on Meta&rsquo;s PyTorch compiler and edge teams.</span></p>
         <p class="open">PhD expected March 2027. Looking for roles in autonomous drone swarms, robotics and AI/ML.</p>
         <div class="actions">
           <a class="button glass bright" href="#contact">Get in touch</a>
-          <a class="button glass second" href="#publications">Read my papers</a>
+          <a class="button glass second" href="#publications"><svg class="aura" aria-hidden="true"><rect pathLength="100"/><rect pathLength="100"/></svg>Read my papers</a>
         </div>
       </div>
       <div class="scene-note" hidden>
-        <div class="switch glass" role="group" aria-label="Nearest cell tower">
-          <button type="button" value="down" aria-pressed="true">Tower down</button>
-          <button type="button" value="up" aria-pressed="false">Tower working</button>
-        </div>
+        <button class="switch glass" type="button" role="switch" aria-checked="false">Nearest tower<span class="track"><span class="knob"></span></span></button>
         <p id="scene-text" aria-live="polite"></p>
       </div>
     </section>
