@@ -3,6 +3,24 @@
   const NS = "http://www.w3.org/2000/svg";
   const still = matchMedia("(prefers-reduced-motion: reduce)");
 
+  /* The light on the second button: strokes of falling length that share one head, so the tail fades through the brand colors */
+  const second = $(".actions .second");
+  if (second) {
+    const aura = document.createElementNS(NS, "svg");
+    aura.setAttribute("class", "aura"); aura.setAttribute("aria-hidden", "true");
+    const tail = [[255, 246, 207], [255, 209, 23], [245, 163, 38], [235, 116, 52], [219, 50, 121], [177, 147, 200]], steps = 32;
+    for (let i = steps; i > 0; i--) {
+      const f = (i - 1) / (steps - 1), k = f * (tail.length - 1), n = Math.min(Math.floor(k), tail.length - 2);
+      const color = tail[n].map((v, c) => Math.round(v + (tail[n + 1][c] - v) * (k - n)));
+      const r = document.createElementNS(NS, "rect");
+      r.setAttribute("pathLength", 100); r.setAttribute("rx", 24);
+      r.setAttribute("stroke", `rgb(${color})`); r.setAttribute("stroke-opacity", (1 - f ** 1.5 * 0.92).toFixed(2));
+      r.style.setProperty("--len", `${1 + f * 33}px`);
+      aura.append(r);
+    }
+    second.append(aura);
+  }
+
   /* Email: the link works on its own; the second button copies the address */
   const email = $("#email"), copy = $("#copy-email"), said = $("#email-status");
   if (email && copy) {
