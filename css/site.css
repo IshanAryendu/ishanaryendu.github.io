@@ -145,7 +145,7 @@ button.button { border: 0; cursor: pointer; }
 
 /* research */
 .areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-.areas svg { display: block; width: 100%; height: auto; border-radius: 14px; background: #ffffff14; margin-bottom: 18px; }
+.areas img { display: block; width: 100%; height: auto; border-radius: 14px; margin-bottom: 18px; }
 .areas p { margin-top: 8px; }
 .areas .proof { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--soft); font-size: 16px; }
 
