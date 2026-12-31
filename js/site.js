@@ -159,8 +159,8 @@
 
     phones = (side ? [0.57, 0.7, 0.78, 0.86] : small ? [0.07, 0.22, 0.5, 0.67] : [0.44, 0.495, 0.55, 0.68, 0.78]).map((f) => {
       const x = W * f, y = ground - 14;
-      el(svg, "rect", { x: x - 6, y: y - 10, width: 12, height: 21, rx: 3, fill: "#fff" });
-      el(svg, "rect", { x: x - 3.5, y: y - 6, width: 7, height: 11, rx: 1, fill: "#589f25" });
+      el(svg, "path", { d: `M${x - 19} ${y + 8}v-7l8 -2 6 -7h12l8 7 5 2v7z`, fill: "#fff" });
+      for (const w of [-10, 11]) el(svg, "circle", { cx: x + w, cy: y + 9, r: 4, fill: "#1f3156", stroke: "#fff", "stroke-width": 1.5 });
       return { x, y: y - 14 };
     });
     links2 = phones.map(() => el(layer, "path", {}));
