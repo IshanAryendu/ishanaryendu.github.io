@@ -241,10 +241,16 @@
   };
 
   /* The drones fade while the cards are read and come back at the end of the page. */
+  let shown = 1;
   const onScroll = () => {
     spy();
     const end = document.documentElement.scrollHeight - innerHeight - scrollY;
     live = Math.max(0, Math.min(1, Math.max(1.35 - scrollY / (innerHeight * 0.55), 1.2 - end / (innerHeight * 0.4))));
+    if (still.matches) { // no fading: the drones are either there or not, and one new frame shows it
+      const before = shown;
+      live = shown = live > 0.5 ? 1 : 0;
+      if (shown !== before) draw(0);
+    }
     air?.setAttribute("opacity", live.toFixed(2));
     sky.classList.toggle("live", live > 0);
     if (live > 0) start(); else if (frame) { stop(); draw(performance.now()); } // the last frame clears the drones
@@ -263,7 +269,10 @@
 
   const draw = (now) => {
     if (!svg) return;
-    if (world) { world.draw(now, { towerUp, live, still: still.matches, scroll: Math.min(1, scrollY / innerHeight) }); return; }
+    if (world) {
+      try { world.draw(now, { towerUp, live, still: still.matches, scroll: Math.min(1, scrollY / innerHeight) }); } catch { flat(); }
+      return;
+    }
     const s = now / 1000, move = !still.matches;
     drones.forEach((d) => {
       const drift = towerUp ? 6 : 1;
