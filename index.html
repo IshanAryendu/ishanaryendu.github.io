@@ -114,20 +114,36 @@
           <article>
             <img src="images/relay.webp" width="1200" height="667" loading="lazy" alt="Illustration: three drones pass the signal from a working cell tower to vehicles near a tower that is down.">
             <h3>Drone teams that stay connected</h3>
-            <p>When a cell tower fails, drones can carry the signal, but every move changes the links between them. I develop relay routing and spectrum sharing that account for movement, interference and power, using reinforcement learning and game theory.</p>
-            <p class="proof">First author: <a href="https://doi.org/10.1109/TVT.2025.3601556" target="_blank" rel="noopener">AURA-GreeN</a>, <a href="https://doi.org/10.1109/WCNC57260.2024.10571198" target="_blank" rel="noopener">GeTOA</a> and <a href="https://doi.org/10.1109/WoWMoM60985.2024.00021" target="_blank" rel="noopener">adaptive spectrum sharing</a>, which improved information freshness by 43% over classical relay selection in simulation.</p>
+            <p class="big">When a cell tower fails, <mark>drones can carry the signal</mark>, but every move changes the links between them.</p>
+            <ul class="points">
+              <li><span class="num">43%</span><span><b>fresher information</b> than classical relay selection, in simulation</span></li>
+            </ul>
+            <p class="label">I develop relay routing and spectrum sharing that account for movement, interference and power, using</p>
+            <ul class="tools"><li>Reinforcement learning</li><li>Game theory</li></ul>
+            <p class="proof">First author: <a href="https://doi.org/10.1109/TVT.2025.3601556" target="_blank" rel="noopener">AURA-GreeN</a>, <a href="https://doi.org/10.1109/WCNC57260.2024.10571198" target="_blank" rel="noopener">GeTOA</a> and <a href="https://doi.org/10.1109/WoWMoM60985.2024.00021" target="_blank" rel="noopener">adaptive spectrum sharing</a>, the source of the 43% result.</p>
           </article>
           <article>
             <img src="images/device.webp" width="1200" height="667" loading="lazy" alt="Illustration: a phone fine-tuning Llama 3.2 1B, next to a small computer board with a cooling fan.">
             <h3>On-device machine learning</h3>
-            <p>Drones carry limited computing power and battery. I work on models that run and adapt on small devices, and on compilers that make them faster.</p>
-            <p class="proof">On-device fine-tuning of Llama 3.2 1B on a Pixel 8 phone, <a href="https://doi.org/10.1109/ACCESS.2024.3444601" target="_blank" rel="noopener">radiology diagnosis at the edge</a>, and &ldquo;Retrieval-Augmented Autotuning: Navigating the Quality&ndash;Readiness Frontier with Historical Evidence,&rdquo; presented at PyTorch Conference 2026.</p>
+            <p class="big">Drones carry limited computing power and battery. I work on <mark>models that run and adapt on small devices</mark>.</p>
+            <ul class="points">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/></svg><span><b>Fine-tuned Llama 3.2 1B</b> on a Pixel 8 phone</span></li>
+            </ul>
+            <p class="label">I also work on compilers that make them faster, with tools such as</p>
+            <ul class="tools"><li>PyTorch</li><li>ExecuTorch</li><li>Helion</li></ul>
+            <p class="proof">Published: <a href="https://doi.org/10.1109/ACCESS.2024.3444601" target="_blank" rel="noopener">radiology diagnosis at the edge</a>. Presented at PyTorch Conference 2026: &ldquo;Retrieval-Augmented Autotuning: Navigating the Quality&ndash;Readiness Frontier with Historical Evidence.&rdquo;</p>
           </article>
           <article>
             <img src="images/sensing.webp" width="1200" height="667" loading="lazy" alt="Illustration: four microphones pick up the sound of a drone. One drone has a clear radio path to a tower, and a building blocks the path of another.">
             <h3>Sensing the sky and the signal</h3>
-            <p>A drone team needs to know what is flying nearby and whether its links are about to fail. With colleagues, I have worked on finding drones by sound, telling clear radio paths from blocked ones, and detecting jamming in 5G.</p>
-            <p class="proof">Co-author: <a href="https://doi.org/10.1109/MILCOM67113.2026.11819123" target="_blank" rel="noopener">SkyTrace</a> (94.1% detection accuracy, 0.91 m average distance error), <a href="https://doi.org/10.1109/TVT.2025.3631274" target="_blank" rel="noopener">a clear-path classifier</a> (94% accuracy) and <a href="https://doi.org/10.1109/TWC.2023.3337058" target="_blank" rel="noopener">5G jamming detection</a>.</p>
+            <p class="big">A drone team needs to know <mark>what is flying nearby</mark> and whether its links are about to fail.</p>
+            <ul class="points">
+              <li><span class="num">94.1%</span><span><b>detection accuracy</b> finding drones by sound, with 0.91 m average distance error</span></li>
+              <li><span class="num">94%</span><span><b>accuracy</b> telling clear radio paths from blocked ones</span></li>
+            </ul>
+            <p class="label">With colleagues, I have worked on</p>
+            <ul class="tools"><li>Drone sound</li><li>Radio paths</li><li>5G jamming</li></ul>
+            <p class="proof">Co-author: <a href="https://doi.org/10.1109/MILCOM67113.2026.11819123" target="_blank" rel="noopener">SkyTrace</a> (sound), <a href="https://doi.org/10.1109/TVT.2025.3631274" target="_blank" rel="noopener">a clear-path classifier</a> and <a href="https://doi.org/10.1109/TWC.2023.3337058" target="_blank" rel="noopener">5G jamming detection</a>.</p>
           </article>
         </div>
       </section>
@@ -141,13 +157,13 @@
                 <h3>Stevens Institute of Technology</h3>
                 <p class="role">Research Assistant</p>
               </div>
-              <ul>
-              <li>Develop reinforcement-learning simulations for eVTOL communication networks, optimizing relay routing for signal quality, latency and data rate.</li>
-              <li>Apply Cournot and Stackelberg game-theoretic models to spectrum allocation, wireless resource management and multi-agent coordination.</li>
-              <li>Develop autonomous leader-follower flight for drone teams, tested in simulation and with real drones.</li>
-              <li>Design privacy-preserving human activity recognition with fully homomorphic encryption and oblivious RAM.</li>
-              <li>Mentor undergraduate students in research methods and technical project development.</li>
-            </ul>
+              <ul class="points">
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><circle cx="12" cy="5" r="2.5"/><path d="M10.8 7.3L6.2 15.7M13.2 7.3l4.6 8.4"/></svg><span>Develop <mark>autonomous leader-follower flight</mark> for drone teams, tested in simulation and with real drones</span></li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7.5 18H14a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6.5"/></svg><span>Develop <b>reinforcement-learning simulations</b> for eVTOL communication networks, optimizing relay routing for signal quality, latency and data rate</span></li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h6"/></svg><span>Apply <b>Cournot and Stackelberg game-theoretic models</b> to spectrum allocation, wireless resource management and multi-agent coordination</span></li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Design <b>privacy-preserving human activity recognition</b> with fully homomorphic encryption and oblivious RAM</span></li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.4a3 3 0 0 1 0 5.2M17.5 14.2a5.5 5.5 0 0 1 3 4.8"/></svg><span><b>Mentor undergraduate students</b> in research methods and technical project development</span></li>
+              </ul>
             </div>
             <div class="dates">
               <p class="when">Aug 2023 &ndash; Present</p>
@@ -161,10 +177,10 @@
                 <h3>Meta</h3>
                 <p class="role">Software Developer Intern, PyTorch Compiler Team (Helion)</p>
               </div>
-              <ul>
-              <li>Optimized LFBO search in the Helion autotuner, reducing its runtime by 10% while keeping kernel performance identical.</li>
-              <li>Improved LLM autotuner performance by more than 1.5&times; while using less than 15% of the original tuning time.</li>
-            </ul>
+              <ul class="points">
+                <li><span class="num">10%</span><span><b>less runtime</b> for LFBO search in the Helion autotuner, with identical kernel performance</span></li>
+                <li><span class="num">&gt;1.5&times;</span><span><b>better LLM autotuner performance</b>, using less than 15% of the original tuning time</span></li>
+              </ul>
             </div>
             <div class="dates">
               <p class="when">Jun 2026 &ndash; Aug 2026</p>
@@ -178,10 +194,10 @@
                 <h3>Meta</h3>
                 <p class="role">Software Developer Intern, PyTorch Edge Team (ExecuTorch)</p>
               </div>
-              <ul>
-              <li>Prototyped on-device LoRA fine-tuning for Llama 3.2 1B, improving personalization accuracy by 15% with response time below 200 ms on a Pixel 8.</li>
-              <li>Built an Android application that deploys convolutional neural networks through ExecuTorch, with on-device fine-tuning for privacy and lower perceived latency.</li>
-            </ul>
+              <ul class="points">
+                <li><span class="num">15%</span><span><b>better personalization accuracy</b> from a prototype of on-device LoRA fine-tuning for Llama 3.2 1B, with response time below 200 ms on a Pixel 8</span></li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/></svg><span><b>Built an Android application</b> that deploys convolutional neural networks through ExecuTorch, with on-device fine-tuning for privacy and lower perceived latency</span></li>
+              </ul>
             </div>
             <div class="dates">
               <p class="when">May 2025 &ndash; Aug 2025</p>
@@ -195,9 +211,10 @@
                 <h3>Amazon</h3>
                 <p class="role">Software Developer Intern</p>
               </div>
-              <ul>
-              <li>Developed a JavaScript checklist for the code review portal, reducing rework by 30% and improving code quality metrics by 25%.</li>
-            </ul>
+              <ul class="points">
+                <li><span class="num">30%</span><span><b>less rework</b>, from a JavaScript checklist I developed for the code review portal</span></li>
+                <li><span class="num">25%</span><span><b>better code quality metrics</b> from the same checklist</span></li>
+              </ul>
             </div>
             <div class="dates">
               <p class="when">Jun 2023 &ndash; Aug 2023</p>
@@ -211,9 +228,9 @@
                 <h3>Deloitte and Tata Consultancy Services</h3>
                 <p class="role">Analyst and System Engineer</p>
               </div>
-              <ul>
-              <li>More than three years of enterprise integration work, including a disaster recovery system and mentoring four developers.</li>
-            </ul>
+              <ul class="points">
+                <li><span class="num">3+ yrs</span><span><b>of enterprise integration work</b>, including a disaster recovery system and mentoring four developers</span></li>
+              </ul>
             </div>
             <div class="dates">
               <p class="when">Jun 2018 &ndash; Dec 2021</p>
@@ -226,7 +243,8 @@
 
       <section class="card glass" id="publications">
         <h2><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 5.5C8 4 5.5 3.8 3 4v11.5c2.5-.2 5 0 7 1.5 2-1.5 4.5-1.7 7-1.5V4c-2.5-.2-5 0-7 1.5zM10 5.5V17"/></svg>Publications</h2>
-        <p>17 publications, 10 as first author. The full record is on <a href="https://scholar.google.com/citations?user=uYOPCdAAAAAJ" target="_blank" rel="noopener">Google Scholar</a> and <a href="https://orcid.org/0000-0003-4340-565X" target="_blank" rel="noopener">ORCID</a>.</p>
+        <p class="big"><mark>17 publications</mark>, <mark>10 as first author</mark>.</p>
+        <div class="ways"><a class="button glass" href="https://scholar.google.com/citations?user=uYOPCdAAAAAJ" target="_blank" rel="noopener">Google Scholar</a><a class="button glass" href="https://orcid.org/0000-0003-4340-565X" target="_blank" rel="noopener">ORCID</a></div>
         <h3>Selected papers</h3>
         <ol class="list picks">
         <li>
@@ -426,18 +444,18 @@
       <section class="card glass news" id="news">
         <h2><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h11v12H4.5A1.5 1.5 0 0 1 3 14.5zM14 8h3v6.5a1.5 1.5 0 0 1-3 0M6 7.5h5M6 10.5h5M6 13h3"/></svg>In the news</h2>
         <div class="lead">
-          <p class="about-news">Coverage of AURA-GreeN, our research on drones that act as backup cell towers.</p>
+          <p class="about-news big">Coverage of AURA-GreeN, our research on <mark>drones that act as backup cell towers</mark>.</p>
           <a href="https://www.techradar.com/pro/your-smartphone-could-get-its-signal-from-the-sky-thanks-to-an-amazing-drone-armada-that-complements-traditional-cell-towers" target="_blank" rel="noopener">Your smartphone could get its signal from the sky — thanks to an amazing drone armada that complements traditional cell towers</a>
-          <p class="src"><b>TechRadar Pro</b>, 30 March 2026</p>
+          <p class="src"><b>TechRadar Pro</b> 30 March 2026</p>
         </div>
         <ul>
           <li>
             <a href="https://www.suasnews.com/2026/03/when-wireless-networks-falter-drones-can-provide-backup-connectivity-according-to-stevens-researchers/" target="_blank" rel="noopener">When Wireless Networks Falter, Drones Can Provide Backup Connectivity</a>
-            <p class="src"><b>sUAS News</b>, 24 March 2026</p>
+            <p class="src"><b>sUAS News</b> 24 March 2026</p>
           </li>
           <li>
             <a href="https://www.stevens.edu/news/when-wireless-networks-falter-drones-can-provide-backup-connectivity" target="_blank" rel="noopener">When Wireless Networks Falter, Drones Can Provide Backup Connectivity, According to Stevens Researchers</a>
-            <p class="src"><b>Stevens Institute of Technology</b>, 24 March 2026</p>
+            <p class="src"><b>Stevens Institute of Technology</b> 24 March 2026</p>
           </li>
         </ul>
         <details>
@@ -457,7 +475,7 @@
             </li>
             <li>
               <a href="https://www.r3con.co.uk/post/drone-system-aims-to-boost-mobile-coverage" target="_blank" rel="noopener">Drone System Aims to Boost Mobile Coverage</a>
-              <p class="src"><b>R3CON</b>, 31 March 2026</p>
+              <p class="src"><b>R3CON</b> 31 March 2026</p>
             </li>
           </ul>
         </details>
@@ -466,26 +484,27 @@
       <section class="card half glass" id="education">
         <h2><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8l8-4 8 4-8 4zM5.5 10v4c2.5 2 6.5 2 9 0v-4"/></svg>Education</h2>
         <ul>
-              <li><h3>Stevens Institute of Technology</h3><span>PhD in Systems Engineering, GPA 3.95/4.0</span><span class="when">Expected Mar 2027</span></li>
-              <li><h3>Stevens Institute of Technology</h3><span>Master of Computer Science, GPA 3.83/4.0</span><span class="when">Dec 2023</span></li>
-              <li><h3>College of Engineering and Technology, Bhubaneswar</h3><span>Bachelor&rsquo;s degree in Computer Science and Engineering, CGPA 8.46/10</span><span class="when">May 2018</span></li>
+              <li><h3>Stevens Institute of Technology</h3><span><mark>PhD in Systems Engineering</mark></span><ul class="tools"><li>Expected Mar 2027</li><li>GPA 3.95/4.0</li></ul></li>
+              <li><h3>Stevens Institute of Technology</h3><span><b>Master of Computer Science</b></span><ul class="tools"><li>Dec 2023</li><li>GPA 3.83/4.0</li></ul></li>
+              <li><h3>College of Engineering and Technology, Bhubaneswar</h3><span><b>Bachelor&rsquo;s degree in Computer Science and Engineering</b></span><ul class="tools"><li>May 2018</li><li>CGPA 8.46/10</li></ul></li>
             </ul>
       </section>
 
       <section class="card half glass" id="skills">
         <h2><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5.5L2.5 10 7 14.5M13 5.5l4.5 4.5-4.5 4.5"/></svg>Skills</h2>
         <ul>
-              <li><h3>Robotics and radio</h3><span>ROS 2, PX4, Gazebo, ray tracing, OpenAirInterface, USRP radios</span></li>
-              <li><h3>Aerial networks</h3><span>Relay routing, spectrum sharing, reinforcement learning, game theory</span></li>
-              <li><h3>Machine learning</h3><span>PyTorch, ExecuTorch, Helion, Unsloth AI, NumPy, Pandas</span></li>
-              <li><h3>Programming</h3><span>Python, C, Java, JavaScript, R, SQL, Docker, Git, Unix</span></li>
-              <li><h3>Earlier work</h3><span>SAP and relational databases</span></li>
+              <li><h3>Robotics and radio</h3><ul class="tools"><li>ROS 2</li><li>PX4</li><li>Gazebo</li><li>Ray tracing</li><li>OpenAirInterface</li><li>USRP radios</li></ul></li>
+              <li><h3>Aerial networks</h3><ul class="tools"><li>Relay routing</li><li>Spectrum sharing</li><li>Reinforcement learning</li><li>Game theory</li></ul></li>
+              <li><h3>Machine learning</h3><ul class="tools"><li>PyTorch</li><li>ExecuTorch</li><li>Helion</li><li>Unsloth AI</li><li>NumPy</li><li>Pandas</li></ul></li>
+              <li><h3>Programming</h3><ul class="tools"><li>Python</li><li>C</li><li>Java</li><li>JavaScript</li><li>R</li><li>SQL</li><li>Docker</li><li>Git</li><li>Unix</li></ul></li>
+              <li><h3>Earlier work</h3><ul class="tools"><li>SAP</li><li>Relational databases</li></ul></li>
             </ul>
       </section>
 
-      <section class="card glass" id="review">
+      <section class="card half glass" id="review">
         <h2><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M6.8 10.3l2.2 2.2 4.3-4.7"/></svg>Peer review</h2>
-        <p>I review for IEEE Internet of Things Journal, IEEE Access, IEEE Transactions on Mobile Computing, Journal of Parallel and Distributed Computing, JMIR Research Protocols, JMIR Dermatology and JMIR Medical Education.</p>
+        <p class="big">I review for <mark>seven journals</mark>.</p>
+        <ul class="tools"><li>IEEE Internet of Things Journal</li><li>IEEE Access</li><li>IEEE Transactions on Mobile Computing</li><li>Journal of Parallel and Distributed Computing</li><li>JMIR Research Protocols</li><li>JMIR Dermatology</li><li>JMIR Medical Education</li></ul>
       </section>
 
       <section class="card glass contact" id="contact">
@@ -493,7 +512,9 @@
         <div class="row">
           <div>
             <h3>Let&rsquo;s talk</h3>
-            <p>I&rsquo;m looking for roles in autonomous drone swarms, robotics and AI/ML. My PhD is expected in March 2027. If your team works on multi-drone systems, onboard computing or communication-aware autonomy, I&rsquo;d like to hear from you.</p>
+            <p class="big">I&rsquo;m looking for roles in <mark>autonomous drone swarms, robotics and AI/ML</mark>. My PhD is expected in March 2027.</p>
+            <p class="label">I&rsquo;d like to hear from you if your team works on</p>
+            <ul class="tools"><li>Multi-drone systems</li><li>Onboard computing</li><li>Communication-aware autonomy</li></ul>
           </div>
           <div class="ways">
           <button class="button glass bright" id="email" type="button" hidden>Email me</button>
