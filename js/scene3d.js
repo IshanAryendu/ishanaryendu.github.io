@@ -41,7 +41,9 @@ const fogPart = `
   float haze = 1.0 - exp(-max(vDepth - 118.0, 0.0) * 0.0062);
   color = mix(color, fog, haze);`;
 
-export const create = ({ sky, before }) => {
+const pause = () => new Promise((done) => setTimeout(done)); // lets the page react between the steps of the setup
+
+export const create = async ({ before }) => {
   const canvas = document.createElement("canvas");
   canvas.className = "world";
   const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "default", failIfMajorPerformanceCaveat: !/[?&]soft/.test(location.search) });
@@ -68,6 +70,7 @@ export const create = ({ sky, before }) => {
   scene.environment = pm.fromScene(room, 0.03).texture;
   pm.dispose(); dome.geometry.dispose(); dome.material.dispose();
 
+  await pause();
   /* City: one box shape, drawn a few hundred times, with windows made in the shader */
   const cityMat = new T.ShaderMaterial({
     uniforms: { ...tone, sunward: { value: key.position.clone().normalize() } },
@@ -134,6 +137,7 @@ export const create = ({ sky, before }) => {
   city.frustumCulled = false;
   root.add(city);
 
+  await pause();
   /* Land and the waterfront road */
   const landMat = new T.ShaderMaterial({
     uniforms: { ...tone, land: { value: new T.Color() } },
@@ -187,6 +191,7 @@ export const create = ({ sky, before }) => {
   const near = makeTower(), far = makeTower();
   near.on = 0; // the page opens with this tower down
 
+  await pause();
   /* Drones: a quadcopter with a shell, folding arms, motors, legs and a camera */
   const shell = (() => {
     const s = new T.Shape(), a = 1.25, b = 0.78, k = 0.5;
@@ -243,6 +248,7 @@ export const create = ({ sky, before }) => {
     m.material.uniforms.len.value = n; m.material.uniforms.alpha.value = alpha;
   };
 
+  await pause();
   /* Traffic: cars, vans and buses in two lanes. Each drone or tower links to every vehicle
      close to it, and a vehicle further out keeps its nearest one, so links come and go as traffic moves. */
   const side = (points, width, bevel) => {
@@ -270,6 +276,7 @@ export const create = ({ sky, before }) => {
     return car;
   });
 
+  await pause();
   /* Water: the scene drawn upside down, then rippled */
   const mirror = new T.WebGLRenderTarget(4, 4, { samples: 0 });
   const water = new T.Mesh(new T.PlaneGeometry(1400, 118).rotateX(-Math.PI / 2).translate(0, 0, 59), new T.ShaderMaterial({
@@ -294,7 +301,7 @@ export const create = ({ sky, before }) => {
   water.frustumCulled = false;
   scene.add(water);
 
-  let view = null, slots = 2, eye = new T.Vector2(), aim = new T.Vector2(), last = 0, slow = 0, frames = 0;
+  let view = null, stale = true, turn = false, slots = 2, eye = new T.Vector2(), aim = new T.Vector2(), last = 0, slow = 0, frames = 0;
   if (matchMedia("(pointer: fine)").matches) addEventListener("pointermove", (e) => aim.set(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1), { passive: true });
 
   /* Pixels on screen to a point in the city at depth z */
@@ -307,13 +314,13 @@ export const create = ({ sky, before }) => {
     for (const k of ["fog", "low", "mid", "high", "glass", "lit", "water", "sheen"]) tone[k].value.set(t[k]);
     tone.glow.value = t.glow; tone.sun.value = t.sun; landMat.uniforms.land.value.set(t.land);
     key.intensity = t.key; fill.intensity = t.fill; scene.environmentIntensity = dark ? 0.45 : 0.85;
-    lampGlow = dark ? 1 : 0.55;
+    lampGlow = dark ? 1 : 0.55; stale = true;
   };
 
   const fit = () => {
     renderer.setPixelRatio(ratio); renderer.setSize(view.W, view.H, false);
     const w = Math.round(view.W * ratio), h = Math.round(view.H * ratio);
-    mirror.setSize(Math.max(1, w >> 1), Math.max(1, h >> 1)); water.material.uniforms.view.value.set(w, h);
+    mirror.setSize(Math.max(1, w >> 1), Math.max(1, h >> 1)); water.material.uniforms.view.value.set(w, h); stale = true;
   };
   const layout = (v) => {
     view = v;
@@ -328,6 +335,15 @@ export const create = ({ sky, before }) => {
     drones.forEach((d, i) => { d.g.visible = i < v.drones.length; d.fresh = true; d.g.scale.setScalar(v.small ? 0.85 : 1.32); });
     cars.forEach((c) => { c.g.scale.setScalar(v.small ? 1 : 1.3); c.host = null; c.by = Array(slots).fill(0); });
     links.forEach((m) => { m.visible = false; });
+    root.traverse((n) => { if (!n.matrixAutoUpdate) return; if (fixed(n)) { n.updateMatrix(); n.matrixAutoUpdate = false; } });
+  };
+  /* Parts that never move inside their car, tower or drone keep the matrix they have */
+  const movers = new Set([root, city, near.g, far.g]);
+  const fixed = (n) => {
+    if (movers.has(n)) return false;
+    for (const t of [near, far]) if (t.rings.includes(n)) return false;
+    if (cars.some((c) => n === c.g || n === c.ring) || links.includes(n) || packets.includes(n)) return false;
+    return !drones.some((d) => n === d.g || n === d.body || d.props.includes(n));
   };
 
   const goal = new T.Vector3(), tipNear = new T.Vector3(), tipFar = new T.Vector3(), hosts = [], route = []; // reused every frame
@@ -357,7 +373,7 @@ export const create = ({ sky, before }) => {
     for (const t of [near, far]) {
       t.steel.color.set("#7283a3").lerp(goalColor.set("#c3d0e2"), t.on); t.white.color.set("#54637f").lerp(goalColor.set("#ffffff"), t.on);
       t.lamp.material.color.set(t.on > 0.5 ? GREEN : "#ff5d50"); t.lamp.material.opacity = t.on > 0.5 ? 1 : 0.35 + 0.65 * Math.max(0, Math.sin(s * 3));
-      t.rings.forEach((q, i) => { const k = (s * 0.3 + i / 3) % 1; q.rotation.y = -t.g.rotation.y; q.scale.setScalar(0.8 + k * 4.2); q.material.opacity = t.on * (1 - k) * 0.75; });
+      t.rings.forEach((q, i) => { const k = (s * 0.3 + i / 3) % 1; q.rotation.y = -t.g.rotation.y; q.scale.setScalar(0.8 + k * 4.2); q.material.opacity = t.on * (1 - k) * 0.75; q.visible = t.on > 0.01; });
       (t === near ? tipNear : tipFar).set(t.g.position.x, t.g.position.y + 22 * t.g.scale.y, t.g.position.z);
     }
 
@@ -401,6 +417,7 @@ export const create = ({ sky, before }) => {
       const shown = most * Math.min(1, live);
       const k = (s * 0.6 + i * 0.23) % 1; c.ring.scale.setScalar(1.6 + k * 2.6); c.ring.material.opacity = (1 - k) * 0.9 * shown;
       c.dot.material.opacity = shown;
+      c.ring.visible = c.dot.visible = packets[i].visible = shown > 0.01;
       route.length = 0;
       if (towerUp) route.push(c.host); else { route.push(tipFar); for (let m = on - 1; m >= n; m--) route.push(drones[m].at); }
       route.push(c.at);
@@ -410,15 +427,25 @@ export const create = ({ sky, before }) => {
       packets[i].material.opacity = shown;
     }
 
-    water.visible = false; root.scale.y = -1;
-    renderer.setRenderTarget(mirror); renderer.setClearColor(0, 0); renderer.clear(); renderer.render(scene, camera);
-    renderer.setRenderTarget(null); water.visible = true; root.scale.y = 1;
+    turn = !turn; stale ||= still || turn; // the rippled reflection is redrawn every other frame
+    if (stale) {
+      stale = false;
+      water.visible = false; root.scale.y = -1;
+      renderer.setRenderTarget(mirror); renderer.setClearColor(0, 0); renderer.clear(); renderer.render(scene, camera);
+      renderer.setRenderTarget(null); water.visible = true; root.scale.y = 1;
+    }
     renderer.render(scene, camera);
     if (!canvas.classList.contains("on")) canvas.classList.add("on");
   };
   const away = (h, c) => Math.abs(h.x - c.at.x);
   const goalColor = new T.Color();
   theme();
-  before.before(canvas); // last, so a failed setup leaves nothing in the page
-  return { layout, draw, theme, canvas, renderer };
+  /* Shaders compile in the background, once for the screen and once for the reflection. The canvas joins the page last, so a failed setup leaves nothing behind */
+  const show = async () => {
+    renderer.setRenderTarget(mirror); const reflection = renderer.compileAsync(scene, camera);
+    renderer.setRenderTarget(null); await Promise.all([reflection, renderer.compileAsync(scene, camera)]);
+    if (renderer.getContext().isContextLost()) throw new Error("The 3D view was lost");
+    before.before(canvas);
+  };
+  return { layout, draw, theme, show, canvas, renderer };
 };

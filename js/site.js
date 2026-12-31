@@ -20,6 +20,10 @@
     button.append(aura);
   }
 
+  /* Glows and cursors rest while their part of the page is off screen */
+  const awake = new IntersectionObserver((list) => list.forEach((e) => e.target.classList.toggle("asleep", !e.isIntersecting)), { rootMargin: "80px" });
+  document.querySelectorAll(".hero, .cards > *").forEach((part) => awake.observe(part));
+
   /* Email: the link works on its own; the second button copies the address */
   const email = $("#email"), copy = $("#copy-email"), said = $("#email-status");
   if (email && copy) {
@@ -370,7 +374,8 @@
     });
   };
 
-  const loop = (now) => { draw(now); frame = still.matches ? 0 : requestAnimationFrame(loop); };
+  let drawn = 0;
+  const loop = (now) => { if (now - drawn > 10) { drawn = now; draw(now); } frame = still.matches ? 0 : requestAnimationFrame(loop); };
   const start = () => { if (!frame && !still.matches) frame = requestAnimationFrame(loop); };
   const stop = () => { cancelAnimationFrame(frame); frame = 0; };
   power?.addEventListener("click", () => {
@@ -391,17 +396,25 @@
 
   /* The 3D city loads after the page is drawn, and not at all when the visitor saves data */
   const flat = () => { world?.canvas.remove(); world = null; svg.classList.remove("labels"); build(); };
-  const load = () => import("./scene3d.js").then(({ create }) => {
-    const made = create({ sky, before: svg });
-    made.canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); if (world) flat(); });
-    world = made;
-    const recolor = () => { if (world) { world.theme(); draw(performance.now()); } };
-    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", recolor);
-    new MutationObserver(recolor).observe(document.documentElement, { attributeFilter: ["data-theme"] });
-    world.layout(plan());
-    draw(performance.now());
-    svg.classList.add("labels"); // from here the flat drawing is hidden
-  }).catch(() => { if (world) flat(); });
+  const load = () => {
+    for (const file of ["three.module.js", "three.core.js"]) { // fetched side by side, not one after the other
+      const hint = document.createElement("link");
+      hint.rel = "modulepreload"; hint.href = `js/vendor/${file}`; document.head.append(hint);
+    }
+    return import("./scene3d.js").then(async ({ create }) => {
+      const made = await create({ before: svg });
+      made.theme(); made.layout(plan());
+      await made.show();
+      made.canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); if (world) flat(); });
+      world = made;
+      const recolor = () => { if (world) { world.theme(); draw(performance.now()); } };
+      matchMedia("(prefers-color-scheme: dark)").addEventListener("change", recolor);
+      new MutationObserver(recolor).observe(document.documentElement, { attributeFilter: ["data-theme"] });
+      world.layout(plan());
+      draw(performance.now());
+      svg.classList.add("labels"); // from here the flat drawing is hidden
+    }).catch(() => { if (world) flat(); });
+  };
   if (svg && !navigator.connection?.saveData) {
     if ("requestIdleCallback" in window) requestIdleCallback(load, { timeout: 2000 }); else setTimeout(load, 300);
   }
