@@ -32,14 +32,14 @@
     await wait(6000);
   });
 
-  /* About me is a zsh session: each command is typed and then prints its text. The text stays in the
+  /* About me is a zsh session: each command is typed letter by letter, then its text prints at once. The text stays in the
      page the whole time and is only transparent until its turn, so the card never changes size. */
   const zsh = $(".zsh");
   const parts = [...zsh.querySelectorAll(".keys, .out")].map((node) => {
     const text = node.textContent, shown = document.createElement("span"), rest = document.createElement("span");
     rest.className = "rest"; node.replaceChildren(shown, rest);
     const show = (n) => { shown.textContent = text.slice(0, n); rest.textContent = text.slice(n); };
-    return { node, text, show, slow: node.matches(".keys"), sign: node.previousElementSibling };
+    return { node, text, show, slow: node.matches(".keys"), sign: node.matches(".keys") ? node.previousElementSibling : null };
   });
   const fill = (n) => parts.forEach((p) => { p.show(n); p.sign?.classList.toggle("rest", !n && p !== parts[0]); });
   const focusOn = (p) => parts.forEach((x) => x.node.classList.toggle("at", x === p));
@@ -53,14 +53,13 @@
     await wait(700);
     for (const p of parts) {
       if (still.matches) return;
-      focusOn(p); p.sign?.classList.remove("rest");
-      if (p.slow) await wait(350);
-      for (let n = 0; n < p.text.length && !still.matches;) {
-        await seenNow();
-        n += p.slow ? 1 : 3; p.show(n);
-        await wait(p.slow ? 60 + Math.random() * 80 : 24);
-      }
-      await wait(p.slow ? 300 : 500);
+      await seenNow();
+      if (p.slow) {
+        focusOn(p); p.sign.classList.remove("rest");
+        await wait(450);
+        for (let n = 1; n <= p.text.length && !still.matches; n++) { await seenNow(); p.show(n); await wait(60 + Math.random() * 80); }
+        await wait(350);
+      } else { p.show(1e4); focusOn(null); await wait(1100); } // output prints at once, then the next prompt
     }
     await wait(25000);
     while (zsh.matches(":hover") || !getSelection().isCollapsed) await wait(500); // someone is reading
