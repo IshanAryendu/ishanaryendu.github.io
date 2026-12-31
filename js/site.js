@@ -8,6 +8,38 @@
   email.hidden = false;
   email.addEventListener("click", () => { location.href = "mailto:" + ["ishanaryendu47", "gmail.com"].join("@"); });
 
+  /* Header terminal: types a command, prints its answer, then moves to the next. Hover or focus pauses it. */
+  const term = $(".term"), prompt = $(".prompt"), typed = $(".typed"), brand = $(".name");
+  const session = [["whoami", "Ishan Aryendu"], ["ls research", "drones ml 5g"], ["cat goal.txt", "drone swarms"]];
+  const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+  const ready = async () => { while (document.hidden || brand.matches(":hover, :focus-visible")) await wait(200); };
+  let running = false;
+  const zsh = async () => {
+    if (running || still.matches) return;
+    running = true;
+    await wait(3000);
+    for (let i = 1; !still.matches; i++) {
+      const [command, answer] = session[i % session.length];
+      await ready();
+      prompt.textContent = "~ % "; typed.textContent = "";
+      await wait(700);
+      term.classList.add("typing");
+      for (const letter of command) {
+        await ready();
+        typed.textContent += letter;
+        await wait(70 + Math.random() * 90);
+      }
+      term.classList.remove("typing");
+      await wait(500);
+      prompt.textContent = ""; typed.textContent = answer;
+      await wait(answer === "Ishan Aryendu" ? 4500 : 2200);
+    }
+    prompt.textContent = ""; typed.textContent = "Ishan Aryendu";
+    running = false;
+  };
+  zsh();
+  still.addEventListener("change", zsh);
+
   /* Navigation */
   const nav = $(".top nav"), menu = $(".menu");
   const setMenu = (open) => { nav.classList.toggle("open", open); menu.setAttribute("aria-expanded", open); };
