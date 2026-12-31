@@ -3,10 +3,21 @@
   const NS = "http://www.w3.org/2000/svg";
   const still = matchMedia("(prefers-reduced-motion: reduce)");
 
-  /* Email: the address is joined on click, so it is never shown on the page */
-  const email = $("#email");
-  if (email) email.hidden = false;
-  email?.addEventListener("click", () => { location.href = "mailto:" + ["ishanaryendu47", "gmail.com"].join("@"); });
+  /* Email: the link works on its own; the second button copies the address */
+  const email = $("#email"), copy = $("#copy-email"), said = $("#email-status");
+  if (email && copy) {
+    const address = email.href.replace("mailto:", ""), label = copy.textContent;
+    let timer = 0;
+    copy.hidden = false;
+    copy.addEventListener("click", async () => {
+      let done = true;
+      try { await navigator.clipboard.writeText(address); } catch { done = false; }
+      copy.textContent = done ? "Copied!" : address; // if copying is blocked, the address is there to select
+      if (said) said.textContent = done ? "Email address copied" : `Copying is blocked. The address is ${address}`;
+      clearTimeout(timer);
+      if (done) timer = setTimeout(() => { copy.textContent = label; said && (said.textContent = ""); }, 2500);
+    });
+  }
 
   const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 

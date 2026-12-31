@@ -14,10 +14,12 @@
   <meta name="theme-color" content="#152139" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://ishanaryendu.github.io/">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <!-- TODO: add these once the images exist
-    <link rel="apple-touch-icon" href="apple-touch-icon.png"> (180 by 180)
-    og:image https://ishanaryendu.github.io/images/og-card.png, og:image:width 1200, og:image:height 630, og:image:alt,
-    twitter:card summary_large_image -->
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:image" content="https://ishanaryendu.github.io/images/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ishan Aryendu, keeping drone teams connected and coordinated. Drones relay a signal over a city at the waterfront.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css">
   <script>document.documentElement.classList.add("js")</script>
@@ -68,7 +70,7 @@
         <h1>Ishan <br>Aryendu</h1>
         <p class="tagline">Keeping drone teams connected and coordinated</p>
         <p class="intro">I&rsquo;m a PhD researcher at Stevens Institute of Technology working on drone-to-drone networking, multi-agent coordination and <span class="nowrap">on-device</span> machine learning. <span class="past">Previously on Meta&rsquo;s PyTorch compiler and edge teams.</span></p>
-        <p class="open">Defending March 2027 &middot; Available Spring 2027. <br>Looking for roles in autonomous drone swarms, robotics and AI/ML.</p>
+        <p class="open">Defending March 2027 &middot; Available Spring 2027. <br>Open to relocation. Looking for roles in autonomous drone swarms, robotics and AI/ML.</p>
         <div class="actions">
           <a class="button glass bright" href="#contact">Get in touch</a>
           <a class="button glass second" href="#publications">Read my papers</a>
@@ -194,18 +196,35 @@
               <p class="ends" aria-hidden="true"><span></span><span></span></p>
             </div>
           </li>
-          <li data-start="2018-06" data-end="2021-12">
+          <li data-start="2021-09" data-end="2021-12">
             <div class="main">
               <div>
-                <h3>Deloitte and Tata Consultancy Services</h3>
-                <p class="role">Analyst and System Engineer</p>
+                <h3>Deloitte</h3>
+                <p class="role">Analyst</p>
               </div>
               <ul class="points">
-                <li><span class="num">3+ yrs</span> <span><b>of enterprise integration work</b>, where I worked on a disaster recovery system and mentored four developers</span></li>
+                <li><span class="num">20+ hrs</span> <span><b>of manual work saved</b> for the team after I led an SAP S/4HANA integration with Apache Pulsar</span></li>
               </ul>
             </div>
             <div class="dates">
-              <p class="when">Jun 2018 &ndash; Dec 2021</p>
+              <p class="when">Sep 2021 &ndash; Dec 2021</p>
+              <span class="span" aria-hidden="true"><i></i></span>
+              <p class="ends" aria-hidden="true"><span></span><span></span></p>
+            </div>
+          </li>
+          <li data-start="2018-06" data-end="2021-08">
+            <div class="main">
+              <div>
+                <h3>Tata Consultancy Services</h3>
+                <p class="role">System Engineer</p>
+              </div>
+              <ul class="points">
+                <li><span class="num">30%</span> <span><b>more B2B revenue</b>, which the e-commerce integrations I designed contributed to</span></li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg><span><b>Built a disaster recovery system</b> and mentored four developers during an SAP upgrade that cut transaction time by 15%</span></li>
+              </ul>
+            </div>
+            <div class="dates">
+              <p class="when">Jun 2018 &ndash; Aug 2021</p>
               <span class="span" aria-hidden="true"><i></i></span>
               <p class="ends" aria-hidden="true"><span></span><span></span></p>
             </div>
@@ -214,7 +233,7 @@
       </section>
 
       <section class="card glass" id="research">
-        <h2><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 9h10M5 9V6.5M15 9V6.5M2 6h6M12 6h6M8 9l-2 5M12 9l2 5"/></svg>Research and talks</h2>
+        <h2><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 9h10M5 9V6.5M15 9V6.5M2 6h6M12 6h6M8 9l-2 5M12 9l2 5"/></svg>Research</h2>
         <div class="areas">
           <article>
             <img src="images/relay.webp" width="1200" height="667" loading="lazy" alt="Illustration: three drones pass the signal from a working cell tower to vehicles near a tower that is down.">
@@ -252,7 +271,7 @@
           </article>
         </div>
         <div class="talk">
-          <ul class="tools"><li>Talk</li><li>PyTorch Conference 2026</li></ul>
+          <ul class="tools"><li>Poster</li><li>PyTorch Conference 2026</li></ul>
           <h3>Retrieval-Augmented Autotuning: Navigating the Quality&ndash;Readiness Frontier with Historical Evidence</h3>
         </div>
       </section>
@@ -260,10 +279,11 @@
       <section class="card glass" id="skills">
         <h2><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5.5L2.5 10 7 14.5M13 5.5l4.5 4.5-4.5 4.5"/></svg>Skills</h2>
         <ul class="groups">
-              <li><h3>Robotics and radio</h3><ul class="tools"><li>ROS 2</li><li>PX4</li><li>Gazebo</li><li>Ray tracing</li><li>OpenAirInterface</li><li>USRP radios</li></ul></li>
+              <li><h3>Robotics and radio</h3><ul class="tools"><li>ROS 2</li><li>PX4</li><li>Gazebo</li><li>Ray tracing</li><li>OpenAirInterface</li></ul></li>
+              <li><h3>Hardware</h3><ul class="tools"><li>Jetson Orin Nano</li><li>Raspberry Pi 3B, 4 and 5</li><li>RPLIDAR</li><li>USRP B200</li><li>bladeRF</li></ul></li>
               <li><h3>Aerial networks</h3><ul class="tools"><li>Relay routing</li><li>Spectrum sharing</li><li>Reinforcement learning</li><li>Game theory</li></ul></li>
               <li><h3>Machine learning</h3><ul class="tools"><li>PyTorch</li><li>ExecuTorch</li><li>Helion</li><li>Unsloth AI</li><li>NumPy</li><li>Pandas</li></ul></li>
-              <li><h3>Programming</h3><ul class="tools"><li>Python</li><li>C</li><li>Java</li><li>JavaScript</li><li>R</li><li>SQL</li><li>Docker</li><li>Git</li><li>Unix</li></ul></li>
+              <li><h3>Programming</h3><ul class="tools"><li>Python</li><li>C</li><li>C++</li><li>Java</li><li>JavaScript</li><li>R</li><li>SQL</li><li>Docker</li><li>Git</li><li>Unix</li></ul></li>
               <li><h3>Earlier work</h3><ul class="tools"><li>SAP</li><li>Relational databases</li></ul></li>
             </ul>
       </section>
@@ -497,7 +517,7 @@
             </li>
             <li>
               <a href="https://njbmagazine.com/njb-news-now/stevens-researchers-develop-drone-based-wireless-system-backup/" target="_blank" rel="noopener noreferrer">Stevens Researchers Develop Drone-based Wireless System Backup<span class="sr-only"> (opens in new tab)</span></a>
-              <p class="src"><b>New Jersey Business Magazine</b></p>
+              <p class="src"><b>New Jersey Business Magazine</b> 25 March 2026</p>
             </li>
             <li>
               <a href="https://www.clubic.com/actualite-606985-votre-smartphone-pourrait-bientot-capter-du-reseau-grace-a-des-drones-au-dessus-de-vous.html" target="_blank" rel="noopener noreferrer" lang="fr">Votre smartphone pourrait bientôt capter du réseau grâce à des drones au-dessus de vous<span class="sr-only" lang="en"> (opens in new tab)</span></a>
@@ -548,12 +568,14 @@
         <div class="row">
           <div>
             <h3>Let&rsquo;s talk</h3>
-            <p class="big">I&rsquo;m looking for roles in <mark>autonomous drone swarms, robotics and AI/ML</mark>. My PhD is expected in March 2027.</p>
+            <p class="big">I&rsquo;m looking for roles in <mark>autonomous drone swarms, robotics and AI/ML</mark>. My PhD is expected in March 2027, and I&rsquo;m open to relocation.</p>
             <p class="label">I&rsquo;d like to hear from you if your team works on</p>
             <ul class="tools"><li>Multi-drone systems</li><li>Onboard computing</li><li>Communication-aware autonomy</li></ul>
           </div>
           <div class="ways">
-          <button class="button glass bright" id="email" type="button" hidden>Email me</button>
+          <a class="button glass bright" id="email" href="mailto:ishanaryendu47@gmail.com">Email me</a>
+          <button class="button glass" id="copy-email" type="button" hidden>Copy my email</button>
+          <span class="sr-only" id="email-status" aria-live="polite"></span>
           <a class="button glass" href="https://www.linkedin.com/in/ishanaryendu/" target="_blank" rel="noopener noreferrer">Message me on LinkedIn<span class="sr-only"> (opens in new tab)</span></a>
           </div>
         </div>
