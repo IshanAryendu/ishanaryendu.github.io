@@ -136,7 +136,7 @@
   addEventListener("afterprint", () => { folded.forEach((d) => { d.open = false; }); folded = []; });
 
   /* Opening scene: drones carry the signal when the near tower is down. */
-  const sky = $(".sky"), svg = $("#scene"), toggle = $(".switch"), note = $("#scene-text"), caption = $(".scene-note");
+  const sky = $(".sky"), svg = $("#scene"), note = $("#scene-text"), caption = $(".scene-note");
   const el = (parent, tag, attrs) => {
     const n = document.createElementNS(NS, tag);
     for (const k in attrs) n.setAttribute(k, attrs[k]);
@@ -163,25 +163,8 @@
     if (lit) el(g, "path", { d: lit, fill: "#ffd96a", opacity: 0.75 });
   };
 
-  /* A name tag on dark glass, with a green or red status dot */
-  const tag = (x, y, left) => {
-    const g = el(svg, "g", { class: "tag" }), pill = el(g, "rect", { height: 34, y: -17, rx: 17 }), dot = el(g, "circle", { r: 5 }), words = el(g, "text", { y: 5.5 });
-    let now = ["", true];
-    const set = (label, good) => {
-      now = [label, good];
-      words.textContent = label; g.style.display = label ? "" : "none";
-      if (!label) return;
-      const w = Math.ceil(words.getComputedTextLength()) + 46, from = Math.max(beside.matches ? W * 0.555 - x : -x, Math.min(left ? -w : -w / 2, W - 8 - w - x)); // clear of the edges and the text
-      pill.setAttribute("width", w); pill.setAttribute("x", from); dot.setAttribute("cx", from + 18); words.setAttribute("x", from + 31);
-      g.setAttribute("transform", `translate(${x} ${y})`); g.classList.toggle("down", !good);
-    };
-    document.fonts?.ready.then(() => { if (g.isConnected) set(...now); });
-    return set;
-  };
-  const mast = (x, h, label, beside) => {
-    const t = tag(beside ? x - 34 : x, ground - h + (beside ? 0 : -44), beside);
-    t(label, true);
-    if (world) return { x, y: ground - h, t };
+  const mast = (x, h) => {
+    if (world) return { x, y: ground - h };
     const g = el(svg, "g", { stroke: "#fff", "stroke-width": 2.5, fill: "none", "stroke-linecap": "round" });
     let d = `M${x - 15} ${ground}L${x} ${ground - h}L${x + 15} ${ground}`;
     for (let i = 0; i < 5; i++) {
@@ -195,31 +178,35 @@
       el(waves, "path", { d: `M${x - k} ${y - k}A${q} ${q} 0 0 0 ${x - k} ${y + k}M${x + k} ${y - k}A${q} ${q} 0 0 1 ${x + k} ${y + k}` });
     }
     el(g, "circle", { cx: x, cy: ground - h, r: 4, fill: "#bbed97", stroke: "none" });
-    svg.append(...svg.querySelectorAll(".tag")); // tags stay on top
-    return { x, y: ground - h, g, waves, t };
+    return { x, y: ground - h, g, waves };
   };
 
   /* The nearest tower is its own switch: its name tag is a power button, and the mast under it can be pressed too */
-  const power = svg && document.createElement("button");
+  const power = svg && document.createElement("button"), farSign = svg && document.createElement("p");
   if (power) {
     power.type = "button"; power.className = "tower fresh";
     power.innerHTML = '<span class="power"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v6.5M6 5.6a6 6 0 1 0 8 0"/></svg></span><span class="state"></span>';
-    $(".hero").insertBefore(power, caption);
+    farSign.className = "tower far"; farSign.innerHTML = '<span class="lamp"></span>Tower in range';
+    $(".hero").insertBefore(power, caption); $(".hero").insertBefore(farSign, caption);
   }
-  const placePower = () => {
+  const at = (node, x, y) => { node.style.left = `${x}px`; node.style.top = `${y - node.offsetHeight / 2}px`; };
+  const placeSigns = () => {
     if (!power) return;
+    const phone = innerWidth <= 640, edge = beside.matches ? W * 0.57 : 8, actions = $(".actions");
+    farSign.hidden = innerWidth <= 900;
+    const room = farSign.hidden ? W - 8 : far.x - 34 - farSign.offsetWidth - 12; // where the near sign has to end
+    if (!farSign.hidden) at(farSign, far.x - 34 - farSign.offsetWidth, far.y);
     power.classList.remove("tight");
-    const phone = innerWidth <= 640, h = ground - near.y, tall = power.offsetHeight, edge = beside.matches ? W * 0.57 : 8;
-    const other = [...svg.querySelectorAll(".tag")].find((t) => t.style.display !== "none"); // the far tower's name tag
-    const room = (other ? other.getBoundingClientRect().left : W) - 12;
-    if (beside.matches || !phone && Math.max(edge, W * 0.478) + power.offsetWidth > room) power.classList.add("tight"); // only the power sign fits
-    const w = power.offsetWidth;
-    const y = phone ? ground - h * 0.52 : near.y - 44; // on a phone the button sits on the mast, clear of the drones
-    const x = phone ? near.x - w / 2 : Math.max(edge, Math.min(near.x - w / 2, room - w));
-    power.style.left = `${x}px`; power.style.top = `${y - tall / 2}px`;
-    const actions = $(".actions");
-    power.classList.toggle("crowded", phone && y - tall / 2 < actions.offsetTop + actions.offsetHeight); // the smallest phones have no free sky, so the switch does it there
-    power.style.setProperty("--mast-x", `${near.x - x}px`); power.style.setProperty("--mast-h", `${ground - y - tall / 2}px`);
+    power.classList.toggle("tight", phone || beside.matches || Math.max(edge, W * 0.478) + power.offsetWidth > room); // only the power sign fits
+    const w = power.offsetWidth, tall = power.offsetHeight;
+    let x = Math.max(edge, Math.min(near.x - w / 2, room - w)), y = near.y - 44;
+    if (phone) y = ground - (ground - near.y) * 0.52; // on a phone it sits on the mast, clear of the drones
+    const crowded = phone && y - tall / 2 < actions.offsetTop + actions.offsetHeight; // the smallest phones have no free sky, so it moves next to the caption
+    caption.classList.toggle("crowded", crowded);
+    power.classList.toggle("crowded", crowded);
+    if (crowded) { x = caption.offsetLeft; y = caption.offsetTop + caption.offsetHeight / 2; }
+    at(power, x, y);
+    power.style.setProperty("--mast-x", `${near.x - x}px`); power.style.setProperty("--mast-h", `${crowded ? 0 : ground - y - tall / 2}px`);
   };
 
   const beside = matchMedia("(min-width: 641px) and (max-width: 900px) and (max-height: 740px)"); // small and wide: drones go right of the text
@@ -251,7 +238,7 @@
     if (!svg) return;
     W = sky.clientWidth; H = sky.clientHeight;
     const small = innerWidth <= 900, side = beside.matches, panel = caption?.offsetHeight ?? 0;
-    ground = Math.min(H, innerHeight) - panel - 44;
+    ground = Math.min(H, innerHeight) - panel - (innerWidth <= 640 ? 44 : 70);
     svg.replaceChildren();
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     const text = $(".actions");
@@ -261,9 +248,9 @@
 
     const layer = world ? null : backdrop(small);
 
-    near = mast(W * (side ? 0.62 : small ? 0.36 : 0.6), tall(small ? 118 : 175), "");
+    near = mast(W * (side ? 0.62 : small ? 0.36 : 0.6), tall(small ? 118 : 175));
     nearG = near.g; nearWaves = near.waves;
-    far = mast(W * (side ? 0.94 : small ? 0.87 : 0.905), tall(small ? 150 : 220), small ? "" : "Tower in range", true);
+    far = mast(W * (side ? 0.94 : small ? 0.87 : 0.905), tall(small ? 150 : 220));
 
     phones = (side ? [0.57, 0.7, 0.78, 0.86] : small ? [0.07, 0.22, 0.5, 0.67] : [0.44, 0.495, 0.55, 0.68, 0.78]).map((f) => {
       const x = W * f, y = ground - 14;
@@ -301,13 +288,12 @@
       power.classList.toggle("up", towerUp);
       power.lastChild.textContent = words;
       power.setAttribute("aria-label", `${words}. ${towerUp ? "Take it down" : "Bring it back up"}`);
-      placePower();
     }
-    toggle?.setAttribute("aria-checked", towerUp);
     const about = innerWidth > 1024 ? " This is an illustration of my research." : "";
-    if (note) note.textContent = innerWidth <= 640
+    if (note) note.textContent = innerWidth < 360 ? (towerUp ? "The tower carries the signal." : "Drones relay the signal.") : innerWidth <= 640
       ? (towerUp ? "The tower carries the signal. Drones stand by." : "The tower is down, so drones relay the signal.")
       : (towerUp ? "The tower carries the signal and drones stand by. Press the tower to take it down." : "The tower is down, so drones relay the signal. Press the tower to bring it back.") + about;
+    placeSigns();
   };
 
   /* The drones fade while the cards are read and come back at the end of the page. */
@@ -323,7 +309,7 @@
     }
     air?.setAttribute("opacity", live.toFixed(2));
     sky.classList.toggle("live", live > 0);
-    power?.classList.toggle("away", scrollY > innerHeight * 0.6); // nobody should tab to a button behind the cards
+    [power, farSign].forEach((sign) => sign?.classList.toggle("away", scrollY > innerHeight * 0.6)); // nobody should tab to a button behind the cards
     if (live > 0) start(); else if (frame) { stop(); draw(performance.now()); } // the last frame clears the drones
   };
 
@@ -374,14 +360,12 @@
   const loop = (now) => { draw(now); frame = still.matches ? 0 : requestAnimationFrame(loop); };
   const start = () => { if (!frame && !still.matches) frame = requestAnimationFrame(loop); };
   const stop = () => { cancelAnimationFrame(frame); frame = 0; };
-  const flip = () => {
+  power?.addEventListener("click", () => {
     towerUp = !towerUp;
-    power?.classList.remove("fresh"); // it stops asking for attention once it has been used
+    power.classList.remove("fresh"); // it stops asking for attention once it has been used
     showState();
     if (still.matches) draw(0);
-  };
-  toggle?.addEventListener("click", flip);
-  power?.addEventListener("click", flip);
+  });
   if (caption) caption.hidden = !svg;
   const dot = random(23), stars = $(".stars");
   for (let i = 0; i < 90; i++) el(stars, "circle", { cx: `${dot() * 100}%`, cy: `${dot() * 100}%`, r: 0.5 + dot() * 1, fill: "#dcebf8", opacity: 0.3 + dot() * 0.6 });
@@ -404,7 +388,7 @@
     new MutationObserver(recolor).observe(document.documentElement, { attributeFilter: ["data-theme"] });
     world.layout(plan());
     draw(performance.now());
-    svg.classList.add("labels"); // from here only the name tags of the flat drawing show
+    svg.classList.add("labels"); // from here the flat drawing is hidden
   }).catch(() => { if (world) flat(); });
   if (svg && !navigator.connection?.saveData) {
     if ("requestIdleCallback" in window) requestIdleCallback(load, { timeout: 2000 }); else setTimeout(load, 300);
@@ -455,7 +439,7 @@
       el(f, "feDisplacementMap", { in: "soft", in2: "map", scale: strength, xChannelSelector: "R", yChannelSelector: "G" });
       node.style.backdropFilter = `url(#${id}) saturate(1.6)`;
     };
-    const lenses = new Map([[skin, ["lens-nav", 9, 70]], [toggle, ["lens-scene", 1.5, 40]]]);
+    const lenses = new Map([[skin, ["lens-nav", 9, 70]]]);
     const due = new Set(); // at most one redraw per frame while the window is being resized
     const fit = new ResizeObserver((entries) => {
       if (!due.size) requestAnimationFrame(() => { due.forEach((node) => lens(node, ...lenses.get(node))); due.clear(); });
