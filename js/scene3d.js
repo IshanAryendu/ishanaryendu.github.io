@@ -241,8 +241,8 @@ export const create = ({ sky, before }) => {
     m.material.uniforms.len.value = n; m.material.uniforms.alpha.value = alpha;
   };
 
-  /* Traffic: cars, vans and buses in two lanes. Every second one is connected, and links to
-     whichever drone or tower is nearest, so the signal is handed over as it drives along. */
+  /* Traffic: cars, vans and buses in two lanes. Each drone or tower links to every vehicle
+     close to it, and a vehicle further out keeps its nearest one, so links come and go as traffic moves. */
   const side = (points, width, bevel) => {
     const p = new T.Shape(points.map(([x, y]) => new T.Vector2(x, y)));
     return new T.ExtrudeGeometry(p, { depth: width - bevel * 2, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 3 }).translate(0, 0, bevel - width / 2);
@@ -262,14 +262,11 @@ export const create = ({ sky, before }) => {
     body.rotation.y = lane ? Math.PI : 0;
     const lamps = [[kind.len, 0.72, 0.6, "#fff3cf", 1.5], [-kind.len, 0.8, 0.6, "#ff4a3d", 1.1]].flatMap(([x, y, z, c, size]) => [z, -z].map((d) => { const k = spark(body, c, size); k.position.set(x, y, d); return k; }));
     g.add(body); root.add(g);
-    const car = { g, lamps, lane, slot: ((i >> 1) + r() * 0.35) / (COUNT / 2), at: new T.Vector3(), top: kind.top, on: 0, linked: i % 4 < 2, host: null, was: null };
-    if (car.linked) {
-      car.ring = new T.Mesh(new T.RingGeometry(0.88, 1, 40).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: GREEN, transparent: true, side: T.DoubleSide, depthWrite: false }));
-      car.ring.position.y = 0.06; car.dot = spark(g, GREEN, 1.5); car.dot.position.y = kind.top + 0.1; g.add(car.ring);
-    }
+    const car = { g, lamps, lane, slot: ((i >> 1) + r() * 0.35) / (COUNT / 2), at: new T.Vector3(), top: kind.top, on: 0, by: [0, 0, 0, 0], host: null };
+    car.ring = new T.Mesh(new T.RingGeometry(0.88, 1, 40).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: GREEN, transparent: true, side: T.DoubleSide, depthWrite: false }));
+    car.ring.position.y = 0.06; car.dot = spark(g, GREEN, 1.5); car.dot.position.y = kind.top + 0.1; g.add(car.ring);
     return car;
   });
-  const linked = cars.filter((c) => c.linked);
 
   /* Water: the scene drawn upside down, then rippled */
   const mirror = new T.WebGLRenderTarget(4, 4, { samples: 0 });
@@ -323,10 +320,11 @@ export const create = ({ sky, before }) => {
     city.scale.y = v.small ? 0.62 : 1;
     [[near, v.near], [far, v.far]].forEach(([t, p]) => { place(p.x, p.y, -10, t.g.position); t.g.scale.setScalar((t.g.position.y - 0.4) / 22); t.g.position.y = 0.4; t.g.rotation.y = 0.5; });
     while (drones.length < v.drones.length) drones.push(makeDrone(drones.length));
-    while (packets.length < linked.length) packets.push(spark(root, "#f3ffe9", 1.7));
-    while (links.length < v.drones.length + linked.length) links.push(makeBeam());
+    while (packets.length < COUNT) packets.push(spark(root, "#f3ffe9", 1.7));
+    while (links.length < 4 + COUNT * 4) links.push(makeBeam());
     drones.forEach((d, i) => { d.g.visible = i < v.drones.length; d.fresh = true; d.g.scale.setScalar(v.small ? 0.85 : 1.32); });
     cars.forEach((c) => { c.g.scale.setScalar(v.small ? 1 : 1.3); c.host = null; });
+    links.forEach((m) => { m.visible = false; });
   };
 
   const goal = new T.Vector3(), tipNear = new T.Vector3(), tipFar = new T.Vector3();
@@ -378,15 +376,21 @@ export const create = ({ sky, before }) => {
 
     const air = Math.min(1, live) * (towerUp ? 0 : 1);
     for (let i = 0; i < on; i++) setBeam(links[i], i === on - 1 ? tipFar : drones[i + 1].at, drones[i].at, air);
-    for (let i = 0; i < linked.length; i++) {
-      const c = linked[i], hosts = towerUp ? [tipNear, tipFar] : drones.slice(0, on).map((d) => d.at), away = (h) => Math.abs(h.x - c.at.x);
+    const hosts = towerUp ? [tipNear, tipFar] : drones.slice(0, on).map((d) => d.at), [close, range] = towerUp ? [0, 30] : [view.small ? 5 : 13, 22];
+    for (let i = 0; i < COUNT; i++) {
+      const c = cars[i], away = (h) => Math.abs(h.x - c.at.x);
       const best = hosts.reduce((a, b) => (away(b) < away(a) ? b : a));
-      if (!hosts.includes(c.host) || away(best) < away(c.host) - 2) c.host = best; // the small margin stops it flicking between two
-      const range = towerUp ? 30 : 22, reach = 1 - T.MathUtils.smoothstep(away(c.host), range - 5, range);
-      if (c.host !== c.was) { c.on = still ? reach : 0; c.was = c.host; }
-      c.on += (reach - c.on) * ease(5);
-      const shown = c.on * Math.min(1, live), n = hosts.indexOf(c.host);
-      setBeam(links[on + i], c.host, c.at, shown);
+      if (!hosts.includes(c.host)) { c.host = best; c.by.fill(0); }
+      if (away(best) < away(c.host) - 2) c.host = best; // the small margin stops it flicking between two
+      const n = hosts.indexOf(c.host);
+      for (let h = 0; h < 4; h++) {
+        const beam = links[4 + i * 4 + h];
+        if (!hosts[h]) { beam.visible = false; continue; }
+        const limit = h === n ? range : close, reach = limit && 1 - T.MathUtils.smoothstep(away(hosts[h]), limit - 4, limit);
+        c.by[h] += (reach - c.by[h]) * ease(4);
+        setBeam(beam, hosts[h], c.at, c.by[h] * Math.min(1, live));
+      }
+      const shown = Math.max(...c.by) * Math.min(1, live);
       const k = (s * 0.6 + i * 0.23) % 1; c.ring.scale.setScalar(1.6 + k * 2.6); c.ring.material.opacity = (1 - k) * 0.9 * shown;
       c.dot.material.opacity = shown;
       const route = towerUp ? [c.host, c.at] : [tipFar, ...drones.slice(n, on).reverse().map((d) => d.at), c.at];
