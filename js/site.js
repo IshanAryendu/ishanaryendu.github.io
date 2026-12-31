@@ -8,11 +8,16 @@
   email.hidden = false;
   email.addEventListener("click", () => { location.href = "mailto:" + ["ishanaryendu47", "gmail.com"].join("@"); });
 
-  /* The light that travels around "Read my papers" */
-  for (let i = 1; i <= 24; i++) {
-    const rect = document.createElementNS(NS, "rect");
-    rect.setAttribute("pathLength", 100); rect.style.setProperty("--len", `${i * 1.5}px`);
-    $(".aura").append(rect);
+  /* The light that travels around every glass button; the white ones pulse instead (css) */
+  for (const box of document.querySelectorAll(".button:not(.bright), .switch, .menu, .filters")) {
+    const aura = document.createElementNS(NS, "svg");
+    aura.setAttribute("class", "aura"); aura.setAttribute("aria-hidden", "true");
+    for (let i = 1; i <= 24; i++) {
+      const rect = document.createElementNS(NS, "rect");
+      rect.setAttribute("pathLength", 100); rect.style.setProperty("--len", `${i * 1.5}px`);
+      aura.append(rect);
+    }
+    box.prepend(aura);
   }
 
   /* Typing. The header types the name in a loop; hover pauses it. */
