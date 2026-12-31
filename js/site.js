@@ -119,6 +119,21 @@
     if (lit) el(g, "path", { d: lit, fill: "#e9f9dd", opacity: 0.75 });
   };
 
+  /* A name tag on dark glass, with a green or red status dot */
+  const tag = (x, y, left) => {
+    const g = el(svg, "g", { class: "tag" }), pill = el(g, "rect", { height: 34, y: -17, rx: 17 }), dot = el(g, "circle", { r: 5 }), words = el(g, "text", { y: 5.5 });
+    let now = ["", true];
+    const set = (label, good) => {
+      now = [label, good];
+      words.textContent = label; g.style.display = label ? "" : "none";
+      if (!label) return;
+      const w = Math.ceil(words.getComputedTextLength()) + 46, from = Math.max(beside.matches ? W * 0.555 - x : -x, Math.min(left ? -w : -w / 2, W - 8 - w - x)); // clear of the edges and the text
+      pill.setAttribute("width", w); pill.setAttribute("x", from); dot.setAttribute("cx", from + 18); words.setAttribute("x", from + 31);
+      g.setAttribute("transform", `translate(${x} ${y})`); g.classList.toggle("down", !good);
+    };
+    document.fonts?.ready.then(() => { if (g.isConnected) set(...now); });
+    return set;
+  };
   const mast = (x, h, label, beside) => {
     const g = el(svg, "g", { stroke: "#fff", "stroke-width": 2.5, fill: "none", "stroke-linecap": "round" });
     let d = `M${x - 15} ${ground}L${x} ${ground - h}L${x + 15} ${ground}`;
@@ -133,8 +148,8 @@
       el(waves, "path", { d: `M${x - k} ${y - k}A${q} ${q} 0 0 0 ${x - k} ${y + k}M${x + k} ${y - k}A${q} ${q} 0 0 1 ${x + k} ${y + k}` });
     }
     el(g, "circle", { cx: x, cy: ground - h, r: 4, fill: "#bbed97", stroke: "none" });
-    const t = el(svg, "text", { x: beside ? x - 32 : x, y: ground - h + (beside ? 5 : -34), fill: "#fff", "font-size": 14, "text-anchor": beside ? "end" : "middle", "font-family": "Inter, system-ui, sans-serif" });
-    t.textContent = label;
+    const t = tag(beside ? x - 34 : x, ground - h + (beside ? 0 : -44), beside);
+    t(label, true);
     return { x, y: ground - h, g, waves, t };
   };
 
@@ -206,7 +221,7 @@
   const showState = () => {
     nearG.setAttribute("opacity", towerUp ? 1 : 0.45);
     nearWaves.setAttribute("opacity", towerUp ? 1 : 0);
-    near.t.textContent = innerWidth <= 640 ? "" : towerUp ? "Tower working" : "Tower down";
+    near.t(innerWidth <= 640 ? "" : towerUp ? "Tower working" : "Tower down", towerUp);
     toggle.setAttribute("aria-checked", towerUp);
     note.textContent = towerUp
       ? "The tower carries the signal. Drones stand by."

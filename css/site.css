@@ -46,8 +46,12 @@ a:hover { text-decoration-thickness: 2px; }
 .sky:not(.live) .clouds { animation-play-state: paused; }
 @keyframes drift { to { transform: translateX(9%); } }
 #scene, .world { position: absolute; inset: 0; width: 100%; height: 100%; }
-#scene.labels > :not(text) { display: none; }
-#scene.labels text { font-weight: 600; paint-order: stroke; stroke: light-dark(#1f3156b3, #152139cc); stroke-width: 4px; stroke-linejoin: round; }
+#scene.labels > :not(.tag) { display: none; }
+.tag { filter: drop-shadow(0 6px 12px #0b1426a6) drop-shadow(0 1px 2px #0b1426b3); }
+.tag rect { fill: light-dark(#152139e0, #0b1426e6); stroke: #ffffff66; stroke-width: 1; }
+.tag text { fill: #fff; font: 650 16px var(--text); }
+.tag circle { fill: #7be04f; stroke: #7be04f59; stroke-width: 5; }
+.tag.down circle { fill: #ff5a4f; stroke: #ff5a4f59; }
 .world { opacity: 0; transition: opacity .9s; }
 .world.on { opacity: 1; }
 
