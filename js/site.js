@@ -3,9 +3,8 @@
   const NS = "http://www.w3.org/2000/svg";
   const still = matchMedia("(prefers-reduced-motion: reduce)");
 
-  /* The light on the second button: strokes of falling length that share one head, so the tail fades through the brand colors */
-  const second = $(".actions .second");
-  if (second) {
+  /* The light round a button: strokes of falling length that share one head, so the tail fades through the brand colors */
+  for (const button of document.querySelectorAll(".actions .second, #project .button")) {
     const aura = document.createElementNS(NS, "svg");
     aura.setAttribute("class", "aura"); aura.setAttribute("aria-hidden", "true");
     const tail = [[255, 246, 207], [255, 209, 23], [245, 163, 38], [235, 116, 52], [219, 50, 121], [177, 147, 200]], steps = 32;
@@ -18,7 +17,7 @@
       r.style.setProperty("--len", `${1 + f * 33}px`);
       aura.append(r);
     }
-    second.append(aura);
+    button.append(aura);
   }
 
   /* Email: the link works on its own; the second button copies the address */
