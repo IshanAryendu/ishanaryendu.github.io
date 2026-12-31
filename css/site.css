@@ -235,6 +235,7 @@ footer p { padding-block: 8px; }
 }
 /* short screens: the name takes one line so the drones keep clear of the text */
 @media (max-height: 740px) { .hero h1 br { display: none; } .hero h1 { font-size: clamp(36px, 4.6vw, 64px); } }
+@media (min-width: 641px) and (max-width: 900px) and (max-height: 740px) { .opening { max-width: 51vw; } }
 @media (max-height: 740px) and (max-width: 640px) { .hero .past { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button, .switch button, .switch::after { transition: none; } .clouds, .js .term .cursor, .actions .bright::after { animation: none; } }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {

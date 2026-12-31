@@ -112,14 +112,15 @@
     return { x, y: ground - h, g, waves, t };
   };
 
+  const beside = matchMedia("(min-width: 641px) and (max-width: 900px) and (max-height: 740px)"); // small and wide: drones go right of the text
   const build = () => {
     W = sky.clientWidth; H = sky.clientHeight;
-    const small = innerWidth <= 900, panel = $(".scene-note").offsetHeight;
+    const small = innerWidth <= 900, side = beside.matches, panel = $(".scene-note").offsetHeight;
     ground = Math.min(H, innerHeight) - panel - 44;
     svg.replaceChildren();
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     const text = $(".actions");
-    const top = small ? Math.min(text.offsetTop + text.offsetHeight + 24, ground - 140) : H * 0.1;
+    const top = side ? H * 0.16 : small ? Math.min(text.offsetTop + text.offsetHeight + 24, ground - 140) : H * 0.1;
     const tall = (px) => Math.min(px, (ground - top) * 0.62);
     const Y = (f) => top + f * (ground - top);
 
@@ -139,11 +140,11 @@
     air = el(svg, "g", {});
     const layer = el(air, "g", { fill: "none", stroke: "#bbed97", "stroke-width": 2, "stroke-dasharray": "2 7", "stroke-linecap": "round" });
 
-    near = mast(W * (small ? 0.36 : 0.6), tall(small ? 118 : 175), "");
+    near = mast(W * (side ? 0.62 : small ? 0.36 : 0.6), tall(small ? 118 : 175), "");
     nearG = near.g; nearWaves = near.waves;
-    far = mast(W * (small ? 0.87 : 0.905), tall(small ? 150 : 220), small ? "" : "Tower in range", true);
+    far = mast(W * (side ? 0.94 : small ? 0.87 : 0.905), tall(small ? 150 : 220), small ? "" : "Tower in range", true);
 
-    phones = (small ? [0.07, 0.22, 0.5, 0.67] : [0.44, 0.495, 0.55, 0.68, 0.78]).map((f) => {
+    phones = (side ? [0.57, 0.7, 0.78, 0.86] : small ? [0.07, 0.22, 0.5, 0.67] : [0.44, 0.495, 0.55, 0.68, 0.78]).map((f) => {
       const x = W * f, y = ground - 14;
       el(svg, "rect", { x: x - 6, y: y - 10, width: 12, height: 21, rx: 3, fill: "#fff" });
       el(svg, "rect", { x: x - 3.5, y: y - 6, width: 7, height: 11, rx: 1, fill: "#589f25" });
@@ -152,7 +153,7 @@
     links2 = phones.map(() => el(layer, "path", {}));
     links2.push(el(layer, "path", {}));
 
-    const spots = small ? [[0.14, 0.34], [0.42, 0.12], [0.66, 0.32]] : [[0.5, 0.5], [0.63, 0.26], [0.74, 0.46], [0.83, 0.28]];
+    const spots = side ? [[0.69, 0.42], [0.8, 0.12], [0.91, 0.36]] : small ? [[0.14, 0.34], [0.42, 0.12], [0.66, 0.32]] : [[0.5, 0.5], [0.63, 0.26], [0.74, 0.46], [0.83, 0.28]];
     const old = drones;
     drones = spots.map(([fx, fy], i) => {
       const g = el(air, "g", {}), s = small ? 0.85 : 1.15;
