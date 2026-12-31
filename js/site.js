@@ -15,49 +15,56 @@
     $(".aura").append(rect);
   }
 
-  /* Typing. The header types only the name. The big name is a zsh session: it types a command,
-     prints the answer, then moves to the next. Hover pauses either one. */
+  /* Typing. The header types the name in a loop; hover pauses it. */
   const wait = (ms) => new Promise((done) => setTimeout(done, ms));
-  const typing = (box, rest, turn) => {
-    let running = false;
-    const ready = async () => { while (document.hidden || box.matches(":hover, :focus-visible")) await wait(200); };
-    const key = async (step) => { await ready(); step(); await wait(70 + Math.random() * 90); };
-    const run = async () => {
-      if (running || still.matches) return;
-      running = true;
-      await wait(3000);
-      for (let i = 1; !still.matches; i++) { await ready(); await turn(i, key); }
-      rest();
-      running = false;
-    };
-    run();
-    still.addEventListener("change", run);
+  const repeat = async (first, turn) => {
+    await first();
+    for (;;) { while (still.matches || document.hidden) await wait(500); await turn(); }
   };
 
   const typed = $(".typed"), NAME = "Ishan Aryendu";
-  typing($(".name"), () => { typed.textContent = NAME; }, async (i, key) => {
+  repeat(() => wait(3000), async () => {
+    const box = $(".name");
+    while (box.matches(":hover, :focus-visible")) await wait(200);
     while (typed.textContent) { typed.textContent = typed.textContent.slice(0, -1); await wait(45); }
     await wait(600);
-    for (const letter of NAME) await key(() => { typed.textContent += letter; });
+    for (const letter of NAME) { typed.textContent += letter; await wait(70 + Math.random() * 90); }
     await wait(6000);
   });
 
-  const lines = [...document.querySelectorAll(".shell .line")];
-  const session = [["", "whoami", "Ishan", "Aryendu"], ["ls", "research", "drones", "ml 5g"], ["cat", "goal.txt", "drone", "swarms"]];
-  const at = (n) => lines.forEach((x, k) => x.classList.toggle("at", k === n));
-  const print = (a, b) => { lines[0].textContent = a; lines[1].textContent = b; at(1); };
-  typing($(".hero h1"), () => print("Ishan", "Aryendu"), async (i, key) => {
-    const [first, second, a, b] = session[i % session.length], sign = document.createElement("span");
-    sign.className = "sign"; sign.textContent = "~ %";
-    print("", ""); lines[0].append(sign, first ? " " : ""); at(0);
-    await wait(800);
-    for (const letter of first) await key(() => lines[0].append(letter));
-    if (first) await wait(120);
-    at(1);
-    for (const letter of second) await key(() => lines[1].append(letter));
-    await wait(550);
-    print(a, b);
-    await wait(b === "Aryendu" ? 5000 : 2600);
+  /* About me is a zsh session: each command is typed and then prints its text. The text stays in the
+     page the whole time and is only transparent until its turn, so the card never changes size. */
+  const zsh = $(".zsh");
+  const parts = [...zsh.querySelectorAll(".keys, .out")].map((node) => {
+    const text = node.textContent, shown = document.createElement("span"), rest = document.createElement("span");
+    rest.className = "rest"; node.replaceChildren(shown, rest);
+    const show = (n) => { shown.textContent = text.slice(0, n); rest.textContent = text.slice(n); };
+    return { node, text, show, slow: node.matches(".keys"), sign: node.previousElementSibling };
+  });
+  const fill = (n) => parts.forEach((p) => { p.show(n); p.sign?.classList.toggle("rest", !n && p !== parts[0]); });
+  const focusOn = (p) => parts.forEach((x) => x.node.classList.toggle("at", x === p));
+  let inView = false;
+  new IntersectionObserver(([e]) => { inView = e.isIntersecting; }, { rootMargin: "0px 0px -25% 0px" }).observe(zsh);
+  const seenNow = async () => { while (!inView || document.hidden) await wait(150); };
+  if (still.matches) { fill(1e4); focusOn(parts[parts.length - 1]); } else fill(0);
+  still.addEventListener("change", () => { if (still.matches) { fill(1e4); focusOn(parts[parts.length - 1]); } });
+  repeat(seenNow, async () => {
+    fill(0); focusOn(parts[0]);
+    await wait(700);
+    for (const p of parts) {
+      if (still.matches) return;
+      focusOn(p); p.sign?.classList.remove("rest");
+      if (p.slow) await wait(350);
+      for (let n = 0; n < p.text.length && !still.matches;) {
+        await seenNow();
+        n += p.slow ? 1 : 3; p.show(n);
+        await wait(p.slow ? 60 + Math.random() * 80 : 24);
+      }
+      await wait(p.slow ? 300 : 500);
+    }
+    await wait(25000);
+    while (zsh.matches(":hover") || !getSelection().isCollapsed) await wait(500); // someone is reading
+    await seenNow();
   });
 
   /* Navigation */

@@ -183,6 +183,7 @@ export const create = ({ sky, before }) => {
     return { g, steel, white, lamp, rings, on: 1 };
   };
   const near = makeTower(), far = makeTower();
+  near.on = 0; // the page opens with this tower down
 
   /* Drones: a quadcopter with a shell, folding arms, motors, legs and a camera */
   const shell = (() => {
