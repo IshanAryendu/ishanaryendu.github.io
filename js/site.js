@@ -160,7 +160,7 @@
     }
     const g = el(svg, "g", { id });
     el(g, "path", { d, fill });
-    if (lit) el(g, "path", { d: lit, fill: "#e9f9dd", opacity: 0.75 });
+    if (lit) el(g, "path", { d: lit, fill: "#ffd96a", opacity: 0.75 });
   };
 
   /* A name tag on dark glass, with a green or red status dot */
@@ -209,8 +209,8 @@
   };
   const backdrop = (small) => {
     skyline("far-city", 71, "#ffffff1f", 60, small ? 100 : 210, 62, false);
-    skyline("near-city", 19, "#294172", 24, small ? 60 : 104, 54, true);
-    el(svg, "rect", { x: 0, y: ground, width: W, height: H - ground, fill: "#1f3156" });
+    skyline("near-city", 19, "#46306a", 24, small ? 60 : 104, 54, true);
+    el(svg, "rect", { x: 0, y: ground, width: W, height: H - ground, fill: "#33265c" });
     const mirror = el(svg, "g", { transform: `translate(0 ${2 * ground}) scale(1 -1)`, opacity: 0.55 });
     el(mirror, "use", { href: "#far-city" });
     el(mirror, "use", { href: "#near-city" });
@@ -220,7 +220,7 @@
       const x = wave() * W, y = ground + 8 + wave() * (H - ground - 14), w = 10 + wave() * 46;
       if (x + w < W / 2 - 240 || x > W / 2 + 240) ripples += `M${x.toFixed(0)} ${y.toFixed(0)}h${w.toFixed(0)}`; // clear behind the caption
     }
-    el(svg, "path", { d: ripples, stroke: "#aad0ee", "stroke-width": 1.5, "stroke-linecap": "round", opacity: 0.45 });
+    el(svg, "path", { d: ripples, stroke: "#ffb052", "stroke-width": 1.5, "stroke-linecap": "round", opacity: 0.45 });
     air = el(svg, "g", {});
     return el(air, "g", { fill: "none", stroke: "#bbed97", "stroke-width": 2, "stroke-dasharray": "2 7", "stroke-linecap": "round" });
   };

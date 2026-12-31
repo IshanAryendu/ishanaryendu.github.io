@@ -5,8 +5,8 @@ import * as T from "./vendor/three.module.js";
 
 const U = 10, D = 120, EYE = 13;
 const themes = {
-  light: { fog: "#4a90cc", low: "#1d3561", mid: "#3d6296", high: "#7d9fc9", glass: "#a9d4f5", lit: "#ffe9b8", glow: 0.16, sun: 1.0, key: 3.4, fill: 1.5, water: "#23477f", sheen: "#8cc8f0", land: "#2a4677", metal: "#eef4fb" },
-  dark: { fog: "#28497c", low: "#0c1528", mid: "#1c2f52", high: "#33507f", glass: "#3a62a0", lit: "#ffd48a", glow: 0.42, sun: 0.45, key: 1.7, fill: 0.9, water: "#0e1a33", sheen: "#3b69a8", land: "#111d36", metal: "#dbe6f5" }
+  light: { fog: "#d95f6b", low: "#33265c", mid: "#603e79", high: "#a56f9f", glass: "#ffc98a", lit: "#ffd96a", glow: 0.3, sun: 0.95, key: 3.2, fill: 1.5, water: "#46306a", sheen: "#ffb052", land: "#33265c", metal: "#fbf1f4" },
+  dark: { fog: "#7a3270", low: "#120f28", mid: "#294172", high: "#54407f", glass: "#603e79", lit: "#ffd117", glow: 0.42, sun: 0.45, key: 1.7, fill: 0.9, water: "#191635", sheen: "#db3279", land: "#17132f", metal: "#ece3f5" }
 };
 const GREEN = "#bbed97";
 
@@ -54,7 +54,7 @@ export const create = ({ sky, before }) => {
   const tone = { fog: { value: new T.Color() }, low: { value: new T.Color() }, mid: { value: new T.Color() }, high: { value: new T.Color() }, glass: { value: new T.Color() }, lit: { value: new T.Color() }, glow: { value: 0 }, sun: { value: 1 }, water: { value: new T.Color() }, sheen: { value: new T.Color() }, time: { value: 0 } };
 
   /* Light, and a small sky for the metal to reflect */
-  const key = new T.DirectionalLight("#fff4df", 3), fill = new T.HemisphereLight("#cfe6ff", "#22406f", 1.4);
+  const key = new T.DirectionalLight("#ffe9cf", 3), fill = new T.HemisphereLight("#f3dcff", "#46306a", 1.4);
   key.position.set(-60, 90, 80);
   root.add(key, key.target, fill);
   const room = new T.Scene();
@@ -255,7 +255,7 @@ export const create = ({ sky, before }) => {
     { len: 2.6, top: 2.1, body: merge([side([[-2.5, 0.45], [2.5, 0.45], [2.5, 1.05], [1.75, 1.2], [1.2, 2], [-2.5, 2.05]], 2, 0.08)]), glass: merge([side([[1.22, 1.24], [1.9, 1.24], [1.3, 1.9], [0.5, 1.9], [0.5, 1.24]], 2.06, 0.02), block(1.1, 0.5, 2.1, -0.4, 1.55, 0)]), wheels: wheels([1.6, -1.6], 0.88, 0.42) },
     { len: 4.4, top: 2.75, body: side([[-4.3, 0.45], [4.3, 0.45], [4.32, 2.55], [4.1, 2.68], [-4.2, 2.68]], 2.2, 0.08), glass: merge([...[-3.3, -2, -0.7, 0.6, 1.9].map((x) => block(1.12, 0.85, 2.34, x, 1.8, 0)), block(0.9, 1.2, 2.1, 3.98, 1.72, 0)]), wheels: wheels([2.8, -2.6], 0.98, 0.46) }
   ];
-  const paints = ["#f4f7fb", "#aebccd", "#2f5fa3", "#46536b", "#4f8a3a", "#a83a36"].map((color) => new T.MeshPhysicalMaterial({ color, roughness: 0.34, metalness: 0.15, clearcoat: 0.8, clearcoatRoughness: 0.15 }));
+  const paints = ["#f7f4fb", "#51a2da", "#ffd117", "#db3279", "#38bc3b", "#eb7434"].map((color) => new T.MeshPhysicalMaterial({ color, roughness: 0.34, metalness: 0.15, clearcoat: 0.8, clearcoatRoughness: 0.15 }));
   const tint = new T.MeshStandardMaterial({ color: "#18253d", roughness: 0.12, metalness: 0.5 }), tyre = new T.MeshStandardMaterial({ color: "#141b29", roughness: 0.8 });
   let lampGlow = 1;
   const COUNT = 16, cars = [...Array(COUNT)].map((_, i) => {
