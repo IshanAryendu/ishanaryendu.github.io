@@ -108,10 +108,8 @@ button.button { border: 0; cursor: pointer; }
 /* an iOS switch: a wide knob that swells into clear glass while it is pressed or sliding */
 .track { position: relative; width: 66px; height: 30px; border-radius: 15px; background: #78788066; box-shadow: inset 0 0 0 1px #ffffff2e, inset 0 1px 4px #0b142640; transition: background .35s; }
 .knob { position: absolute; top: 2px; left: 2px; width: 40px; height: 26px; border-radius: 13px; background: #fff; box-shadow: 0 2px 7px #0b142652, 0 0 1px #0b142666; transition: translate .5s cubic-bezier(.3, 1.35, .5, 1), scale .3s cubic-bezier(.3, 1.4, .5, 1), background .25s, box-shadow .25s; }
-/* tower off: the whole control turns to red glass */
-.switch { transition: background-color .35s, box-shadow .35s; }
-.switch[aria-checked=false] { background: linear-gradient(160deg, #ff8a8052, #ff453a1f 45%, #ff453a4d), #8f1a22b8; box-shadow: inset 0 0 0 1px #ffb3ad8c, inset 0 1px 6px #ffd5d14d, 0 0 22px -4px #ff453ab3; }
-[aria-checked=false] .track { background: #ff453a; box-shadow: inset 0 0 0 1px #ffc9c473, inset 0 1px 4px #4a060a66; }
+/* tower off: the toggle turns to red glass */
+[aria-checked=false] .track { background: linear-gradient(180deg, #ff8a80a6, #ff453a40 55%, #ff6b6180), #e0282fcc; box-shadow: inset 0 0 0 1px #ffc9c48c, inset 0 1px 4px #4a060a59, 0 0 12px -2px #ff453a99; }
 [aria-checked=true] .track { background: #34c759; }
 [aria-checked=true] .knob { translate: 22px 0; animation: slide-on .5s; }
 [aria-checked=false] .knob { animation: slide-off .5s; }
@@ -259,7 +257,7 @@ footer p { padding-block: 8px; }
 @media (max-height: 740px) { .hero h1 br { display: none; } .hero h1 { font-size: clamp(36px, 4.6vw, 64px); } }
 @media (min-width: 641px) and (max-width: 900px) and (max-height: 740px) { .opening { max-width: 51vw; } }
 @media (max-height: 740px) and (max-width: 640px) { .hero .past { display: none; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button, .switch, .track, .knob { transition: none; } .clouds, .js .term .cursor, .js .zsh .at > span:first-child::after, .actions .bright::after, .aura rect, .switch .knob { animation: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button, .track, .knob { transition: none; } .clouds, .js .term .cursor, .js .zsh .at > span:first-child::after, .actions .bright::after, .aura rect, .switch .knob { animation: none; } }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   .glass { background: light-dark(#1f3156, #152139); backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
