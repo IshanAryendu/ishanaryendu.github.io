@@ -8,18 +8,6 @@
   if (email) email.hidden = false;
   email?.addEventListener("click", () => { location.href = "mailto:" + ["ishanaryendu47", "gmail.com"].join("@"); });
 
-  /* The light that travels around every glass button; the white ones pulse instead (css) */
-  for (const box of document.querySelectorAll(".button:not(.bright), .switch, .menu, .filters")) {
-    const aura = document.createElementNS(NS, "svg");
-    aura.setAttribute("class", "aura"); aura.setAttribute("aria-hidden", "true");
-    for (let i = 1; i <= 24; i++) {
-      const rect = document.createElementNS(NS, "rect");
-      rect.setAttribute("pathLength", 100); rect.style.setProperty("--len", `${i * 1.5}px`);
-      aura.append(rect);
-    }
-    box.prepend(aura);
-  }
-
   const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
   /* About me is a zsh session that runs once: each command is typed letter by letter, then its text prints at once. The text stays in the
