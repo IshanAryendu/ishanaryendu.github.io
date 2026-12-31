@@ -10,11 +10,31 @@
   <meta property="og:url" content="https://ishanaryendu.github.io/">
   <meta name="author" content="Ishan Aryendu">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#3c6eb4">
+  <meta name="theme-color" content="#3c6eb4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#152139" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://ishanaryendu.github.io/">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <!-- TODO: add these once the images exist
+    <link rel="apple-touch-icon" href="apple-touch-icon.png"> (180 by 180)
+    og:image https://ishanaryendu.github.io/images/og-card.png, og:image:width 1200, og:image:height 630, og:image:alt,
+    twitter:card summary_large_image -->
   <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css">
   <script>document.documentElement.classList.add("js")</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Ishan Aryendu",
+    "url": "https://ishanaryendu.github.io/",
+    "sameAs": [
+      "https://www.linkedin.com/in/ishanaryendu/",
+      "https://github.com/IshanAryendu",
+      "https://scholar.google.com/citations?user=uYOPCdAAAAAJ",
+      "https://orcid.org/0000-0003-4340-565X"
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -48,7 +68,7 @@
         <h1>Ishan <br>Aryendu</h1>
         <p class="tagline">Keeping drone teams connected and coordinated</p>
         <p class="intro">I&rsquo;m a PhD researcher at Stevens Institute of Technology working on drone-to-drone networking, multi-agent coordination and <span class="nowrap">on-device</span> machine learning. <span class="past">Previously on Meta&rsquo;s PyTorch compiler and edge teams.</span></p>
-        <p class="open">Defending March 2027 &middot; Available Spring 2027. Looking for roles in autonomous drone swarms, robotics and AI/ML.</p>
+        <p class="open">Defending March 2027 &middot; Available Spring 2027. <br>Looking for roles in autonomous drone swarms, robotics and AI/ML.</p>
         <div class="actions">
           <a class="button glass bright" href="#contact">Get in touch</a>
           <a class="button glass second" href="#publications">Read my papers</a>
@@ -494,7 +514,7 @@
       <section class="card glass about" id="about">
         <h2><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="6.5" r="3.5"/><path d="M3.5 17c.6-3.6 3.2-5.2 6.5-5.2s5.9 1.6 6.5 5.2"/></svg>About me</h2>
         <div class="row">
-          <img src="images/profile.jpg" width="490" height="490" loading="lazy" alt="Portrait of Ishan Aryendu">
+          <img src="images/profile.webp" width="490" height="490" loading="lazy" alt="Portrait of Ishan Aryendu">
           <div class="zsh">
             <p class="title" aria-hidden="true"><i></i><i></i><i></i><span>ishan &mdash; zsh</span></p>
             <p class="cmd" aria-hidden="true"><span class="sign">~ % </span><span class="keys">cat research.txt</span></p>
