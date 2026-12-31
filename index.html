@@ -32,13 +32,14 @@
       <a class="name" href="#home" aria-label="Ishan Aryendu"><span class="term" aria-hidden="true"><span class="typed">Ishan Aryendu</span><span class="cursor"></span></span></a>
       <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
       <nav id="nav" aria-label="Main">
-        <a href="#about">About</a>
-        <a href="#project">Project</a>
-        <a href="#research">Research</a>
+        <a href="#project">Projects</a>
         <a href="#experience">Experience</a>
+        <a href="#research">Research</a>
         <a href="#publications">Publications</a>
         <a href="#news">News</a>
+        <a href="#about">About</a>
         <a href="#contact">Contact</a>
+        <!-- TODO: the Resume (PDF) button goes here once there is a file -->
       </nav>
     </div>
   </header>
@@ -49,7 +50,7 @@
         <h1>Ishan <br>Aryendu</h1>
         <p class="tagline">Keeping drone teams connected and coordinated</p>
         <p class="intro">I&rsquo;m a PhD researcher at Stevens Institute of Technology working on drone-to-drone networking, multi-agent coordination and <span class="nowrap">on-device</span> machine learning. <span class="past">Previously on Meta&rsquo;s PyTorch compiler and edge teams.</span></p>
-        <p class="open">PhD expected March 2027. Looking for roles in autonomous drone swarms, robotics and AI/ML.</p>
+        <p class="open">Defending March 2027 &middot; Available Spring 2027. Looking for roles in autonomous drone swarms, robotics and AI/ML.</p>
         <div class="actions">
           <a class="button glass bright" href="#contact">Get in touch</a>
           <a class="button glass second" href="#publications">Read my papers</a>
@@ -62,25 +63,18 @@
     </section>
 
     <div class="cards">
-      <section class="card glass about" id="about">
-        <h2><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="6.5" r="3.5"/><path d="M3.5 17c.6-3.6 3.2-5.2 6.5-5.2s5.9 1.6 6.5 5.2"/></svg>About me</h2>
-        <div class="row">
-          <img src="images/profile.jpg" width="490" height="490" alt="Portrait of Ishan Aryendu">
-          <div class="zsh">
-            <p class="title" aria-hidden="true"><i></i><i></i><i></i><span>ishan &mdash; zsh</span></p>
-            <p class="cmd" aria-hidden="true"><span class="sign">~ % </span><span class="keys">cat research.txt</span></p>
-            <p class="out">A drone team is only as good as the links between its members. I study how drones keep those links while they move, how they share limited spectrum, and how machine learning can run on the devices they carry.</p>
-            <p class="cmd" aria-hidden="true"><span class="sign">~ % </span><span class="keys">cat software.txt</span></p>
-            <p class="out">I also build software. I spent two summers at Meta on the PyTorch compiler and edge teams, one at Amazon, and more than three years in enterprise software before graduate school.</p>
-            <p class="cmd" aria-hidden="true"><span class="sign">~ % </span><span class="keys">cat offline.txt</span></p>
-            <p class="out">Away from work, you can find me practicing yoga, meditating, travelling or eating pizza.</p>
-            <p class="cmd last" aria-hidden="true"><span class="sign">~ % </span><span class="keys"></span></p>
-          </div>
-        </div>
-      </section>
+      <aside class="featured glass" aria-label="Featured in">
+        <p>Featured in</p>
+        <ul>
+          <li><a href="https://www.techradar.com/pro/your-smartphone-could-get-its-signal-from-the-sky-thanks-to-an-amazing-drone-armada-that-complements-traditional-cell-towers" target="_blank" rel="noopener noreferrer">TechRadar Pro<span class="sr-only"> (opens in new tab)</span></a></li>
+          <li><a href="https://www.suasnews.com/2026/03/when-wireless-networks-falter-drones-can-provide-backup-connectivity-according-to-stevens-researchers/" target="_blank" rel="noopener noreferrer">sUAS News<span class="sr-only"> (opens in new tab)</span></a></li>
+          <li><a href="https://www.stevens.edu/news/when-wireless-networks-falter-drones-can-provide-backup-connectivity" target="_blank" rel="noopener noreferrer">Stevens<span class="sr-only"> (opens in new tab)</span></a></li>
+          <li><a href="https://tech.yahoo.com/science/articles/drone-swarms-could-boost-network-184000075.html" target="_blank" rel="noopener noreferrer">Yahoo Tech<span class="sr-only"> (opens in new tab)</span></a></li>
+        </ul>
+      </aside>
 
       <section class="card glass project" id="project">
-        <h2><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4.5" cy="4.5" r="2.5"/><circle cx="15.5" cy="4.5" r="2.5"/><circle cx="4.5" cy="15.5" r="2.5"/><circle cx="15.5" cy="15.5" r="2.5"/><path d="M6.3 6.3L8 8M13.7 6.3L12 8M6.3 13.7L8 12M13.7 13.7L12 12M8 8h4v4H8z"/></svg>Current project</h2>
+        <h2><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4.5" cy="4.5" r="2.5"/><circle cx="15.5" cy="4.5" r="2.5"/><circle cx="4.5" cy="15.5" r="2.5"/><circle cx="15.5" cy="15.5" r="2.5"/><path d="M6.3 6.3L8 8M13.7 6.3L12 8M6.3 13.7L8 12M13.7 13.7L12 12M8 8h4v4H8z"/></svg>Projects</h2>
         <div class="pair">
           <div>
             <h3>Leader-follower flight for drone teams</h3>
@@ -108,8 +102,101 @@
         </div>
       </section>
 
+      <section class="card glass" id="experience">
+        <h2><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v4.3l3 1.7"/></svg>Experience</h2>
+        <ol class="jobs">
+          <li data-start="2023-08" data-end="now">
+            <div class="main">
+              <div>
+                <h3>Stevens Institute of Technology</h3>
+                <p class="role">Research Assistant</p>
+              </div>
+              <ul class="points">
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><circle cx="12" cy="5" r="2.5"/><path d="M10.8 7.3L6.2 15.7M13.2 7.3l4.6 8.4"/></svg><span>Develop <mark>autonomous leader-follower flight</mark> for drone teams, tested in simulation and with real drones</span></li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7.5 18H14a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6.5"/></svg><span>Develop <b>reinforcement-learning simulations</b> for eVTOL communication networks, optimizing relay routing for signal quality, latency and data rate</span></li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h6"/></svg><span>Apply <b>Cournot and Stackelberg game-theoretic models</b> to spectrum allocation, wireless resource management and multi-agent coordination</span></li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Design <b>privacy-preserving human activity recognition</b> with fully homomorphic encryption and oblivious RAM</span></li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.4a3 3 0 0 1 0 5.2M17.5 14.2a5.5 5.5 0 0 1 3 4.8"/></svg><span><b>Mentor undergraduate students</b> in research methods and technical project development</span></li>
+              </ul>
+            </div>
+            <div class="dates">
+              <p class="when">Aug 2023 &ndash; Present</p>
+              <span class="span" aria-hidden="true"><i></i></span>
+              <p class="ends" aria-hidden="true"><span></span><span></span></p>
+            </div>
+          </li>
+          <li data-start="2026-06" data-end="2026-08">
+            <div class="main">
+              <div>
+                <h3>Meta</h3>
+                <p class="role">Software Developer Intern, PyTorch Compiler Team (Helion)</p>
+              </div>
+              <ul class="points">
+                <li><span class="num">10%</span> <span><b>less runtime</b> after I sped up LFBO search in the Helion autotuner, with identical kernel performance</span></li>
+                <li><span class="num">&gt;1.5&times;</span> <span><b>better LLM autotuner performance</b>, achieved in less than 15% of the original tuning time</span></li>
+              </ul>
+            </div>
+            <div class="dates">
+              <p class="when">Jun 2026 &ndash; Aug 2026</p>
+              <span class="span" aria-hidden="true"><i></i></span>
+              <p class="ends" aria-hidden="true"><span></span><span></span></p>
+            </div>
+          </li>
+          <li data-start="2025-05" data-end="2025-08">
+            <div class="main">
+              <div>
+                <h3>Meta</h3>
+                <p class="role">Software Developer Intern, PyTorch Edge Team (ExecuTorch)</p>
+              </div>
+              <ul class="points">
+                <li><span class="num">15%</span> <span><b>better personalization accuracy</b> from the on-device LoRA fine-tuning I prototyped for Llama 3.2 1B, which responded in under 200 ms on a Pixel 8</span></li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/></svg><span><b>Built an Android application</b> that deployed convolutional neural networks through ExecuTorch, with on-device fine-tuning for privacy and lower perceived latency</span></li>
+              </ul>
+            </div>
+            <div class="dates">
+              <p class="when">May 2025 &ndash; Aug 2025</p>
+              <span class="span" aria-hidden="true"><i></i></span>
+              <p class="ends" aria-hidden="true"><span></span><span></span></p>
+            </div>
+          </li>
+          <li data-start="2023-06" data-end="2023-08">
+            <div class="main">
+              <div>
+                <h3>Amazon</h3>
+                <p class="role">Software Developer Intern</p>
+              </div>
+              <ul class="points">
+                <li><span class="num">30%</span> <span><b>less rework</b> after I developed a JavaScript checklist for the code review portal</span></li>
+                <li><span class="num">25%</span> <span><b>better code quality metrics</b>, achieved with the same checklist</span></li>
+              </ul>
+            </div>
+            <div class="dates">
+              <p class="when">Jun 2023 &ndash; Aug 2023</p>
+              <span class="span" aria-hidden="true"><i></i></span>
+              <p class="ends" aria-hidden="true"><span></span><span></span></p>
+            </div>
+          </li>
+          <li data-start="2018-06" data-end="2021-12">
+            <div class="main">
+              <div>
+                <h3>Deloitte and Tata Consultancy Services</h3>
+                <p class="role">Analyst and System Engineer</p>
+              </div>
+              <ul class="points">
+                <li><span class="num">3+ yrs</span> <span><b>of enterprise integration work</b>, where I worked on a disaster recovery system and mentored four developers</span></li>
+              </ul>
+            </div>
+            <div class="dates">
+              <p class="when">Jun 2018 &ndash; Dec 2021</p>
+              <span class="span" aria-hidden="true"><i></i></span>
+              <p class="ends" aria-hidden="true"><span></span><span></span></p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
       <section class="card glass" id="research">
-        <h2><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 9h10M5 9V6.5M15 9V6.5M2 6h6M12 6h6M8 9l-2 5M12 9l2 5"/></svg>Research</h2>
+        <h2><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 9h10M5 9V6.5M15 9V6.5M2 6h6M12 6h6M8 9l-2 5M12 9l2 5"/></svg>Research and talks</h2>
         <div class="areas">
           <article>
             <img src="images/relay.webp" width="1200" height="667" loading="lazy" alt="Illustration: three drones pass the signal from a working cell tower to vehicles near a tower that is down.">
@@ -131,14 +218,14 @@
             </ul>
             <p class="label">I also work on compilers that make them faster, with tools such as</p>
             <ul class="tools"><li>PyTorch</li><li>ExecuTorch</li><li>Helion</li></ul>
-            <p class="proof">Published: <a href="https://doi.org/10.1109/ACCESS.2024.3444601" target="_blank" rel="noopener noreferrer">radiology diagnosis at the edge<span class="sr-only"> (opens in new tab)</span></a>. Presented at PyTorch Conference 2026: &ldquo;Retrieval-Augmented Autotuning: Navigating the Quality&ndash;Readiness Frontier with Historical Evidence.&rdquo;</p>
+            <p class="proof">Published: <a href="https://doi.org/10.1109/ACCESS.2024.3444601" target="_blank" rel="noopener noreferrer">radiology diagnosis at the edge<span class="sr-only"> (opens in new tab)</span></a>.</p>
           </article>
           <article>
             <img src="images/sensing.webp" width="1200" height="667" loading="lazy" alt="Illustration: four microphones pick up the sound of a drone. One drone has a clear radio path to a tower, and a building blocks the path of another.">
             <h3>Sensing the sky and the signal</h3>
             <p class="big">A drone team needs to know <mark>what is flying nearby</mark> and whether its links are about to fail.</p>
             <ul class="points">
-              <li><span class="num">94.1%</span> <span><b>detection accuracy</b> finding drones by sound, with 0.91 m average distance error</span></li>
+              <li><span class="num">94.1%</span> <span><b>detection accuracy</b> finding drones by sound, with 0.91&nbsp;m average distance error</span></li>
               <li><span class="num">94%</span> <span><b>accuracy</b> telling clear radio paths from blocked ones</span></li>
             </ul>
             <p class="label">With colleagues, I have worked on</p>
@@ -146,99 +233,21 @@
             <p class="proof">Co-author: <a href="https://doi.org/10.1109/MILCOM67113.2026.11819123" target="_blank" rel="noopener noreferrer">SkyTrace<span class="sr-only"> (opens in new tab)</span></a> (sound), <a href="https://doi.org/10.1109/TVT.2025.3631274" target="_blank" rel="noopener noreferrer">a clear-path classifier<span class="sr-only"> (opens in new tab)</span></a> and <a href="https://doi.org/10.1109/TWC.2023.3337058" target="_blank" rel="noopener noreferrer">5G jamming detection<span class="sr-only"> (opens in new tab)</span></a>.</p>
           </article>
         </div>
+        <div class="talk">
+          <ul class="tools"><li>Talk</li><li>PyTorch Conference 2026</li></ul>
+          <h3>Retrieval-Augmented Autotuning: Navigating the Quality&ndash;Readiness Frontier with Historical Evidence</h3>
+        </div>
       </section>
 
-      <section class="card glass" id="experience">
-        <h2><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v4.3l3 1.7"/></svg>Experience</h2>
-        <ol class="jobs">
-          <li>
-            <div class="main">
-              <div>
-                <h3>Stevens Institute of Technology</h3>
-                <p class="role">Research Assistant</p>
-              </div>
-              <ul class="points">
-                <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><circle cx="12" cy="5" r="2.5"/><path d="M10.8 7.3L6.2 15.7M13.2 7.3l4.6 8.4"/></svg><span>Develop <mark>autonomous leader-follower flight</mark> for drone teams, tested in simulation and with real drones</span></li>
-                <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7.5 18H14a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6.5"/></svg><span>Develop <b>reinforcement-learning simulations</b> for eVTOL communication networks, optimizing relay routing for signal quality, latency and data rate</span></li>
-                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h6"/></svg><span>Apply <b>Cournot and Stackelberg game-theoretic models</b> to spectrum allocation, wireless resource management and multi-agent coordination</span></li>
-                <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Design <b>privacy-preserving human activity recognition</b> with fully homomorphic encryption and oblivious RAM</span></li>
-                <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.4a3 3 0 0 1 0 5.2M17.5 14.2a5.5 5.5 0 0 1 3 4.8"/></svg><span><b>Mentor undergraduate students</b> in research methods and technical project development</span></li>
-              </ul>
-            </div>
-            <div class="dates">
-              <p class="when">Aug 2023 &ndash; Present</p>
-              <span class="span" aria-hidden="true"><i style="--a:62.0%;--b:0.0%"></i></span>
-              <p class="ends" aria-hidden="true"><span>2018</span><span>2026</span></p>
-            </div>
-          </li>
-          <li>
-            <div class="main">
-              <div>
-                <h3>Meta</h3>
-                <p class="role">Software Developer Intern, PyTorch Compiler Team (Helion)</p>
-              </div>
-              <ul class="points">
-                <li><span class="num">10%</span> <span><b>less runtime</b> for LFBO search in the Helion autotuner, with identical kernel performance</span></li>
-                <li><span class="num">&gt;1.5&times;</span> <span><b>better LLM autotuner performance</b>, using less than 15% of the original tuning time</span></li>
-              </ul>
-            </div>
-            <div class="dates">
-              <p class="when">Jun 2026 &ndash; Aug 2026</p>
-              <span class="span" aria-hidden="true"><i style="--a:93.5%;--b:3.7%"></i></span>
-              <p class="ends" aria-hidden="true"><span>2018</span><span>2026</span></p>
-            </div>
-          </li>
-          <li>
-            <div class="main">
-              <div>
-                <h3>Meta</h3>
-                <p class="role">Software Developer Intern, PyTorch Edge Team (ExecuTorch)</p>
-              </div>
-              <ul class="points">
-                <li><span class="num">15%</span> <span><b>better personalization accuracy</b> from a prototype of on-device LoRA fine-tuning for Llama 3.2 1B, with response time below 200 ms on a Pixel 8</span></li>
-                <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/></svg><span><b>Built an Android application</b> that deploys convolutional neural networks through ExecuTorch, with on-device fine-tuning for privacy and lower perceived latency</span></li>
-              </ul>
-            </div>
-            <div class="dates">
-              <p class="when">May 2025 &ndash; Aug 2025</p>
-              <span class="span" aria-hidden="true"><i style="--a:81.5%;--b:14.8%"></i></span>
-              <p class="ends" aria-hidden="true"><span>2018</span><span>2026</span></p>
-            </div>
-          </li>
-          <li>
-            <div class="main">
-              <div>
-                <h3>Amazon</h3>
-                <p class="role">Software Developer Intern</p>
-              </div>
-              <ul class="points">
-                <li><span class="num">30%</span> <span><b>less rework</b>, from a JavaScript checklist I developed for the code review portal</span></li>
-                <li><span class="num">25%</span> <span><b>better code quality metrics</b> from the same checklist</span></li>
-              </ul>
-            </div>
-            <div class="dates">
-              <p class="when">Jun 2023 &ndash; Aug 2023</p>
-              <span class="span" aria-hidden="true"><i style="--a:60.2%;--b:37.0%"></i></span>
-              <p class="ends" aria-hidden="true"><span>2018</span><span>2026</span></p>
-            </div>
-          </li>
-          <li>
-            <div class="main">
-              <div>
-                <h3>Deloitte and Tata Consultancy Services</h3>
-                <p class="role">Analyst and System Engineer</p>
-              </div>
-              <ul class="points">
-                <li><span class="num">3+ yrs</span> <span><b>of enterprise integration work</b>, including a disaster recovery system and mentoring four developers</span></li>
-              </ul>
-            </div>
-            <div class="dates">
-              <p class="when">Jun 2018 &ndash; Dec 2021</p>
-              <span class="span" aria-hidden="true"><i style="--a:4.6%;--b:55.6%"></i></span>
-              <p class="ends" aria-hidden="true"><span>2018</span><span>2026</span></p>
-            </div>
-          </li>
-        </ol>
+      <section class="card glass" id="skills">
+        <h2><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5.5L2.5 10 7 14.5M13 5.5l4.5 4.5-4.5 4.5"/></svg>Skills</h2>
+        <ul class="groups">
+              <li><h3>Robotics and radio</h3><ul class="tools"><li>ROS 2</li><li>PX4</li><li>Gazebo</li><li>Ray tracing</li><li>OpenAirInterface</li><li>USRP radios</li></ul></li>
+              <li><h3>Aerial networks</h3><ul class="tools"><li>Relay routing</li><li>Spectrum sharing</li><li>Reinforcement learning</li><li>Game theory</li></ul></li>
+              <li><h3>Machine learning</h3><ul class="tools"><li>PyTorch</li><li>ExecuTorch</li><li>Helion</li><li>Unsloth AI</li><li>NumPy</li><li>Pandas</li></ul></li>
+              <li><h3>Programming</h3><ul class="tools"><li>Python</li><li>C</li><li>Java</li><li>JavaScript</li><li>R</li><li>SQL</li><li>Docker</li><li>Git</li><li>Unix</li></ul></li>
+              <li><h3>Earlier work</h3><ul class="tools"><li>SAP</li><li>Relational databases</li></ul></li>
+            </ul>
       </section>
 
       <section class="card glass" id="publications">
@@ -293,7 +302,8 @@
           <span class="kind author">Co-author</span>
         </li>
         </ol>
-        <h3>All publications</h3>
+        <details>
+        <summary>Browse all 17 publications</summary>
         <div class="filters" role="group" aria-label="Filter publications" hidden>
           <button type="button" value="all" aria-pressed="true">All 17</button>
           <button type="button" value="aerial" aria-pressed="false">Drones and eVTOL 8</button>
@@ -440,6 +450,7 @@
           <span class="kind">Conference</span>
         </li>
         </ol>
+        </details>
       </section>
 
       <section class="card glass news" id="news">
@@ -482,23 +493,29 @@
         </details>
       </section>
 
+      <section class="card glass about" id="about">
+        <h2><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="6.5" r="3.5"/><path d="M3.5 17c.6-3.6 3.2-5.2 6.5-5.2s5.9 1.6 6.5 5.2"/></svg>About me</h2>
+        <div class="row">
+          <img src="images/profile.jpg" width="490" height="490" loading="lazy" alt="Portrait of Ishan Aryendu">
+          <div class="zsh">
+            <p class="title" aria-hidden="true"><i></i><i></i><i></i><span>ishan &mdash; zsh</span></p>
+            <p class="cmd" aria-hidden="true"><span class="sign">~ % </span><span class="keys">cat research.txt</span></p>
+            <p class="out">A drone team is only as good as the links between its members. I study how drones keep those links while they move, how they share limited spectrum, and how machine learning can run on the devices they carry.</p>
+            <p class="cmd" aria-hidden="true"><span class="sign">~ % </span><span class="keys">cat software.txt</span></p>
+            <p class="out">I also build software. I spent two summers at Meta on the PyTorch compiler and edge teams, one at Amazon, and more than three years in enterprise software before graduate school.</p>
+            <p class="cmd" aria-hidden="true"><span class="sign">~ % </span><span class="keys">cat offline.txt</span></p>
+            <p class="out">Away from work, you can find me practicing yoga, meditating, travelling or eating pizza.</p>
+            <p class="cmd last" aria-hidden="true"><span class="sign">~ % </span><span class="keys"></span></p>
+          </div>
+        </div>
+      </section>
+
       <section class="card half glass" id="education">
         <h2><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8l8-4 8 4-8 4zM5.5 10v4c2.5 2 6.5 2 9 0v-4"/></svg>Education</h2>
         <ul>
-              <li><h3>Stevens Institute of Technology</h3><span><mark>PhD in Systems Engineering</mark></span><ul class="tools"><li>Expected Mar 2027</li><li>GPA 3.95/4.0</li></ul></li>
+              <li><h3>Stevens Institute of Technology</h3><span><b>PhD in Systems Engineering</b></span><ul class="tools"><li>Expected Mar 2027</li><li>GPA 3.95/4.0</li></ul></li>
               <li><h3>Stevens Institute of Technology</h3><span><b>Master of Computer Science</b></span><ul class="tools"><li>Dec 2023</li><li>GPA 3.83/4.0</li></ul></li>
               <li><h3>College of Engineering and Technology, Bhubaneswar</h3><span><b>Bachelor&rsquo;s degree in Computer Science and Engineering</b></span><ul class="tools"><li>May 2018</li><li>CGPA 8.46/10</li></ul></li>
-            </ul>
-      </section>
-
-      <section class="card half glass" id="skills">
-        <h2><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5.5L2.5 10 7 14.5M13 5.5l4.5 4.5-4.5 4.5"/></svg>Skills</h2>
-        <ul>
-              <li><h3>Robotics and radio</h3><ul class="tools"><li>ROS 2</li><li>PX4</li><li>Gazebo</li><li>Ray tracing</li><li>OpenAirInterface</li><li>USRP radios</li></ul></li>
-              <li><h3>Aerial networks</h3><ul class="tools"><li>Relay routing</li><li>Spectrum sharing</li><li>Reinforcement learning</li><li>Game theory</li></ul></li>
-              <li><h3>Machine learning</h3><ul class="tools"><li>PyTorch</li><li>ExecuTorch</li><li>Helion</li><li>Unsloth AI</li><li>NumPy</li><li>Pandas</li></ul></li>
-              <li><h3>Programming</h3><ul class="tools"><li>Python</li><li>C</li><li>Java</li><li>JavaScript</li><li>R</li><li>SQL</li><li>Docker</li><li>Git</li><li>Unix</li></ul></li>
-              <li><h3>Earlier work</h3><ul class="tools"><li>SAP</li><li>Relational databases</li></ul></li>
             </ul>
       </section>
 

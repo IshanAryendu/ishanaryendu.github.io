@@ -20,24 +20,9 @@
     box.prepend(aura);
   }
 
-  /* Typing. The header types the name in a loop; hover pauses it. */
   const wait = (ms) => new Promise((done) => setTimeout(done, ms));
-  const repeat = async (first, turn) => {
-    await first();
-    for (;;) { while (still.matches || document.hidden) await wait(500); await turn(); }
-  };
 
-  const typed = $(".typed"), NAME = "Ishan Aryendu";
-  if (typed) repeat(() => wait(3000), async () => {
-    const box = $(".name");
-    while (box.matches(":hover, :focus-visible")) await wait(200);
-    while (typed.textContent) { typed.textContent = typed.textContent.slice(0, -1); await wait(45); }
-    await wait(600);
-    for (const letter of NAME) { typed.textContent += letter; await wait(70 + Math.random() * 90); }
-    await wait(6000);
-  });
-
-  /* About me is a zsh session: each command is typed letter by letter, then its text prints at once. The text stays in the
+  /* About me is a zsh session that runs once: each command is typed letter by letter, then its text prints at once. The text stays in the
      page the whole time and is only transparent until its turn, so the card never changes size. */
   const zsh = $(".zsh");
   if (zsh) {
@@ -52,14 +37,14 @@
     let inView = false;
     new IntersectionObserver(([e]) => { inView = e.isIntersecting; }, { rootMargin: "0px 0px -25% 0px" }).observe(zsh);
     const seenNow = async () => { while (!inView || document.hidden) await wait(150); };
-    if (still.matches) { fill(1e4); focusOn(parts[parts.length - 1]); } else fill(0);
-    still.addEventListener("change", () => { if (still.matches) { fill(1e4); focusOn(parts[parts.length - 1]); } });
-    repeat(seenNow, async () => {
+    const finish = () => { fill(1e4); focusOn(parts[parts.length - 1]); };
+    const run = async () => {
       fill(0); focusOn(parts[0]);
+      await seenNow();
       await wait(700);
       for (const p of parts) {
-        if (still.matches) return;
         await seenNow();
+        if (still.matches) return;
         if (p.slow) {
           focusOn(p); p.sign.classList.remove("rest");
           await wait(450);
@@ -67,10 +52,24 @@
           await wait(350);
         } else { p.show(1e4); focusOn(null); await wait(1100); } // output prints at once, then the next prompt
       }
-      await wait(25000);
-      while (zsh.matches(":hover") || !getSelection().isCollapsed) await wait(500); // someone is reading
-      await seenNow();
-    });
+    };
+    still.addEventListener("change", () => { if (still.matches) finish(); });
+    if (still.matches) finish(); else run();
+  }
+
+  /* Experience: every bar shares one scale, from January of the first year to the end of this month */
+  const month = (text) => { const [y, m] = text.split("-").map(Number); return y * 12 + m - 1; };
+  const jobs = [...document.querySelectorAll(".jobs > li[data-start]")];
+  if (jobs.length) {
+    const today = new Date(), end = today.getFullYear() * 12 + today.getMonth() + 1;
+    const from = Math.floor(Math.min(...jobs.map((li) => month(li.dataset.start))) / 12) * 12;
+    const share = (months) => `${Math.max(0, months / (end - from) * 100).toFixed(1)}%`;
+    for (const li of jobs) {
+      const bar = li.querySelector(".span i"), ends = li.querySelectorAll(".ends span"), last = li.dataset.end === "now" ? end : month(li.dataset.end) + 1;
+      bar?.style.setProperty("--a", share(month(li.dataset.start) - from));
+      bar?.style.setProperty("--b", share(end - last));
+      if (ends.length === 2) { ends[0].textContent = from / 12; ends[1].textContent = today.getFullYear(); }
+    }
   }
 
   /* Navigation */
@@ -85,7 +84,8 @@
   const links = new Map([...nav.querySelectorAll("a")].map((a) => [a.hash.slice(1), a]));
   const marked = [...document.querySelectorAll("main section[id]")].filter((x) => links.has(x.id));
   const spy = () => {
-    const now = marked.filter((x) => x.getBoundingClientRect().top < innerHeight * 0.45).pop();
+    const atBottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 20;
+    const now = atBottom ? marked[marked.length - 1] : marked.filter((x) => x.getBoundingClientRect().top < innerHeight * 0.45).pop();
     links.forEach((a, id) => { if (now && id === now.id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
   };
 
@@ -178,8 +178,8 @@
     svg.replaceChildren();
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     const text = $(".actions");
-    const top = side ? H * 0.16 : small ? Math.min(text ? text.offsetTop + text.offsetHeight + 24 : H * 0.3, ground - 140) : H * 0.1;
-    const tall = (px) => Math.min(px, (ground - top) * 0.62);
+    const top = side ? H * 0.16 : small ? Math.min(text ? text.offsetTop + text.offsetHeight + 24 : H * 0.3, ground - 84) : H * 0.1;
+    const tall = (px) => Math.min(px, Math.max(84, (ground - top) * 0.62));
     const Y = (f) => top + f * (ground - top);
 
     skyline("far-city", 71, "#ffffff1f", 60, small ? 100 : 210, 62, false);
