@@ -84,13 +84,26 @@
         <div class="pair">
           <div>
             <h3>Leader-follower flight for drone teams</h3>
-            <p class="big">I&rsquo;m developing autonomous formation flight, where one pilot leads several drones. The goal is a formation that stays connected when links degrade, and that can hand the lead to another drone if the first one is lost.</p>
-            <p>I test with software in the loop, using ROS 2, PX4 and Gazebo, and with real drones.</p>
+            <p class="big">I&rsquo;m developing autonomous formation flight, where <mark>one pilot leads several drones</mark>.</p>
+            <p class="label">The goal is a formation that</p>
+            <ul class="points">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><circle cx="12" cy="5" r="2.5"/><path d="M10.8 7.3L6.2 15.7M13.2 7.3l4.6 8.4M7.6 18h8.8"/></svg><span><b>stays connected</b> when links degrade</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg><span><b>can hand over the lead</b> to another drone if the first one is lost</span></li>
+            </ul>
+            <p class="label">I test with software in the loop and real drones</p>
+            <ul class="tools"><li>ROS 2</li><li>PX4</li><li>Gazebo</li></ul>
           </div>
           <div>
             <h3>Open code: 5G sidelink between machines</h3>
-            <p>Sidelink lets radios talk directly to each other, with no cell tower. I published a fork of OpenAirInterface that sends live video from a Jetson Orin Nano to a PC over 5G sidelink, using two USRP B210 radios on the bench. It adapts the video quality to the link by itself.</p>
-            <p><a href="https://github.com/IshanAryendu/openairinterface5g/tree/sl-release-1.0-jetson-video/sidelink-poc" target="_blank" rel="noopener">See the code and results on GitHub</a></p>
+            <p class="big">I published a fork of OpenAirInterface that sends <mark>live video with no cell tower</mark>.</p>
+            <p class="label">Radios talk directly to each other over 5G sidelink</p>
+            <div class="flow"><span>Jetson Orin Nano</span><i><em>Live video</em></i><span>PC</span></div>
+            <ul class="points">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19v-4M9.3 19v-7M14.7 19V9M20 19V5"/></svg><span><b>Adapts the video quality</b> to the link by itself</span></li>
+            </ul>
+            <p class="label">Tested on the bench with</p>
+            <ul class="tools"><li>Two USRP B210 radios</li></ul>
+            <a class="button glass" href="https://github.com/IshanAryendu/openairinterface5g/tree/sl-release-1.0-jetson-video/sidelink-poc" target="_blank" rel="noopener">Code and results on GitHub</a>
           </div>
         </div>
       </section>
