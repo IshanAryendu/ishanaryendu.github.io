@@ -80,7 +80,7 @@
     if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menu.focus(); }
   });
   document.addEventListener("pointerdown", (e) => { if (nav.classList.contains("open") && !e.target.closest(".bar")) setMenu(false); });
-  const links = new Map([...nav.querySelectorAll("a")].map((a) => [a.hash.slice(1), a]));
+  const links = new Map([...nav.querySelectorAll('a[href^="#"]')].map((a) => [a.hash.slice(1), a]));
   const marked = [...document.querySelectorAll("main section[id]")].filter((x) => links.has(x.id));
   const spy = () => {
     const atBottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 20;
