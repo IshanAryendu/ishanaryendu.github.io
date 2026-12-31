@@ -154,7 +154,7 @@
   addEventListener("afterprint", () => { folded.forEach((d) => { d.open = false; }); folded = []; });
 
   /* Opening scene: drones carry the signal when the near tower is down. */
-  const sky = $(".sky"), svg = $("#scene"), note = $("#scene-text"), caption = $(".scene-note");
+  const sky = $(".sky"), svg = $("#scene"), note = $("#scene-text");
   const el = (parent, tag, attrs) => {
     const n = document.createElementNS(NS, tag);
     for (const k in attrs) n.setAttribute(k, attrs[k]);
@@ -205,7 +205,7 @@
     power.type = "button"; power.className = "tower fresh";
     power.innerHTML = '<span class="power"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v6.5M6 5.6a6 6 0 1 0 8 0"/></svg></span><span class="state"></span>';
     farSign.className = "tower far"; farSign.innerHTML = '<span class="lamp"></span>Tower in range';
-    $(".hero").insertBefore(power, caption); $(".hero").insertBefore(farSign, caption);
+    $(".hero").insertBefore(power, note); $(".hero").insertBefore(farSign, note);
   }
   const at = (node, x, y) => { node.style.left = `${x}px`; node.style.top = `${y - node.offsetHeight / 2}px`; };
   const placeSigns = () => {
@@ -219,10 +219,9 @@
     const w = power.offsetWidth, tall = power.offsetHeight;
     let x = Math.max(edge, Math.min(near.x - w / 2, room - w)), y = near.y - 44;
     if (phone) y = ground - (ground - near.y) * 0.52; // on a phone it sits on the mast, clear of the drones
-    const crowded = phone && y - tall / 2 < actions.offsetTop + actions.offsetHeight; // the smallest phones have no free sky, so it moves next to the caption
-    caption.classList.toggle("crowded", crowded);
+    const crowded = phone && y - tall / 2 < actions.offsetTop + actions.offsetHeight; // the smallest phones have no free sky, so it moves below the road
     power.classList.toggle("crowded", crowded);
-    if (crowded) { x = caption.offsetLeft; y = caption.offsetTop + caption.offsetHeight / 2; }
+    if (crowded) { x = actions.offsetLeft; y = $(".hero").offsetHeight - 42; }
     at(power, x, y);
     power.style.setProperty("--mast-x", `${near.x - x}px`); power.style.setProperty("--mast-h", `${crowded ? 0 : ground - y - tall / 2}px`);
   };
@@ -246,7 +245,7 @@
     let ripples = "";
     for (let i = 0; i < W / 26; i++) {
       const x = wave() * W, y = ground + 8 + wave() * (H - ground - 14), w = 10 + wave() * 46;
-      if (x + w < W / 2 - 240 || x > W / 2 + 240) ripples += `M${x.toFixed(0)} ${y.toFixed(0)}h${w.toFixed(0)}`; // clear behind the caption
+      ripples += `M${x.toFixed(0)} ${y.toFixed(0)}h${w.toFixed(0)}`;
     }
     el(svg, "path", { d: ripples, stroke: "#ffb052", "stroke-width": 1.5, "stroke-linecap": "round", opacity: 0.45 });
     air = el(svg, "g", {});
@@ -255,8 +254,8 @@
   const build = () => {
     if (!svg) return;
     W = sky.clientWidth; H = sky.clientHeight;
-    const small = innerWidth <= 900, side = beside.matches, panel = caption?.offsetHeight ?? 0;
-    ground = Math.min(H, innerHeight) - panel - (innerWidth <= 640 ? 44 : 70);
+    const small = innerWidth <= 900, side = beside.matches;
+    ground = Math.min(H, innerHeight) - (innerWidth <= 640 ? 68 : 80);
     svg.replaceChildren();
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     const text = $(".actions");
@@ -307,10 +306,7 @@
       power.lastChild.textContent = words;
       power.setAttribute("aria-label", `${words}. ${towerUp ? "Take it down" : "Bring it back up"}`);
     }
-    const about = innerWidth > 1024 ? " This is an illustration of my research." : "";
-    if (note) note.textContent = innerWidth < 360 ? (towerUp ? "The tower carries the signal." : "Drones relay the signal.") : innerWidth <= 640
-      ? (towerUp ? "The tower carries the signal. Drones stand by." : "The tower is down, so drones relay the signal.")
-      : (towerUp ? "The tower carries the signal and drones stand by. Press the tower to take it down." : "The tower is down, so drones relay the signal. Press the tower to bring it back.") + about;
+    if (note) note.textContent = `${towerUp ? "The tower is up and carries the signal." : "The tower is down, so drones relay the signal."} This is an illustration of my research.`;
     placeSigns();
   };
 
@@ -384,12 +380,11 @@
     showState();
     if (still.matches) draw(0);
   });
-  if (caption) caption.hidden = !svg;
   const dot = random(23), stars = $(".stars");
   for (let i = 0; i < 90; i++) el(stars, "circle", { cx: `${dot() * 100}%`, cy: `${dot() * 100}%`, r: 0.5 + dot() * 1, fill: "#dcebf8", opacity: 0.3 + dot() * 0.6 });
   build();
   let seen = "";
-  new ResizeObserver(() => { // the sky only: a caption that wraps to a second line must not move the drones
+  new ResizeObserver(() => { 
     const now = [sky.clientWidth, sky.clientHeight].join();
     if (now !== seen) { seen = now; build(); }
   }).observe(sky);

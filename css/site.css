@@ -150,10 +150,6 @@ button.button { border: 0; color: #fff; cursor: pointer; }
 .aura { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; filter: drop-shadow(0 0 3px #f5a326) drop-shadow(0 0 9px #db3279); }
 .aura rect { stroke-dashoffset: calc(var(--len) - 20px); x: 1px; y: 1px; width: calc(100% - 2px); height: calc(100% - 2px); fill: none; stroke-width: 2.5; stroke-dasharray: var(--len) calc(100px - var(--len)); animation: orbit 7s linear infinite; }
 @keyframes orbit { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: calc(var(--len) - 100px); } }
-.scene-note { position: absolute; pointer-events: none; bottom: 20px; left: var(--side); right: var(--side); display: grid; justify-items: center; gap: 6px; text-align: center; font-size: 0.9375rem; line-height: 1.4; }
-.scene-note.crowded { padding-left: 52px; min-height: 44px; align-items: center; }
-.scene-note[hidden] { display: none; }
-#scene-text { padding: 2px clamp(6px, 2vw, 14px); border-radius: var(--r-pill); background: #1d183880; }
 /* the nearest tower's own power button. It is fixed like the sky, so it stays on its tower, and the cards slide over it */
 .tower { position: fixed; display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 17px 0 6px; border: 0; border-radius: var(--r-pill); color: #fff; background: var(--tag); box-shadow: inset 0 0 0 1px #ffffff66, 0 8px 18px -4px #120e2ab3; font: 650 1rem var(--text); white-space: nowrap; cursor: pointer; transition: scale .2s; -webkit-tap-highlight-color: transparent; }
 .tower.far { padding: 0 17px; cursor: default; pointer-events: none; } .tower.far[hidden] { display: none; }
@@ -381,7 +377,7 @@ main:focus { box-shadow: none; }
   .glass { background: var(--solid); backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
 @media print {
-  .top, .sky, .scene-note, .tower, .filters, .contact { display: none; }
+  .top, .sky, .tower, .filters, .contact { display: none; }
   :root { --ink: #000; --soft: #333; --green: #000; }
   details::details-content { content-visibility: visible; }
   .card > h2 { color: #000; text-shadow: none; } .card > h2 svg { background: none; box-shadow: none; color: #000; } .card > h2::after { display: none; } .card .button, .flow { display: none; } .card mark { color: #000; text-shadow: none; animation: none; } .points svg, .points .num { background: none; border: 1px solid #999; color: #000; }
