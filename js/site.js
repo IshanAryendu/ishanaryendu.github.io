@@ -5,8 +5,8 @@
 
   /* Email: the address is joined on click, so it is never shown on the page */
   const email = $("#email");
-  email.hidden = false;
-  email.addEventListener("click", () => { location.href = "mailto:" + ["ishanaryendu47", "gmail.com"].join("@"); });
+  if (email) email.hidden = false;
+  email?.addEventListener("click", () => { location.href = "mailto:" + ["ishanaryendu47", "gmail.com"].join("@"); });
 
   /* The light that travels around every glass button; the white ones pulse instead (css) */
   for (const box of document.querySelectorAll(".button:not(.bright), .switch, .menu, .filters")) {
@@ -28,7 +28,7 @@
   };
 
   const typed = $(".typed"), NAME = "Ishan Aryendu";
-  repeat(() => wait(3000), async () => {
+  if (typed) repeat(() => wait(3000), async () => {
     const box = $(".name");
     while (box.matches(":hover, :focus-visible")) await wait(200);
     while (typed.textContent) { typed.textContent = typed.textContent.slice(0, -1); await wait(45); }
@@ -40,36 +40,38 @@
   /* About me is a zsh session: each command is typed letter by letter, then its text prints at once. The text stays in the
      page the whole time and is only transparent until its turn, so the card never changes size. */
   const zsh = $(".zsh");
-  const parts = [...zsh.querySelectorAll(".keys, .out")].map((node) => {
-    const text = node.textContent, shown = document.createElement("span"), rest = document.createElement("span");
-    rest.className = "rest"; node.replaceChildren(shown, rest);
-    const show = (n) => { shown.textContent = text.slice(0, n); rest.textContent = text.slice(n); };
-    return { node, text, show, slow: node.matches(".keys"), sign: node.matches(".keys") ? node.previousElementSibling : null };
-  });
-  const fill = (n) => parts.forEach((p) => { p.show(n); p.sign?.classList.toggle("rest", !n && p !== parts[0]); });
-  const focusOn = (p) => parts.forEach((x) => x.node.classList.toggle("at", x === p));
-  let inView = false;
-  new IntersectionObserver(([e]) => { inView = e.isIntersecting; }, { rootMargin: "0px 0px -25% 0px" }).observe(zsh);
-  const seenNow = async () => { while (!inView || document.hidden) await wait(150); };
-  if (still.matches) { fill(1e4); focusOn(parts[parts.length - 1]); } else fill(0);
-  still.addEventListener("change", () => { if (still.matches) { fill(1e4); focusOn(parts[parts.length - 1]); } });
-  repeat(seenNow, async () => {
-    fill(0); focusOn(parts[0]);
-    await wait(700);
-    for (const p of parts) {
-      if (still.matches) return;
+  if (zsh) {
+    const parts = [...zsh.querySelectorAll(".keys, .out")].map((node) => {
+      const text = node.textContent, shown = document.createElement("span"), rest = document.createElement("span");
+      rest.className = "rest"; node.replaceChildren(shown, rest);
+      const show = (n) => { shown.textContent = text.slice(0, n); rest.textContent = text.slice(n); };
+      return { node, text, show, slow: node.matches(".keys"), sign: node.matches(".keys") ? node.previousElementSibling : null };
+    });
+    const fill = (n) => parts.forEach((p) => { p.show(n); p.sign?.classList.toggle("rest", !n && p !== parts[0]); });
+    const focusOn = (p) => parts.forEach((x) => x.node.classList.toggle("at", x === p));
+    let inView = false;
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; }, { rootMargin: "0px 0px -25% 0px" }).observe(zsh);
+    const seenNow = async () => { while (!inView || document.hidden) await wait(150); };
+    if (still.matches) { fill(1e4); focusOn(parts[parts.length - 1]); } else fill(0);
+    still.addEventListener("change", () => { if (still.matches) { fill(1e4); focusOn(parts[parts.length - 1]); } });
+    repeat(seenNow, async () => {
+      fill(0); focusOn(parts[0]);
+      await wait(700);
+      for (const p of parts) {
+        if (still.matches) return;
+        await seenNow();
+        if (p.slow) {
+          focusOn(p); p.sign.classList.remove("rest");
+          await wait(450);
+          for (let n = 1; n <= p.text.length && !still.matches; n++) { await seenNow(); p.show(n); await wait(60 + Math.random() * 80); }
+          await wait(350);
+        } else { p.show(1e4); focusOn(null); await wait(1100); } // output prints at once, then the next prompt
+      }
+      await wait(25000);
+      while (zsh.matches(":hover") || !getSelection().isCollapsed) await wait(500); // someone is reading
       await seenNow();
-      if (p.slow) {
-        focusOn(p); p.sign.classList.remove("rest");
-        await wait(450);
-        for (let n = 1; n <= p.text.length && !still.matches; n++) { await seenNow(); p.show(n); await wait(60 + Math.random() * 80); }
-        await wait(350);
-      } else { p.show(1e4); focusOn(null); await wait(1100); } // output prints at once, then the next prompt
-    }
-    await wait(25000);
-    while (zsh.matches(":hover") || !getSelection().isCollapsed) await wait(500); // someone is reading
-    await seenNow();
-  });
+    });
+  }
 
   /* Navigation */
   const nav = $(".top nav"), menu = $(".menu");
@@ -79,6 +81,7 @@
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menu.focus(); }
   });
+  document.addEventListener("pointerdown", (e) => { if (nav.classList.contains("open") && !e.target.closest(".bar")) setMenu(false); });
   const links = new Map([...nav.querySelectorAll("a")].map((a) => [a.hash.slice(1), a]));
   const marked = [...document.querySelectorAll("main section[id]")].filter((x) => links.has(x.id));
   const spy = () => {
@@ -88,16 +91,24 @@
 
   /* Publication filter */
   const filters = $(".filters");
-  filters.hidden = false;
-  filters.addEventListener("click", (e) => {
+  if (filters) filters.hidden = false;
+  filters?.addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (!b) return;
     filters.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
-    document.querySelectorAll(".list:not(.picks) > li").forEach((li) => { li.hidden = b.value !== "all" && (b.value === "aerial" ? !("aerial" in li.dataset) : li.dataset.kind !== b.value); });
+    const papers = [...document.querySelectorAll(".list:not(.picks) > li")];
+    papers.forEach((li) => { li.hidden = b.value !== "all" && (b.value === "aerial" ? !("aerial" in li.dataset) : li.dataset.kind !== b.value); });
+    const status = $("#pub-status");
+    if (status) status.textContent = `Showing ${papers.filter((li) => !li.hidden).length} of ${papers.length} publications`;
   });
 
+  /* Print: folded lists open for the paper copy, then go back to how they were */
+  let folded = [];
+  addEventListener("beforeprint", () => { folded = [...document.querySelectorAll("details:not([open])")]; folded.forEach((d) => { d.open = true; }); });
+  addEventListener("afterprint", () => { folded.forEach((d) => { d.open = false; }); folded = []; });
+
   /* Opening scene: drones carry the signal when the near tower is down. */
-  const hero = $(".hero"), sky = $(".sky"), svg = $("#scene"), toggle = $(".switch"), note = $("#scene-text");
+  const sky = $(".sky"), svg = $("#scene"), toggle = $(".switch"), note = $("#scene-text"), caption = $(".scene-note");
   const el = (parent, tag, attrs) => {
     const n = document.createElementNS(NS, tag);
     for (const k in attrs) n.setAttribute(k, attrs[k]);
@@ -160,13 +171,14 @@
 
   const beside = matchMedia("(min-width: 641px) and (max-width: 900px) and (max-height: 740px)"); // small and wide: drones go right of the text
   const build = () => {
+    if (!svg) return;
     W = sky.clientWidth; H = sky.clientHeight;
-    const small = innerWidth <= 900, side = beside.matches, panel = $(".scene-note").offsetHeight;
+    const small = innerWidth <= 900, side = beside.matches, panel = caption?.offsetHeight ?? 0;
     ground = Math.min(H, innerHeight) - panel - 44;
     svg.replaceChildren();
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     const text = $(".actions");
-    const top = side ? H * 0.16 : small ? Math.min(text.offsetTop + text.offsetHeight + 24, ground - 140) : H * 0.1;
+    const top = side ? H * 0.16 : small ? Math.min(text ? text.offsetTop + text.offsetHeight + 24 : H * 0.3, ground - 140) : H * 0.1;
     const tall = (px) => Math.min(px, (ground - top) * 0.62);
     const Y = (f) => top + f * (ground - top);
 
@@ -227,8 +239,8 @@
     nearG.setAttribute("opacity", towerUp ? 1 : 0.45);
     nearWaves.setAttribute("opacity", towerUp ? 1 : 0);
     near.t(innerWidth <= 640 ? "" : towerUp ? "Tower working" : "Tower down", towerUp);
-    toggle.setAttribute("aria-checked", towerUp);
-    note.textContent = towerUp
+    toggle?.setAttribute("aria-checked", towerUp);
+    if (note) note.textContent = towerUp
       ? "The tower carries the signal. Drones stand by."
       : innerWidth <= 640 ? "The tower is down, so drones relay the signal." : "The tower is down, so drones relay the signal. This is an illustration of my research.";
   };
@@ -255,6 +267,7 @@
   };
 
   const draw = (now) => {
+    if (!svg) return;
     if (world) { world.draw(now, { towerUp, live, still: still.matches, scroll: Math.min(1, scrollY / innerHeight) }); return; }
     const s = now / 1000, move = !still.matches;
     drones.forEach((d) => {
@@ -286,31 +299,32 @@
   const loop = (now) => { draw(now); frame = still.matches ? 0 : requestAnimationFrame(loop); };
   const start = () => { if (!frame && !still.matches) frame = requestAnimationFrame(loop); };
   const stop = () => { cancelAnimationFrame(frame); frame = 0; };
-  toggle.addEventListener("click", () => {
+  toggle?.addEventListener("click", () => {
     towerUp = !towerUp;
     showState();
     if (still.matches) draw(0);
   });
-  $(".scene-note").hidden = false;
+  if (caption) caption.hidden = !svg;
   const dot = random(23), stars = $(".stars");
   for (let i = 0; i < 90; i++) el(stars, "circle", { cx: `${dot() * 100}%`, cy: `${dot() * 100}%`, r: 0.5 + dot() * 1, fill: "#dcebf8", opacity: 0.3 + dot() * 0.6 });
   build();
   let seen = "";
   const size = new ResizeObserver(() => {
-    const now = [sky.clientWidth, sky.clientHeight, $(".scene-note").offsetHeight].join();
+    const now = [sky.clientWidth, sky.clientHeight, caption?.offsetHeight].join();
     if (now !== seen) { seen = now; build(); }
   });
   size.observe(sky);
-  size.observe($(".scene-note"));
+  if (caption) size.observe(caption);
 
   const flat = () => { world = null; svg.classList.remove("labels"); build(); };
-  import("./scene3d.js").then(({ create }) => {
+  if (svg) import("./scene3d.js").then(({ create }) => {
     world = create({ sky, before: svg });
     world.canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); world?.canvas.remove(); flat(); });
     const recolor = () => { if (world) { world.theme(); draw(performance.now()); } };
     matchMedia("(prefers-color-scheme: dark)").addEventListener("change", recolor);
     new MutationObserver(recolor).observe(document.documentElement, { attributeFilter: ["data-theme"] });
     build();
+    svg.classList.add("labels"); // the 3D city is drawn, so only the name tags stay in the flat one
   }).catch(flat);
 
   /* Bends what shows through the edge of a glass surface. Only Chromium can use an
@@ -348,7 +362,7 @@
     };
     const lenses = new Map([[$(".bar"), ["lens-nav", 9, 70]], [toggle, ["lens-scene", 1.5, 40]]]);
     const fit = new ResizeObserver((entries) => entries.forEach((e) => lens(e.target, ...lenses.get(e.target))));
-    lenses.forEach((_, node) => fit.observe(node));
+    lenses.forEach((_, node) => node && fit.observe(node));
   }
   addEventListener("scroll", onScroll, { passive: true });
   still.addEventListener("change", onScroll);
