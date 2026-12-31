@@ -23,6 +23,52 @@
     links.forEach((a, id) => { if (now && id === now.id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
   };
 
+  /* The name in the header runs as a zsh session. Screen readers get the plain name,
+     and it stands still for visitors who prefer reduced motion. */
+  const term = $(".name");
+  const session = [
+    ["whoami", "Ishan Aryendu", 4200],
+    ["ls skills", "pytorch ros2 px4", 2400],
+    ["python swarm.py", "drones linked", 2400],
+    ["git push", "main -> main", 2400],
+  ];
+  const span = (cls, text = "") => { const n = document.createElement("span"); n.className = cls; n.textContent = text; return n; };
+  const host = span("host", "ishan@mac "), prompt = span("prompt", "~ % "), typed = span("typed"), caret = span("caret idle");
+  term.setAttribute("aria-label", term.textContent);
+  term.classList.add("term");
+  term.replaceChildren(host, prompt, typed, caret);
+  let run = 0;
+  const rest = (id, ms) => new Promise((done) => {
+    const wait = () => {
+      if (id !== run) return; // a newer run took over
+      if (document.hidden || term.matches(":hover, :focus-visible")) setTimeout(wait, 300); else done();
+    };
+    setTimeout(wait, ms);
+  });
+  const show = (cls, text, withPrompt) => { host.hidden = prompt.hidden = !withPrompt; typed.className = cls; typed.textContent = text; };
+  const type = async () => {
+    const id = ++run;
+    caret.hidden = still.matches;
+    if (still.matches) { show("out", session[0][1], false); return; }
+    for (let i = 0; ; i = (i + 1) % session.length) {
+      const [command, output, hold] = session[i];
+      show("typed", "", true);
+      caret.className = "caret idle";
+      await rest(id, 600);
+      caret.className = "caret";
+      for (let n = 1; n <= command.length; n++) {
+        show(n === command.length ? "ran" : "typed", command.slice(0, n), true); // zsh colors a command once it is valid
+        await rest(id, 65 + Math.random() * 80);
+      }
+      await rest(id, 450);
+      show("out", output, false);
+      caret.className = "caret idle";
+      await rest(id, hold);
+    }
+  };
+  still.addEventListener("change", type);
+  type();
+
   /* Publication filter */
   const filters = $(".filters");
   filters.hidden = false;
