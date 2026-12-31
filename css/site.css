@@ -45,7 +45,11 @@ a:hover { text-decoration-thickness: 2px; }
   radial-gradient(26% 14% at 50% 78%, #ffffff29, transparent); opacity: .85; }
 .sky:not(.live) .clouds { animation-play-state: paused; }
 @keyframes drift { to { transform: translateX(9%); } }
-#scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+#scene, .world { position: absolute; inset: 0; width: 100%; height: 100%; }
+#scene.labels > :not(text) { display: none; }
+#scene.labels text { font-weight: 600; paint-order: stroke; stroke: light-dark(#1f3156b3, #152139cc); stroke-width: 4px; stroke-linejoin: round; }
+.world { opacity: 0; transition: opacity .9s; }
+.world.on { opacity: 1; }
 
 /* glass: a tinted body, a rim that catches light at two corners, a soft shadow */
 .glass {

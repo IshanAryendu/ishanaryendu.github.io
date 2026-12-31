@@ -73,6 +73,7 @@
     parent.append(n);
     return n;
   };
+  let world = null; // the 3D version, once it has loaded; the flat drawing is the fallback
   let towerUp = false, live = 1, air, W = 0, H = 0, ground = 0, near, far, phones = [], drones = [], links2 = [], packets = [], nearG, nearWaves, frame = 0;
 
   const random = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -168,10 +169,12 @@
     });
     drones.W = W;
     packets = phones.map((_, i) => ({ t: i * 0.19, c: el(air, "circle", { r: 4.5, fill: "#fff" }) }));
+    world?.layout(plan());
     showState();
     onScroll();
     draw(performance.now());
   };
+  const plan = () => ({ W, H, ground, small: innerWidth <= 900, near, far, phones, drones });
 
   const showState = () => {
     nearG.setAttribute("opacity", towerUp ? 1 : 0.45);
@@ -190,7 +193,7 @@
     live = Math.max(0, Math.min(1, Math.max(1.35 - scrollY / (innerHeight * 0.55), 1.2 - end / (innerHeight * 0.4))));
     air?.setAttribute("opacity", live.toFixed(2));
     sky.classList.toggle("live", live > 0);
-    if (live > 0) start(); else stop();
+    if (live > 0) start(); else if (frame) { stop(); draw(performance.now()); } // the last frame clears the drones
   };
 
   const pathOf = (pts) => "M" + pts.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join("L");
@@ -205,6 +208,7 @@
   };
 
   const draw = (now) => {
+    if (world) { world.draw(now, { towerUp, live, still: still.matches, scroll: Math.min(1, scrollY / innerHeight) }); return; }
     const s = now / 1000, move = !still.matches;
     drones.forEach((d) => {
       const drift = towerUp ? 6 : 1;
@@ -253,6 +257,16 @@
   });
   size.observe(sky);
   size.observe($(".scene-note"));
+
+  const flat = () => { world = null; svg.classList.remove("labels"); build(); };
+  import("./scene3d.js").then(({ create }) => {
+    world = create({ sky, before: svg });
+    world.canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); world?.canvas.remove(); flat(); });
+    const recolor = () => { if (world) { world.theme(); draw(performance.now()); } };
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", recolor);
+    new MutationObserver(recolor).observe(document.documentElement, { attributeFilter: ["data-theme"] });
+    build();
+  }).catch(flat);
 
   /* Bends what shows through the edge of a glass surface. Only Chromium can use an
      SVG filter as a backdrop; other browsers keep the plain blur from the stylesheet. */
