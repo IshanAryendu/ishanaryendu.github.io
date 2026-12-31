@@ -199,6 +199,29 @@
     return { x, y: ground - h, g, waves, t };
   };
 
+  /* The nearest tower is its own switch: its name tag is a power button, and the mast under it can be pressed too */
+  const power = svg && document.createElement("button");
+  if (power) {
+    power.type = "button"; power.className = "tower fresh";
+    power.innerHTML = '<span class="power"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v6.5M6 5.6a6 6 0 1 0 8 0"/></svg></span><span class="state"></span>';
+    $(".hero").insertBefore(power, caption);
+  }
+  const placePower = () => {
+    if (!power) return;
+    power.classList.remove("tight");
+    const phone = innerWidth <= 640, h = ground - near.y, tall = power.offsetHeight, edge = beside.matches ? W * 0.57 : 8;
+    const other = [...svg.querySelectorAll(".tag")].find((t) => t.style.display !== "none"); // the far tower's name tag
+    const room = (other ? other.getBoundingClientRect().left : W) - 12;
+    if (beside.matches || !phone && Math.max(edge, W * 0.478) + power.offsetWidth > room) power.classList.add("tight"); // only the power sign fits
+    const w = power.offsetWidth;
+    const y = phone ? ground - h * 0.52 : near.y - 44; // on a phone the button sits on the mast, clear of the drones
+    const x = phone ? near.x - w / 2 : Math.max(edge, Math.min(near.x - w / 2, room - w));
+    power.style.left = `${x}px`; power.style.top = `${y - tall / 2}px`;
+    const actions = $(".actions");
+    power.classList.toggle("crowded", phone && y - tall / 2 < actions.offsetTop + actions.offsetHeight); // the smallest phones have no free sky, so the switch does it there
+    power.style.setProperty("--mast-x", `${near.x - x}px`); power.style.setProperty("--mast-h", `${ground - y - tall / 2}px`);
+  };
+
   const beside = matchMedia("(min-width: 641px) and (max-width: 900px) and (max-height: 740px)"); // small and wide: drones go right of the text
   const drone = (small) => {
     const g = el(air, "g", {}), b = el(g, "g", { transform: `scale(${small ? 0.85 : 1.15})` });
@@ -273,11 +296,18 @@
   const showState = () => {
     nearG?.setAttribute("opacity", towerUp ? 1 : 0.45);
     nearWaves?.setAttribute("opacity", towerUp ? 1 : 0);
-    near.t(innerWidth <= 640 ? "" : towerUp ? "Tower working" : "Tower down", towerUp);
+    if (power) {
+      const words = towerUp ? "Tower up" : "Tower down";
+      power.classList.toggle("up", towerUp);
+      power.lastChild.textContent = words;
+      power.setAttribute("aria-label", `${words}. ${towerUp ? "Take it down" : "Bring it back up"}`);
+      placePower();
+    }
     toggle?.setAttribute("aria-checked", towerUp);
-    if (note) note.textContent = towerUp
-      ? "The tower carries the signal. Drones stand by."
-      : innerWidth <= 640 ? "The tower is down, so drones relay the signal." : "The tower is down, so drones relay the signal. This is an illustration of my research.";
+    const about = innerWidth > 1024 ? " This is an illustration of my research." : "";
+    if (note) note.textContent = innerWidth <= 640
+      ? (towerUp ? "The tower carries the signal. Drones stand by." : "The tower is down, so drones relay the signal.")
+      : (towerUp ? "The tower carries the signal and drones stand by. Press the tower to take it down." : "The tower is down, so drones relay the signal. Press the tower to bring it back.") + about;
   };
 
   /* The drones fade while the cards are read and come back at the end of the page. */
@@ -293,6 +323,7 @@
     }
     air?.setAttribute("opacity", live.toFixed(2));
     sky.classList.toggle("live", live > 0);
+    power?.classList.toggle("away", scrollY > innerHeight * 0.6); // nobody should tab to a button behind the cards
     if (live > 0) start(); else if (frame) { stop(); draw(performance.now()); } // the last frame clears the drones
   };
 
@@ -343,11 +374,14 @@
   const loop = (now) => { draw(now); frame = still.matches ? 0 : requestAnimationFrame(loop); };
   const start = () => { if (!frame && !still.matches) frame = requestAnimationFrame(loop); };
   const stop = () => { cancelAnimationFrame(frame); frame = 0; };
-  toggle?.addEventListener("click", () => {
+  const flip = () => {
     towerUp = !towerUp;
+    power?.classList.remove("fresh"); // it stops asking for attention once it has been used
     showState();
     if (still.matches) draw(0);
-  });
+  };
+  toggle?.addEventListener("click", flip);
+  power?.addEventListener("click", flip);
   if (caption) caption.hidden = !svg;
   const dot = random(23), stars = $(".stars");
   for (let i = 0; i < 90; i++) el(stars, "circle", { cx: `${dot() * 100}%`, cy: `${dot() * 100}%`, r: 0.5 + dot() * 1, fill: "#dcebf8", opacity: 0.3 + dot() * 0.6 });
