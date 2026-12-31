@@ -247,6 +247,7 @@ button.tower:hover { scale: 1.05; } button.tower:active { scale: .96; }
 
 .talk { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); }
 .talk h3 { margin-top: 12px; max-width: 34em; }
+.talk .proof { margin-top: 10px; }
 
 /* news */
 .news a { text-decoration: none; }
